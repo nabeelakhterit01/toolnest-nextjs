@@ -5,6 +5,49 @@ import {editorialPostsNov22} from './editorial-posts-2026-11-22';
 import type {Post} from './posts';
 export const editorialPosts:Post[]=[
 {
+  "id": "editorial-character-budget-editing-form-fields",
+  "slug": "character-budget-editing-form-fields",
+  "title": "How to Shorten Text to Fit a Character Limit Without Losing Meaning",
+  "category": "Text Guides",
+  "excerpt": "A practical editing workflow for strict form limits.",
+  "seoTitle": "How to Shorten Text to Fit a Character Limit Without Losing Meaning | ToolNest",
+  "seoDescription": "A practical editing workflow for strict form limits.",
+  "status": "published",
+  "createdAt": "2026-12-01T16:02:00.000Z",
+  "updatedAt": "2026-12-01T16:02:00.000Z",
+  "featuredImage": "/blog-covers/character-budget-editing-form-fields.svg",
+  "content": "## Start with the goal\n\nA practical editing workflow for strict form limits.\n\nStart by copying the draft into the [character counter](/tools/character-counter). Record the current count and the destination limit. A 180-character draft for a 150-character field needs at least 30 characters removed. Keep the original in a separate document so edits are reversible.\n\n## Choose the correct approach\n\nIdentify the essential message: action, subject and deadline. Remove repeated context, replace long phrases with precise verbs, and eliminate unnecessary greetings only where the audience permits. Do not remove qualifications that change the meaning, such as not, approximately or subject to approval.\n\n## Worked example\n\nFor example, change 'Please make sure that you submit your completed application before the deadline of Friday' to 'Submit your completed application by Friday.' The shorter version preserves the action and deadline. Count the actual revised text rather than estimating savings.\n\n## Verify the result\n\nPaste the final version into the destination form and check its own counter. Spaces, line breaks and emoji may be counted differently by different systems. Leave a small margin if the form adds formatting or if another person will edit the text.\n\n## Further reading\n\nSee the [related ToolNest guide](/blog/how-to-count-words-and-characters) and [reference documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/maxlength)."
+},
+{
+  "id": "editorial-base64-data-uri-image-prefix",
+  "slug": "base64-data-uri-image-prefix",
+  "title": "Base64 Image Data URLs: Understand and Remove the Prefix Correctly",
+  "category": "Developer Guides",
+  "excerpt": "Distinguish a data URL from its Base64 payload when decoding images.",
+  "seoTitle": "Base64 Image Data URLs: Understand and Remove the Prefix Correctly | ToolNest",
+  "seoDescription": "Distinguish a data URL from its Base64 payload when decoding images.",
+  "status": "published",
+  "createdAt": "2026-12-01T16:02:00.000Z",
+  "updatedAt": "2026-12-01T16:02:00.000Z",
+  "featuredImage": "/blog-covers/base64-data-uri-image-prefix.svg",
+  "content": "## Start with the goal\n\nDistinguish a data URL from its Base64 payload when decoding images.\n\nA data URL combines a media type, optional parameters and data separated by a comma. For example, data:image/png;base64, followed by encoded bytes describes a PNG payload. The prefix is not part of the Base64 alphabet and should not be passed to a decoder that expects only the payload.\n\n## Choose the correct approach\n\nFind the first comma and inspect the metadata before removing it. Not every data URL uses Base64: some contain percent-encoded text instead. The presence of the base64 marker determines whether Base64 decoding is appropriate. Do not blindly strip the same number of characters from every URL.\n\n## Worked example\n\nFor a harmless text example, data:text/plain;base64,SGVsbG8= contains the payload SGVsbG8=, which decodes to Hello. A PNG payload instead contains binary bytes; it may not display as readable text in a text-oriented [Base64 decoder](/tools/base64-decoder). Use a binary-capable decoder when saving an image.\n\n## Verify the result\n\nValidate the decoded format rather than trusting the declared media type. Avoid embedding large images unnecessarily: padded Base64 length is four times the ceiling of byte length divided by three, before the prefix. Do not decode untrusted active content into a page without appropriate security controls.\n\n## Further reading\n\nSee the [related ToolNest guide](/blog/base64-encoding-is-not-encryption) and [reference documentation](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Schemes/data)."
+},
+{
+  "id": "editorial-pdf-extract-nonconsecutive-pages",
+  "slug": "pdf-extract-nonconsecutive-pages",
+  "title": "How to Extract Non-Consecutive PDF Pages Without Keeping the Whole Document",
+  "category": "PDF Guides",
+  "excerpt": "Select scattered pages and verify the resulting PDF.",
+  "seoTitle": "How to Extract Non-Consecutive PDF Pages Without Keeping the Whole Document | ToolNest",
+  "seoDescription": "Select scattered pages and verify the resulting PDF.",
+  "status": "published",
+  "createdAt": "2026-12-01T16:02:00.000Z",
+  "updatedAt": "2026-12-01T16:02:00.000Z",
+  "featuredImage": "/blog-covers/pdf-extract-nonconsecutive-pages.svg",
+  "content": "## Start with the goal\n\nSelect scattered pages and verify the resulting PDF.\n\nSuppose a 40-page report contains useful material on PDF positions 3, 12, 13 and 29. The desired output has four pages, not the continuous range from 3 to 29. Write down the positions before editing and retain the original file.\n\n## Choose the correct approach\n\nOpen [Extract PDF Pages](/tools/pdf-extract-pages) and check the selection format shown by the interface. If it accepts comma-separated positions and ranges, a selection such as 3,12-13,29 represents the intended set. If it supports only continuous ranges, extract each group separately and combine the results using [Merge PDF](/tools/pdf-merge).\n\n## Worked example\n\nInspect the original thumbnails before choosing positions. A printed page label may differ from the actual position because of covers or introductory pages. If you need a custom order, verify whether the extractor preserves input order; otherwise merge the separate outputs in the intended order.\n\n## Verify the result\n\nOpen the result and use [PDF Page Counter](/tools/pdf-page-counter) to confirm four pages. Check each page visually, not just the count. Page extraction is not a guaranteed redaction process, and signatures or interactive features may change. For confidential documents use an approved workflow and inspect the output.\n\n## Further reading\n\nSee the [related ToolNest guide](/blog/how-to-split-pdf-and-extract-pages) and [reference documentation](https://pdfa.org/)."
+},
+
+{
   "id": "editorial-base64url-vs-base64",
   "slug": "base64url-vs-base64",
   "title": "Base64URL vs Base64: Why Tokens Use Different Characters",
