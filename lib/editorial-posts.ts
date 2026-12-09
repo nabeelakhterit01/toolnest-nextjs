@@ -5,6 +5,49 @@ import {editorialPostsNov22} from './editorial-posts-2026-11-22';
 import type {Post} from './posts';
 export const editorialPosts:Post[]=[
 {
+  "id": "editorial-count-characters-in-utf8-byte-limit",
+  "slug": "count-characters-in-utf8-byte-limit",
+  "title": "How to Check a UTF-8 Byte Limit Before Submitting Text",
+  "category": "Text Guides",
+  "excerpt": "Distinguish character counts from UTF-8 byte limits in forms and APIs.",
+  "seoTitle": "How to Check a UTF-8 Byte Limit Before Submitting Text | ToolNest",
+  "seoDescription": "Distinguish character counts from UTF-8 byte limits in forms and APIs.",
+  "status": "published",
+  "createdAt": "2026-12-09T13:18:00.000Z",
+  "updatedAt": "2026-12-09T13:18:00.000Z",
+  "featuredImage": "/blog-covers/count-characters-in-utf8-byte-limit.svg",
+  "content": "A form may accept 100 characters while an API accepts only 100 bytes. These limits are not interchangeable. UTF-8 represents ASCII characters with one byte, but many other characters need more. Before shortening a message, determine which measurement the receiving system actually uses.\n\n## Measure the correct unit\n\nStart with the [ToolNest character counter](/tools/character-counter) to inspect ordinary text length. For a UTF-8 byte limit, use a byte-aware measurement instead. In JavaScript, new TextEncoder().encode(text).length returns the UTF-8 byte count. The string length property measures UTF-16 code units, not bytes.\n\n## Worked example\n\nThe text Aé😀 contains three Unicode code points, four UTF-16 code units and seven UTF-8 bytes. Adding two ordinary spaces increases the byte count to nine. If an API allows eight bytes, the spaced version exceeds its limit even though it looks short.\n\nAn accented letter can also have different Unicode representations. The single code point é takes two UTF-8 bytes, while e followed by a combining acute accent takes three. Do not normalize text automatically unless the receiving system permits it.\n\n## Shorten safely\n\nRemove optional wording first. Avoid cutting an encoded byte array at an arbitrary position because that may split a multibyte sequence. Instead, remove complete characters or grapheme clusters and measure again. Keep meaningful punctuation and identifiers intact.\n\n## Verify the final submission\n\nCheck whether the limit applies to the text itself or to a serialized request. JSON escaping, field names and surrounding quotation marks may increase the request size. Test with harmless sample data and compare the server's validation message. Never paste private credentials into an unapproved tool.\n\nRead [character counting basics](/blog/how-to-count-words-and-characters) and [MDN TextEncoder documentation](https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder) for implementation details."
+},
+{
+  "id": "editorial-pdf-extract-first-and-last-page",
+  "slug": "pdf-extract-first-and-last-page",
+  "title": "How to Extract Only the First and Last Page of a PDF",
+  "category": "PDF Guides",
+  "excerpt": "Save the opening and closing pages of a document while preserving their order.",
+  "seoTitle": "How to Extract Only the First and Last Page of a PDF | ToolNest",
+  "seoDescription": "Save the opening and closing pages of a document while preserving their order.",
+  "status": "published",
+  "createdAt": "2026-12-09T13:18:00.000Z",
+  "updatedAt": "2026-12-09T13:18:00.000Z",
+  "featuredImage": "/blog-covers/pdf-extract-first-and-last-page.svg",
+  "content": "Sometimes a recipient needs only the cover and closing page of a long PDF. Extracting these two pages is more reliable than deleting every intermediate page manually, particularly when the document has dozens of pages.\n\n## Identify the actual page positions\n\nOpen the original file and use the [PDF page counter](/tools/pdf-page-counter) to determine its total page count. Printed page numbers may differ from the positions shown in a viewer because of introductory material. For this task, select the first and final physical pages.\n\n## Extract the two pages\n\nOpen [Extract PDF Pages](/tools/pdf-extract-pages). If the interface accepts nonconsecutive selections, enter positions 1 and N, where N is the total page count. Follow the syntax displayed by the tool. If only continuous ranges are supported, extract each page separately and combine them using [Merge PDF](/tools/pdf-merge).\n\nFor an 18-page report, select positions 1 and 18. The expected output contains two pages. For a one-page document, the first and last page are the same page, so extract it only once.\n\n## Verify the result\n\nOpen the output independently. Check that the cover appears first and the closing page second. Compare their content and orientation with the original. Verify the page count rather than relying on the filename.\n\n## Protect important information\n\nExtraction is not a certified redaction method. Metadata, annotations or other document structures may require additional inspection before sharing confidential material. Modifying a digitally signed PDF can invalidate signatures. Retain the original and use an approved workflow for official documents.\n\nFor related selection techniques, see [extract non-consecutive PDF pages](/blog/pdf-extract-nonconsecutive-pages) and the [PDF Association](https://pdfa.org/)."
+},
+{
+  "id": "editorial-calculate-percent-increase-to-target-value",
+  "slug": "calculate-percent-increase-to-target-value",
+  "title": "How to Calculate the Percentage Increase Needed to Reach a Target",
+  "category": "Calculator Guides",
+  "excerpt": "Calculate the growth required from a positive starting value.",
+  "seoTitle": "How to Calculate the Percentage Increase Needed to Reach a Target | ToolNest",
+  "seoDescription": "Calculate the growth required from a positive starting value.",
+  "status": "published",
+  "createdAt": "2026-12-09T13:18:00.000Z",
+  "updatedAt": "2026-12-09T13:18:00.000Z",
+  "featuredImage": "/blog-covers/calculate-percent-increase-to-target-value.svg",
+  "content": "When setting a sales, traffic or production target, the difference between the current value and the goal is not necessarily the percentage increase. The percentage must be measured relative to the starting value.\n\n## Use the correct formula\n\nFor a positive starting value, subtract the starting value from the target, divide by the starting value and multiply by 100. Use the [ToolNest percentage calculator](/tools/percentage-calculator) to check the arithmetic.\n\n## Worked example: website traffic\n\nSuppose a website receives 800 visits per month and the target is 1,000. The difference is 200 visits. Dividing 200 by 800 gives 0.25, so the required increase is 25%. Dividing by the target instead gives 20%, which answers a different question: the shortfall as a share of the target.\n\n## Worked example: recovering a decline\n\nA value falls from 100 to 80, a decline of 20%. Returning from 80 to 100 requires a 25% increase. The percentages differ because their starting values differ. Do not assume that a percentage loss and an equal percentage gain cancel out.\n\n## Handle special cases\n\nIf the starting value is zero, ordinary relative percentage growth is undefined. Report the absolute increase instead. If the starting value is negative, the conventional formula may be misleading for business reporting; explain the sign change and absolute difference.\n\nIf the target is below a positive starting value, the formula produces a negative result, indicating a decrease rather than an increase.\n\n## Verify your target\n\nMultiply the starting value by one plus the calculated percentage expressed as a decimal. For the traffic example, 800 × 1.25 = 1,000. Keep intermediate precision and round only the displayed result. A target calculation is not a forecast or guarantee of growth.\n\nSee [percentage change versus percentage of](/blog/percentage-change-vs-percentage-of) and [Khan Academy arithmetic resources](https://www.khanacademy.org/math/arithmetic)."
+},
+
+{
   "id": "editorial-count-characters-in-multiline-csv-field",
   "slug": "count-characters-in-multiline-csv-field",
   "title": "How to Count Characters in a Multiline CSV Field",
