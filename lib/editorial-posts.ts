@@ -5,6 +5,49 @@ import {editorialPostsNov22} from './editorial-posts-2026-11-22';
 import type {Post} from './posts';
 export const editorialPosts:Post[]=[
 {
+  "id": "editorial-calculate-percentage-difference-between-two-prices",
+  "slug": "calculate-percentage-difference-between-two-prices",
+  "title": "How to Calculate Percentage Difference Between Two Prices",
+  "category": "Calculator Guides",
+  "excerpt": "Compare two prices without treating either one as the starting value.",
+  "seoTitle": "How to Calculate Percentage Difference Between Two Prices | ToolNest",
+  "seoDescription": "Compare two prices without treating either one as the starting value.",
+  "status": "published",
+  "createdAt": "2026-12-10T11:10:00.000Z",
+  "updatedAt": "2026-12-10T11:10:00.000Z",
+  "featuredImage": "/blog-covers/calculate-percentage-difference-between-two-prices.svg",
+  "content": "When comparing two prices from different suppliers, percentage difference can express their separation without choosing one as the original price. This is useful for a neutral comparison, but it is not the same as a discount or a price increase.\n\n## Calculate the percentage difference\n\nFor two positive prices, subtract the smaller price from the larger price, divide by their arithmetic mean, and multiply by 100. The arithmetic mean is the sum of both prices divided by two. You can calculate the mean with the [average calculator](/tools/average-calculator) and check the percentage arithmetic with the [percentage calculator](/tools/percentage-calculator).\n\n## Worked example\n\nSupplier A charges $80 and supplier B charges $100. The absolute difference is $20 and the mean is $90. Dividing 20 by 90 and multiplying by 100 gives approximately 22.22%. Reversing the order of the prices gives the same result.\n\nIf you instead ask how much more expensive supplier B is than supplier A, the starting price is $80 and the answer is 25%. If you ask how much you save by switching from B to A, the starting price is $100 and the saving is 20%. These three answers describe different comparisons.\n\n## Compare like with like\n\nConvert both prices to the same currency and unit quantity before calculating. Decide whether taxes, delivery charges and discounts belong in the comparison. For example, compare two delivered prices rather than a delivered price against a price excluding shipping.\n\nIf both prices are zero, the mean is zero and the formula is undefined. If only one price is zero and the other is positive, the symmetric percentage difference is 200%. Negative prices or credits require a clearly stated alternative convention.\n\nKeep the absolute difference alongside the percentage in your report, and round only the final result. For related concepts, read [percentage points versus percentage change](/blog/percentage-points-vs-percent-change) and [arithmetic learning resources](https://www.khanacademy.org/math/arithmetic)."
+},
+{
+  "id": "editorial-convert-rgb-color-to-six-digit-hex",
+  "slug": "convert-rgb-color-to-six-digit-hex",
+  "title": "How to Convert an RGB Color to a Six-Digit HEX Code",
+  "category": "Developer Guides",
+  "excerpt": "Convert decimal RGB channels to hexadecimal for CSS and design handoffs.",
+  "seoTitle": "How to Convert an RGB Color to a Six-Digit HEX Code | ToolNest",
+  "seoDescription": "Convert decimal RGB channels to hexadecimal for CSS and design handoffs.",
+  "status": "published",
+  "createdAt": "2026-12-10T11:10:00.000Z",
+  "updatedAt": "2026-12-10T11:10:00.000Z",
+  "featuredImage": "/blog-covers/convert-rgb-color-to-six-digit-hex.svg",
+  "content": "A design application may display a color as three decimal RGB values while a stylesheet uses a hexadecimal color. For ordinary eight-bit sRGB channels, converting between these representations changes the notation, not the color.\n\n## Convert each channel separately\n\nEach red, green and blue channel is an integer from 0 to 255. Convert each to base 16 using digits 0–9 and letters A–F. Divide the decimal value by 16: the integer quotient gives the first digit and the remainder gives the second. Pad single-digit results with a leading zero.\n\nFor RGB(34, 139, 230), red is 2 remainder 2, giving 22. Green is 8 remainder 11, giving 8B. Blue is 14 remainder 6, giving E6. Join the channels in red, green, blue order and prefix a hash: #228BE6.\n\n## Check the conversion\n\nConvert each pair back to decimal by multiplying its first digit by 16 and adding the second. For 8B, this gives 8 × 16 + 11 = 139. This round trip helps catch swapped channels and missing leading zeros.\n\nIn JavaScript, an integer channel can be converted with channel.toString(16).padStart(2, '0'). Validate that the channel is an integer in the allowed range before converting. Do not silently accept negative values or values above 255.\n\n## Use the result in CSS\n\nA six-digit HEX color has no explicit alpha channel. An eight-digit CSS HEX color appends alpha after the blue channel. For example, an alpha byte of 80 represents approximately 50% opacity. Do not confuse this ordering with formats that put alpha first.\n\nRGB percentages and wide-gamut color spaces need additional conversion rules; do not simply treat their values as eight-bit sRGB integers. Consult [MDN hexadecimal color documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/hex-color) for supported CSS syntax.\n\nIf you are placing a color value inside a JSON design-token file, use the [JSON formatter](/tools/json-formatter) to check the surrounding syntax and read [common JSON syntax errors](/blog/fix-invalid-json-common-syntax-errors)."
+},
+{
+  "id": "editorial-remove-leading-trailing-spaces-preserve-inner-spacing",
+  "slug": "remove-leading-trailing-spaces-preserve-inner-spacing",
+  "title": "How to Remove Leading and Trailing Spaces Without Changing Inner Spacing",
+  "category": "Text Guides",
+  "excerpt": "Trim text boundaries while preserving intentional spaces inside each value.",
+  "seoTitle": "How to Remove Leading and Trailing Spaces Without Changing Inner Spacing | ToolNest",
+  "seoDescription": "Trim text boundaries while preserving intentional spaces inside each value.",
+  "status": "published",
+  "createdAt": "2026-12-10T11:10:00.000Z",
+  "updatedAt": "2026-12-10T11:10:00.000Z",
+  "featuredImage": "/blog-covers/remove-leading-trailing-spaces-preserve-inner-spacing.svg",
+  "content": "Text copied from spreadsheets, forms or documents often contains unwanted spaces at the beginning and end. Removing those boundary spaces is different from collapsing every repeated space. The distinction matters for product names, identifiers and text whose internal spacing is intentional.\n\n## Choose the correct cleanup operation\n\nTrimming removes whitespace from the boundaries of a string. Collapsing whitespace changes runs of spaces within the string. For example, a value containing two spaces before A, two between A and B, and two after B should become A followed by two spaces and B when trimmed. The two internal spaces must remain.\n\nJavaScript String.prototype.trim() removes leading and trailing whitespace, including certain Unicode whitespace and line terminators. If your requirement excludes only ordinary ASCII spaces, use a narrower operation rather than assuming trim matches the specification.\n\n## Trim each line or the entire document\n\nTrimming a whole multiline document affects its outer boundaries. It does not independently trim each line. For a list of product codes, process each logical line separately, then join the lines using the required line ending. Preserve empty records if the destination treats them as meaningful.\n\nDo not apply this procedure indiscriminately to source code, fixed-width records or poetry. Indentation and trailing spaces can have structural meaning.\n\n## Verify the result\n\nKeep a copy of the original. Test a small sample containing internal double spaces, tabs and blank lines. Use the [character counter](/tools/character-counter) to compare lengths before and after cleanup. A reduction in length alone does not prove the correct characters were removed, so inspect the result as well.\n\nThe [remove extra spaces tool](/tools/remove-extra-spaces) may be appropriate for general whitespace cleanup; check its behavior on a sample before using it for boundary-only trimming.\n\nFor additional cleanup techniques, read [whitespace versus duplicate-line cleanup](/blog/text-cleanup-whitespace-vs-duplicates). The [MDN trim reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim) explains JavaScript's exact boundary-trimming behavior."
+},
+
+{
   "id": "editorial-count-characters-in-utf8-byte-limit",
   "slug": "count-characters-in-utf8-byte-limit",
   "title": "How to Check a UTF-8 Byte Limit Before Submitting Text",
