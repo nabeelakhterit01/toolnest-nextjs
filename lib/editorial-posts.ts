@@ -5,6 +5,49 @@ import {editorialPostsNov22} from './editorial-posts-2026-11-22';
 import type {Post} from './posts';
 export const editorialPosts:Post[]=[
 {
+  "id": "editorial-remove-duplicate-email-addresses-from-list",
+  "slug": "remove-duplicate-email-addresses-from-list",
+  "title": "How to Remove Duplicate Email Addresses From a List Safely",
+  "category": "Text Guides",
+  "excerpt": "Clean an email list while preserving addresses, consent records and meaningful differences.",
+  "seoTitle": "How to Remove Duplicate Email Addresses From a List Safely | ToolNest",
+  "seoDescription": "Clean an email list while preserving addresses, consent records and meaningful differences.",
+  "status": "published",
+  "createdAt": "2026-12-11T12:18:00.000Z",
+  "updatedAt": "2026-12-11T12:18:00.000Z",
+  "featuredImage": "/blog-covers/remove-duplicate-email-addresses-from-list.svg",
+  "content": "Duplicate email addresses can appear when combining contact exports or cleaning an internal directory. Removing repeated rows is straightforward, but deciding whether two addresses are equivalent requires care.\n\n## Prepare the list\n\nWork on an authorized copy of the data. Put one address on each line, preserving the original export and any associated consent or unsubscribe records. Remove accidental leading and trailing whitespace, but do not remove spaces from inside a malformed address to guess what its owner intended.\n\n## Remove exact duplicates\n\nFor a sample containing alex@example.com, sam@example.com and alex@example.com again, the unique list contains the first two addresses. The [remove duplicate lines tool](/tools/remove-duplicate-lines) can help with non-sensitive sample lists. For real contact data, use an approved local or organizational workflow.\n\nKeep the first occurrence unless your business rules require retaining the most recent record. If rows contain names, timestamps or permission information, deduplicate by the email field rather than deleting entire records blindly.\n\n## Handle capitalization carefully\n\nEmail domains are case-insensitive, but the local part before the at sign is technically capable of being case-sensitive. Lowercasing the entire address can therefore merge distinct mailboxes. Do not automatically strip plus tags or dots: provider-specific alias behavior is not universal.\n\n## Verify the result\n\nCount input records, unique records and removed duplicates. For example, 120 input records minus 15 duplicate records leaves 105 unique records. Review malformed entries separately. Preserve suppression and opt-out information when merging records; deduplication does not establish permission to send marketing messages.\n\nRead [case-sensitive duplicate-line removal](/blog/remove-duplicate-lines-case-sensitive) and [RFC 5321](https://www.rfc-editor.org/rfc/rfc5321) for the underlying email addressing rules."
+},
+{
+  "id": "editorial-convert-transparent-png-to-webp-preserve-alpha",
+  "slug": "convert-transparent-png-to-webp-preserve-alpha",
+  "title": "How to Convert Transparent PNG to WebP Without Losing Transparency",
+  "category": "Image Guides",
+  "excerpt": "Preserve alpha transparency when converting logos and graphics to WebP.",
+  "seoTitle": "How to Convert Transparent PNG to WebP Without Losing Transparency | ToolNest",
+  "seoDescription": "Preserve alpha transparency when converting logos and graphics to WebP.",
+  "status": "published",
+  "createdAt": "2026-12-11T12:18:00.000Z",
+  "updatedAt": "2026-12-11T12:18:00.000Z",
+  "featuredImage": "/blog-covers/convert-transparent-png-to-webp-preserve-alpha.svg",
+  "content": "Transparent PNG files are common for logos, icons and product graphics. WebP supports transparency too, but the conversion settings and output verification determine whether the original appearance is preserved.\n\n## Choose the appropriate conversion\n\nOpen a non-sensitive PNG in the [PNG to WebP converter](/tools/png-to-webp). Keep the original dimensions unless resizing is intentional. If the converter offers lossless encoding, use it when exact pixel preservation is important. Lossy WebP can also retain alpha transparency, although the visible color pixels may change.\n\nDo not convert through JPEG as an intermediate step. JPEG does not support an alpha channel, so transparent regions may become a solid background before WebP conversion begins.\n\n## Test the transparent edges\n\nConsider a 600 by 400 pixel logo with soft antialiased edges. After conversion, the output should still measure 600 by 400 pixels and show no solid rectangular background. Preview it on white, black and a colored background. Inspect fine edges and shadows at normal display size and at higher zoom.\n\nA checkerboard shown by an editor usually indicates transparency, but a checkerboard baked into the actual image pixels is not transparency. Test against different backgrounds to distinguish them.\n\n## Compare quality and size\n\nIf a 240 KB PNG becomes a 90 KB WebP, the saving is 150 KB, or 62.5% of the original size. This is an illustrative example, not a guaranteed compression ratio. Actual results depend on the image and encoding settings.\n\nFor small logos, lossless WebP may not always be smaller than an optimized PNG. Choose the format that meets both quality and compatibility requirements. Keep the original source for future edits.\n\nSee [PNG transparency and JPEG backgrounds](/blog/png-transparency-jpeg-white-background) and [Google's WebP documentation](https://developers.google.com/speed/webp) for format details."
+},
+{
+  "id": "editorial-calculate-exam-percentage-different-total-marks",
+  "slug": "calculate-exam-percentage-different-total-marks",
+  "title": "How to Calculate Overall Exam Percentage When Subjects Have Different Total Marks",
+  "category": "Calculator Guides",
+  "excerpt": "Combine earned and available marks without averaging subject percentages incorrectly.",
+  "seoTitle": "How to Calculate Overall Exam Percentage When Subjects Have Different Total Marks | ToolNest",
+  "seoDescription": "Combine earned and available marks without averaging subject percentages incorrectly.",
+  "status": "published",
+  "createdAt": "2026-12-11T12:18:00.000Z",
+  "updatedAt": "2026-12-11T12:18:00.000Z",
+  "featuredImage": "/blog-covers/calculate-exam-percentage-different-total-marks.svg",
+  "content": "When subjects have different maximum marks, a simple average of their percentages may not match the percentage of total marks earned. The correct calculation depends on the grading policy.\n\n## Calculate the percentage of total marks\n\nAdd the earned marks across subjects, add the maximum available marks, divide the earned total by the available total and multiply by 100. The [percentage calculator](/tools/percentage-calculator) can help check the final division.\n\nSuppose a student earns 45 out of 50 in one subject and 60 out of 100 in another. Total earned marks are 105 and total available marks are 150. The overall percentage is 105 divided by 150 times 100, or 70%.\n\n## Compare equal subject weighting\n\nThe individual subject percentages are 90% and 60%. Their simple average is 75%. That answer is correct only if the institution explicitly gives both subjects equal weight regardless of their maximum marks. The 70% result instead weights each available mark equally.\n\n## Handle special grading rules\n\nSome institutions assign course credits, separate examination and coursework weights, or minimum passing marks per subject. For a course weighted 40% coursework and 60% exam, multiply each component percentage by its assigned weight and add the results. Do not substitute the raw-mark formula for an official weighting rule.\n\nA missing grade is not automatically zero. Confirm whether absent, exempt or incomplete components are excluded or assigned a zero under the published policy. Avoid rounding intermediate values unless required.\n\n## Check your result\n\nMake a table of earned marks and maximum marks, verify the column totals, and compare the result with the institution's official grade calculation. A zero total of available marks makes the raw percentage undefined.\n\nRead [weighted average versus simple average](/blog/weighted-average-vs-simple-average) and [Khan Academy arithmetic resources](https://www.khanacademy.org/math/arithmetic) for additional mathematical context."
+},
+
+{
   "id": "editorial-calculate-percentage-difference-between-two-prices",
   "slug": "calculate-percentage-difference-between-two-prices",
   "title": "How to Calculate Percentage Difference Between Two Prices",
