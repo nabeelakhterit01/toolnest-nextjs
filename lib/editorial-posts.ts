@@ -5,6 +5,48 @@ import {editorialPostsNov22} from './editorial-posts-2026-11-22';
 import type {Post} from './posts';
 export const editorialPosts:Post[]=[
 {
+  "id": "editorial-extract-pdf-pages-without-adobe-acrobat",
+  "slug": "extract-pdf-pages-without-adobe-acrobat",
+  "title": "How to Extract PDF Pages Without Adobe Acrobat",
+  "category": "PDF Guides",
+  "excerpt": "Extract selected PDF pages using built-in print options or a dedicated PDF tool.",
+  "seoTitle": "How to Extract PDF Pages Without Adobe Acrobat | ToolNest",
+  "seoDescription": "Extract selected PDF pages using built-in print options or a dedicated PDF tool.",
+  "status": "published",
+  "createdAt": "2026-12-12T14:00:00.000Z",
+  "updatedAt": "2026-12-12T14:00:00.000Z",
+  "featuredImage": "/blog-covers/extract-pdf-pages-without-adobe-acrobat.svg",
+  "content": "You do not need a paid Acrobat subscription to save selected pages from a PDF. The right method depends on whether you need a faithful copy of the original page objects or simply a readable document.\n\n## Choose the extraction method\nA dedicated extraction tool copies selected pages into a new PDF. Printing to PDF instead renders a new document and may change links, forms, bookmarks or accessibility information. For a signed document, neither method should be assumed to preserve the original digital signature.\n\n## Extract pages with a browser\nOpen a non-sensitive PDF in your browser's PDF viewer. Open Print, select Save as PDF as the destination, and enter a custom page range. For example, enter 2-4 to save three pages. Check the preview and save under a new filename. Browser and operating system interfaces vary.\n\nIf your document contains a cover and Roman-numbered introductory pages, use the viewer's physical page positions rather than assuming the printed numbers match. A report whose printed page 1 is the fifth physical page requires selecting page 5 in the viewer.\n\n## Use a dedicated extraction workflow\nFor non-sensitive files, follow the [PDF split and extraction guide](/blog/how-to-split-pdf-and-extract-pages). Select the required pages, export the result and reopen it. For pages 2, 5 and 8, check that the output contains exactly three pages in the intended order. Keep the original document unchanged.\n\n## Check the output\nCompare page dimensions, text selection, image clarity and any links you need. Test form fields separately. A file that looks correct may still have lost interactive features. For confidential records use an approved local workflow, and do not treat extraction as secure redaction.\n\n## Common problems\nIf a file is password protected, obtain permission and the correct password from its owner. If a print preview crops the page, inspect paper size and scaling. If you need original page geometry or interactive content, prefer dedicated extraction and verify the result instead of relying on printing.\n\nFor more detail on selecting individual pages, see [extracting nonconsecutive PDF pages](/blog/pdf-extract-nonconsecutive-pages)."
+},
+{
+  "id": "editorial-count-special-characters-in-text",
+  "slug": "count-special-characters-in-text",
+  "title": "How to Count Special Characters in Text Accurately",
+  "category": "Text Guides",
+  "excerpt": "Define and count punctuation, symbols and other special characters without confusing them with letters or spaces.",
+  "seoTitle": "How to Count Special Characters in Text Accurately | ToolNest",
+  "seoDescription": "Define and count punctuation, symbols and other special characters without confusing them with letters or spaces.",
+  "status": "published",
+  "createdAt": "2026-12-12T14:00:00.000Z",
+  "updatedAt": "2026-12-12T14:00:00.000Z",
+  "featuredImage": "/blog-covers/count-special-characters-in-text.svg",
+  "content": "A special character count depends on the rule you are applying. A password form may count punctuation, while a data import may reject everything outside ASCII. Define the allowed character set before counting.\n\n## Start with a clear definition\nIn the sample Hello@2026!, there are eleven characters: five letters, four digits and two punctuation marks. Under a rule that counts punctuation as special characters, the answer is two. Spaces are not included unless the rule explicitly says so.\n\n## Count punctuation and symbols separately\nUnicode distinguishes punctuation from symbols. For example, an exclamation mark is punctuation, while a dollar sign is a currency symbol. A rule that counts both categories will include both. A rule that counts only ASCII punctuation may exclude typographic quotation marks and many currency signs.\n\nIn modern JavaScript, the expression text.match(/[\\p{P}\\p{S}]/gu) can identify Unicode punctuation and symbol code points. Use the length of the returned array, or zero when there is no match. This counts code points rather than visual grapheme clusters.\n\n## Handle emoji and accented letters\nAn accented letter is still a letter, not automatically a special character. An emoji may consist of multiple code points, including joiners or variation selectors. If a platform counts visible characters rather than code points, its results can differ. Check the actual platform rules before validating an input.\n\n## Verify a practical example\nFor the sample Price: $25!, a punctuation-and-symbol rule counts the colon, dollar sign and exclamation mark, giving three. A punctuation-only rule counts two. A non-alphanumeric rule that also includes spaces counts four. These are different valid answers to different questions.\n\n## Use the right counter\nThe [character counting guide](/blog/how-to-count-words-and-characters) explains overall text length. For a field with a byte limit, consult [UTF-8 character and byte limits](/blog/count-characters-in-utf8-byte-limit). Do not assume a total character counter automatically reports punctuation separately.\n\nWhen processing private text, use a trusted local workflow. For Unicode category definitions, consult [Unicode Standard Annex 44](https://www.unicode.org/reports/tr44/)."
+},
+{
+  "id": "editorial-verify-sha256-checksum-windows-11",
+  "slug": "verify-sha256-checksum-windows-11",
+  "title": "How to Verify a SHA256 Checksum on Windows 11",
+  "category": "Developer Guides",
+  "excerpt": "Use PowerShell to compare a downloaded file's SHA256 hash with a trusted publisher checksum.",
+  "seoTitle": "How to Verify a SHA256 Checksum on Windows 11 | ToolNest",
+  "seoDescription": "Use PowerShell to compare a downloaded file's SHA256 hash with a trusted publisher checksum.",
+  "status": "published",
+  "createdAt": "2026-12-12T14:00:00.000Z",
+  "updatedAt": "2026-12-12T14:00:00.000Z",
+  "featuredImage": "/blog-covers/verify-sha256-checksum-windows-11.svg",
+  "content": "A SHA256 checksum helps you check whether a downloaded file matches the bytes expected by its publisher. Windows 11 includes PowerShell, so you can calculate a file hash without installing another application.\n\n## Obtain the expected checksum\nFind the SHA256 value on the official publisher's download page or in an authenticated release manifest. A SHA256 digest is normally displayed as 64 hexadecimal characters. Do not use an untrusted mirror as your only source of the expected value.\n\n## Calculate the file hash\nOpen PowerShell and run:\n\n```powershell\nGet-FileHash -LiteralPath \"C:\\Users\\YourName\\Downloads\\installer.exe\" -Algorithm SHA256\n```\n\nReplace the example path with the actual downloaded file path. The output contains the algorithm, hash and path. Copy the hash rather than the entire output row.\n\n## Compare automatically\nUse a variable for the expected digest and compare it with the computed value:\n\n```powershell\n$expected = Read-Host \"Paste the official SHA256 checksum\"\n$actual = (Get-FileHash -LiteralPath \"C:\\Users\\YourName\\Downloads\\installer.exe\" -Algorithm SHA256).Hash\n$actual -eq $expected.Trim()\n```\n\nPowerShell's ordinary string equality is case-insensitive, which is suitable for hexadecimal digest comparisons. True indicates a match; False indicates a mismatch. Make sure the expected value is only the digest, not a filename or algorithm label.\n\n## What to do when hashes differ\nConfirm that you selected the correct release, architecture and file. Check whether the download finished. Download again from the official source if needed. Do not run an installer with an unexplained mismatch.\n\n## Understand the limits\nA matching hash verifies consistency with the expected digest, not the safety of the software itself. If an attacker controls both the download and checksum, a match can still be misleading. Verify publisher signatures when available.\n\nText hashing is different from file hashing: pasting a filename or opening a binary file as text does not calculate the original file's digest. Read [SHA256 text integrity](/blog/sha256-checksum-verify-text-integrity) and [checksum mismatch troubleshooting](/blog/sha256-download-checksum-mismatch). See [Microsoft Get-FileHash documentation](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash) for command details."
+},
+{
   "id": "editorial-remove-duplicate-email-addresses-from-list",
   "slug": "remove-duplicate-email-addresses-from-list",
   "title": "How to Remove Duplicate Email Addresses From a List Safely",
