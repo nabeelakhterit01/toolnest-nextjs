@@ -5,6 +5,49 @@ import {editorialPostsNov22} from './editorial-posts-2026-11-22';
 import type {Post} from './posts';
 export const editorialPosts:Post[]=[
 {
+  "id": "editorial-verify-sha256-checksum-macos-dmg",
+  "slug": "verify-sha256-checksum-macos-dmg",
+  "title": "How to Verify a DMG SHA256 Checksum on macOS",
+  "category": "Developer Guides",
+  "excerpt": "Verify a Mac installer against its published SHA256 digest before opening it.",
+  "seoTitle": "How to Verify a DMG SHA256 Checksum on macOS",
+  "seoDescription": "Verify a Mac installer against its published SHA256 digest before opening it.",
+  "status": "published",
+  "createdAt": "2026-12-15T07:17:21.000Z",
+  "updatedAt": "2026-12-15T07:17:21.000Z",
+  "featuredImage": "/blog-covers/verify-sha256-checksum-macos-dmg.svg",
+  "content": "A downloaded DMG can be checked without mounting it. SHA256 computes a digest from the file bytes; compare it with the expected digest for the exact release and architecture.\n\n## Find the expected value\nObtain the SHA256 value from the publisher's official release information. A Mac application may offer separate Intel and Apple Silicon downloads, so confirm the filename and version. A checksum from an unrelated mirror is not an independent trust anchor.\n\n## Compute the digest in Terminal\nOpen Terminal and enter `shasum -a 256 \"$HOME/Downloads/Example App.dmg\"` using the actual filename. Quotes preserve spaces in the path. Alternatively type the command followed by a space and drag the downloaded file from Finder into Terminal. The command reads the file without opening the installer.\n\nThe output begins with 64 hexadecimal characters. Compare the complete value with the expected SHA256 digest, ignoring letter case but not missing digits. The algorithm option matters because shasum otherwise defaults to SHA-1.\n\n## Verify a checksum manifest\nIf the publisher supplies a compatible SHA256SUMS file, place it alongside the downloaded file and run `shasum -a 256 -c SHA256SUMS` from that directory. A manifest may contain other filenames you have not downloaded; distinguish missing files from a failed check of your actual installer.\n\n## Practice with a known text sample\nRun `printf abc | shasum -a 256`. The digest should be ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad. Adding a newline changes the bytes and therefore the digest. You can compare this sample using the [ToolNest SHA256 text generator](/tools/sha256-hash-generator), which hashes text rather than DMG files.\n\n## If verification fails\nDo not mount or install the mismatched file. Check whether the download completed and whether the expected digest belongs to the same release. Download again from the official source if necessary. See [checksum mismatch troubleshooting](/blog/sha256-download-checksum-mismatch).\n\nA matching checksum establishes consistency with the expected bytes, not that the publisher is trustworthy. Respect macOS security warnings and verify publisher signatures where available. Read [Homebrew checksum guidance](https://github.com/Homebrew/brew/blob/main/docs/Checksum-Requirements.md) for further context."
+},
+{
+  "id": "editorial-count-characters-selected-text-google-docs",
+  "slug": "count-characters-selected-text-google-docs",
+  "title": "How to Count Characters in Selected Text in Google Docs",
+  "category": "Text Guides",
+  "excerpt": "Check a selected paragraph against a character limit, with and without spaces.",
+  "seoTitle": "How to Count Characters in Selected Text in Google Docs",
+  "seoDescription": "Check a selected paragraph against a character limit, with and without spaces.",
+  "status": "published",
+  "createdAt": "2026-12-15T07:17:21.000Z",
+  "updatedAt": "2026-12-15T07:17:21.000Z",
+  "featuredImage": "/blog-covers/count-characters-selected-text-google-docs.svg",
+  "content": "A document may contain thousands of words while only one paragraph must fit a form. Counting the whole document gives the wrong number for that task.\n\n## Count only the selection\nOn a computer, open the document in Google Docs. Highlight the exact text you intend to submit, then open Tools and Word count. Read the character total and the total excluding spaces. Without a selection, the standard count covers the document body rather than headers, footers and footnotes. See [Google Docs help](https://support.google.com/docs/answer/39003?co=GENIE.Platform%3DDesktop).\n\n## Decide which total matters\nA form may specify 250 characters including spaces. In that case use the full character total. A requirement explicitly excluding spaces calls for the other value. Do not assume that a word limit and character limit are interchangeable.\n\n## Worked example\nThe phrase Hello world! has 12 characters including the space and 11 excluding it. A 15-character field would have three characters remaining under the first rule. Adding a comma or an extra space consumes another character. For a longer passage, paste only the selection into the [ToolNest Character Counter](/tools/character-counter) and compare the result.\n\n## Check line breaks and Unicode\nA copied paragraph may contain a trailing line break. Some applications count line breaks differently, and a visible emoji can consist of several Unicode code points or UTF-16 code units. A destination form may instead enforce a byte limit. See [emoji character limits](/blog/character-count-emoji-form-limits) and [UTF-8 byte limits](/blog/count-characters-in-utf8-byte-limit).\n\n## A reliable submission workflow\nSelect the final passage, count it, shorten redundant wording if needed, and paste it into the destination field. Check that field's own counter before submitting. If the totals disagree, test a short harmless example containing a space, newline and emoji to identify the counting convention. Avoid pasting confidential material into unapproved services.\n\n## Common mistakes\nSelecting an extra paragraph or counting the entire document can inflate the result. Removing spaces solely to satisfy a limit can damage readability. Keep a clean original and edit the copy instead."
+},
+{
+  "id": "editorial-calculate-cost-savings-per-unit",
+  "slug": "calculate-cost-savings-per-unit",
+  "title": "How to Calculate Cost Savings per Unit When Volume Changes",
+  "category": "Calculator Guides",
+  "excerpt": "Separate unit cost savings from changes in purchasing volume with a worked example.",
+  "seoTitle": "How to Calculate Cost Savings per Unit When Volume Changes",
+  "seoDescription": "Separate unit cost savings from changes in purchasing volume with a worked example.",
+  "status": "published",
+  "createdAt": "2026-12-15T07:17:21.000Z",
+  "updatedAt": "2026-12-15T07:17:21.000Z",
+  "featuredImage": "/blog-covers/calculate-cost-savings-per-unit.svg",
+  "content": "Total spending can increase even when a business negotiates a lower price per unit. Comparing totals alone may conceal a genuine unit cost improvement or suggest savings that came only from buying less.\n\n## Calculate the baseline unit cost\nDivide comparable baseline spending by baseline quantity. If 500 units cost $5,000, the baseline is $10 per unit. Include the same cost components in both periods, such as freight or handling, if those costs belong in the comparison.\n\n## Calculate the new unit cost\nSuppose 600 units cost $5,400. The new cost is $9 per unit. Unit savings are $10 minus $9, or $1. Divide that saving by the baseline $10 and multiply by 100 to get 10% unit cost savings. Use the [Percentage Calculator](/tools/percentage-calculator) to check the percentage.\n\n## Separate price and volume effects\nAt the old price, the new quantity would cost $6,000. Actual spending is $5,400, so the savings at current volume are $600. Yet spending increased by $400 compared with the original $5,000 because the business bought more units. Both statements can be true.\n\nA useful reconciliation is baseline spending plus volume effect minus unit cost savings: $5,000 + $1,000 - $600 = $5,400.\n\n## Handle mixed products and fixed charges\nIf the purchase includes different products, calculate savings for comparable items separately and sum the dollar amounts. A simple average of unit prices can mislead when the product mix changes. For fixed setup fees, state whether they are included and how they are allocated.\n\n## Report the result clearly\nRecord the period, quantity, baseline unit price, actual unit price, and savings at actual volume. Distinguish realized savings from forecasts. If the baseline quantity is zero, the baseline unit price cannot be calculated from that period; obtain a documented comparison instead.\n\nRead [cost savings baseline calculations](/blog/cost-savings-baseline-calculation) and [weighted averages](/blog/weighted-average-vs-simple-average) for related methods. This example assumes identical units, currency and cost scope; taxes, quality changes and rebates may require separate adjustments."
+},
+
+{
   "id": "editorial-extract-pdf-chapter-into-separate-file",
   "slug": "extract-pdf-chapter-into-separate-file",
   "title": "How to Save One Chapter of a PDF as a Separate File",
