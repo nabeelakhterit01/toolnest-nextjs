@@ -1,3 +1,4 @@
+import {specializedDefinitions} from './specialized-tools';
 import {aiPrompts} from './ai-prompts';
 export type ToolSeo={primary:string;secondary:string[];intro:string;steps:string[];example:string;limitations:string;faq:{question:string;answer:string}[]};
 export const toolSeo:Record<string,ToolSeo>={
@@ -3183,3 +3184,6 @@ Object.assign(toolSeo,{
     ]
   }
 });
+
+// Specialized tools share a data-driven content definition with the working UI.
+for(const t of specializedDefinitions){toolSeo[t.slug]={primary:t.name+' online',secondary:[],intro:t.description+' '+t.example,steps:['Enter '+t.fields.map(f=>f.label.toLowerCase()).join(', ')+'.','Run the tool to calculate the result locally.','Review the result, units and limitations before copying or downloading it.'],example:t.example,limitations:t.limitations,faq:[{question:'What does '+t.name.toLowerCase()+' do?',answer:t.description},{question:'What should I check before using the output?',answer:t.limitations}]};}

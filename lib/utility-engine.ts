@@ -1,3 +1,4 @@
+import {runSpecialized} from './specialized-tools';
 
 const num=(s:string)=>{if(!s.trim()||!Number.isFinite(Number(s)))throw Error('Enter a valid number.');return Number(s)};
 const nonnegative=(s:string)=>{const x=num(s);if(x<0)throw Error('Use a nonnegative number.');return x};
@@ -242,4 +243,4 @@ case "css-flexbox-generator":{if(!['row','row-reverse','column','column-reverse'
 case "css-grid-generator":{return 'display: grid;\ngrid-template-columns: repeat('+integer(v[0],1,100)+', minmax(0, 1fr));\ngap: '+nonnegative(v[1])+'px;';}
 case "hours-minutes-calculator":{let total=0;for(const l of lines(v[0])){const m=l.match(/^(\d{1,6}):([0-5]\d)$/);if(!m)throw Error('Use hours:minutes on each line.');total+=Number(m[1])*60+Number(m[2])}return Math.floor(total/60)+' hours '+total%60+' minutes';}
 case "seconds-to-clock-format":{const s=integer(v[0],0,1e12);return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');}
-default:throw Error('Unknown utility.')}}
+default:return runSpecialized(slug,v)}}
