@@ -1,3 +1,4 @@
+import {fileTools} from './file-tools';
 import {aiPrompts} from './ai-prompts';
 import {newUtilityTools} from './utility-catalog';
 export type Tool={slug:string;name:string;category:string;description:string;icon:string};
@@ -76,6 +77,7 @@ export const tools:Tool[]=[
 {"slug":"pdf-insert-blank-page","name":"Insert Blank PDF Page","description":"Insert a blank page at a chosen position using the dimensions of an adjacent page.","category":"PDF","icon":"file"},
 {"slug":"pdf-optimize","name":"Optimize PDF Structure","description":"Rewrite an unencrypted PDF with object streams enabled and compare input and output sizes.","category":"PDF","icon":"file"},
 {"slug":"pdf-metadata-viewer","name":"PDF Metadata Viewer","description":"Inspect embedded document title, author, subject, keywords, creator, producer and page count.","category":"PDF","icon":"file"},
+...fileTools.map(({slug,name,category,description})=>({slug,name,category,description,icon:'file'})),
 ...newUtilityTools,
 ];
 export const categories=['All','Image','Text','Developer','Security','Calculator','PDF','AI','SEO','Converter','Design','Web','Productivity','Office','Audio','Video','Construction','Ecommerce','Education','Network','Social'];

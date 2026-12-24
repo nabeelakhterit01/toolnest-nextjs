@@ -1,3 +1,4 @@
+import {runExtended} from './extended-tools';
 import type {UtilityDefinition} from './utility-catalog';
 export type SpecializedDefinition=UtilityDefinition&{example:string;limitations:string};
 export const specializedDefinitions:SpecializedDefinition[]=[
@@ -3488,4 +3489,4 @@ case "join-lines-tool":{const a=v[0].split(/\r?\n/);if(a.length*v[1].length+v[0]
 case "split-text-delimiter":{if(!v[1])throw Error('Provide a delimiter.');return v[0].split(v[1]).join('\n');}
 case "extract-numbers-from-text":{return (v[0].match(/[+-]?(?:\d+(?:\.\d+)?|\.\d+)/g)||[]).join('\n')||'No numeric patterns found.';}
 case "text-uppercase-ratio":{const a=[...v[0]].filter(c=>c.toLowerCase()!==c.toUpperCase()),b=a.filter(c=>c===c.toUpperCase());return 'Uppercase letters: '+b.length+'\nCased letters: '+a.length+'\nRatio: '+(a.length?fmt(b.length/a.length*100)+'%':'N/A');}
-default:throw Error('Unknown utility.')}}
+default:return runExtended(slug,v)}}

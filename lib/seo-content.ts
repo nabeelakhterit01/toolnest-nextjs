@@ -1,3 +1,5 @@
+import {extendedDefinitions} from './extended-tools';
+import {fileTools} from './file-tools';
 import {specializedDefinitions} from './specialized-tools';
 import {aiPrompts} from './ai-prompts';
 export type ToolSeo={primary:string;secondary:string[];intro:string;steps:string[];example:string;limitations:string;faq:{question:string;answer:string}[]};
@@ -3187,3 +3189,6 @@ Object.assign(toolSeo,{
 
 // Specialized tools share a data-driven content definition with the working UI.
 for(const t of specializedDefinitions){toolSeo[t.slug]={primary:t.name+' online',secondary:[],intro:t.description+' '+t.example,steps:['Enter '+t.fields.map(f=>f.label.toLowerCase()).join(', ')+'.','Run the tool to calculate the result locally.','Review the result, units and limitations before copying or downloading it.'],example:t.example,limitations:t.limitations,faq:[{question:'What does '+t.name.toLowerCase()+' do?',answer:t.description},{question:'What should I check before using the output?',answer:t.limitations}]};}
+
+for(const t of extendedDefinitions){toolSeo[t.slug]={primary:t.name+' online',secondary:[],intro:t.description+' '+t.example,steps:['Enter '+t.fields.map(f=>f.label.toLowerCase()).join(', ')+'.','Run the browser utility and inspect the result.','Review the example and limitations before copying or downloading the output.'],example:t.example,limitations:t.limitations,faq:[{question:'What does '+t.name.toLowerCase()+' do?',answer:t.description},{question:'What should I check before using the result?',answer:t.limitations}]};}
+for(const t of fileTools){toolSeo[t.slug]={primary:t.name+' online',secondary:[],intro:t.description+' '+t.example,steps:[t.multiple?'Select two supported local files.':'Select a supported local file.','Choose any available conversion settings and run the operation.','Review the result and use the download button if a new file is produced.'],example:t.example,limitations:t.limitations,faq:[{question:'Does the '+t.name.toLowerCase()+' upload files?',answer:'No. The selected files are processed locally by browser APIs.'},{question:'What limitations apply?',answer:t.limitations}]};}
