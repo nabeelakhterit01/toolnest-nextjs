@@ -55,6 +55,21 @@ export const tools:Tool[]=[
 {"slug":"pdf-page-number","name":"PDF Page Number","category":"PDF","description":"Add centered page numbers to each page of a PDF.","icon":"file"},
 {"slug":"pdf-watermark","name":"PDF Watermark","category":"PDF","description":"Add a translucent text watermark to every PDF page.","icon":"file"},
 {"slug":"pdf-viewer","name":"PDF Viewer","category":"PDF","description":"Open and read a local PDF using your browser's viewer.","icon":"file"},
+{"slug":"audio-to-wav","category":"Audio","name":"Audio to WAV Converter","description":"Decode a browser-supported audio file and export uncompressed WAV.","icon":"tool"},
+{"slug":"audio-trimmer","category":"Audio","name":"Audio Trimmer","description":"Keep a selected time range from an audio file and export WAV.","icon":"tool"},
+{"slug":"reverse-audio","category":"Audio","name":"Reverse Audio","description":"Reverse audio samples locally and export a WAV copy.","icon":"tool"},
+{"slug":"merge-audio","category":"Audio","name":"Merge Audio","description":"Join compatible audio files in selection order as one WAV.","icon":"tool"},
+{"slug":"volume-booster","category":"Audio","name":"Volume Booster","description":"Adjust audio gain and export a WAV copy; clipping is reported.","icon":"tool"},
+{"slug":"audio-metadata-viewer","category":"Audio","name":"Audio Metadata Viewer","description":"Inspect decoded audio duration, sample rate and channel count.","icon":"tool"},
+{"slug":"audio-metadata-remover","category":"Audio","name":"Audio Metadata Remover","description":"Export decoded audio as WAV without original embedded metadata.","icon":"tool"},
+{"slug":"video-metadata-viewer","category":"Video","name":"Video Metadata Viewer","description":"Read duration and dimensions of browser-supported video files.","icon":"tool"},
+{"slug":"video-thumbnail-generator","category":"Video","name":"Video Thumbnail Generator","description":"Capture a frame at a selected playback time and download PNG.","icon":"tool"},
+{"slug":"notes","category":"Productivity","name":"Notes","description":"Write and save private notes in this browser.","icon":"tool"},
+{"slug":"to-do-list","category":"Productivity","name":"To Do List","description":"Add, complete and remove tasks stored locally in your browser.","icon":"tool"},
+{"slug":"stopwatch","category":"Productivity","name":"Stopwatch","description":"Measure elapsed time and record lap times.","icon":"tool"},
+{"slug":"countdown-timer","category":"Productivity","name":"Countdown Timer","description":"Set a countdown to a chosen number of minutes and seconds.","icon":"tool"},
+{"slug":"pomodoro-timer","category":"Productivity","name":"Pomodoro Timer","description":"Switch between customizable work and break timers.","icon":"tool"},
+{"slug":"calendar","category":"Productivity","name":"Calendar","description":"Browse a monthly calendar with weekday labels.","icon":"tool"},
 ...newUtilityTools,
 ];
-export const categories=['All','Image','Text','Developer','Security','Calculator','PDF','AI','SEO','Converter','Design','Web','Productivity','Office'];
+export const categories=['All','Image','Text','Developer','Security','Calculator','PDF','AI','SEO','Converter','Design','Web','Productivity','Office','Audio','Video'];
