@@ -844,3 +844,1129 @@ Object.assign(toolSeo,{
     ]
   }
 });
+
+// Practical usage and limitations for the expanded browser utilities.
+Object.assign(toolSeo,{
+  "word-frequency-counter": {
+    "primary": "Word Frequency Counter online",
+    "secondary": [],
+    "intro": "Count occurrences of each word in a text passage, including common words. Red appears three times in the sample.",
+    "steps": [
+      "Enter text.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "Red appears three times in the sample.",
+    "limitations": "Case is ignored; letters and digits define words, so punctuation and hyphens split them.",
+    "faq": [
+      {
+        "question": "What inputs does word frequency counter use?",
+        "answer": "Enter text. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Case is ignored; letters and digits define words, so punctuation and hyphens split them."
+      }
+    ]
+  },
+  "reading-time-calculator": {
+    "primary": "Reading Time Calculator online",
+    "secondary": [],
+    "intro": "Estimate silent reading time from word count and a custom reading speed. Six words at 200 words per minute take about 1.8 seconds.",
+    "steps": [
+      "Enter text, words per minute.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "Six words at 200 words per minute take about 1.8 seconds.",
+    "limitations": "Technical content and reading ability affect actual reading time.",
+    "faq": [
+      {
+        "question": "What inputs does reading time calculator use?",
+        "answer": "Enter text, words per minute. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Technical content and reading ability affect actual reading time."
+      }
+    ]
+  },
+  "speaking-time-calculator": {
+    "primary": "Speaking Time Calculator online",
+    "secondary": [],
+    "intro": "Estimate a script's spoken duration using a chosen words-per-minute pace. Ten words at 120 words per minute take five seconds.",
+    "steps": [
+      "Enter script, words per minute.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "Ten words at 120 words per minute take five seconds.",
+    "limitations": "Pauses, emphasis and audience interaction are not counted.",
+    "faq": [
+      {
+        "question": "What inputs does speaking time calculator use?",
+        "answer": "Enter script, words per minute. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Pauses, emphasis and audience interaction are not counted."
+      }
+    ]
+  },
+  "line-number-generator": {
+    "primary": "Add Line Numbers to Text online",
+    "secondary": [],
+    "intro": "Prefix every input line with a sequential number starting at a chosen value. Three lines become 1., 2. and 3. followed by their content.",
+    "steps": [
+      "Enter text, starting number.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "Three lines become 1., 2. and 3. followed by their content.",
+    "limitations": "Blank lines are numbered; numbering is plain text, not document formatting.",
+    "faq": [
+      {
+        "question": "What inputs does add line numbers to text use?",
+        "answer": "Enter text, starting number. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Blank lines are numbered; numbering is plain text, not document formatting."
+      }
+    ]
+  },
+  "remove-blank-lines": {
+    "primary": "Remove Blank Lines online",
+    "secondary": [],
+    "intro": "Delete empty or whitespace-only lines while preserving other line content. The two empty lines between first and second are removed.",
+    "steps": [
+      "Enter text.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "The two empty lines between first and second are removed.",
+    "limitations": "Whitespace within nonempty lines is retained.",
+    "faq": [
+      {
+        "question": "What inputs does remove blank lines use?",
+        "answer": "Enter text. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Whitespace within nonempty lines is retained."
+      }
+    ]
+  },
+  "shuffle-lines": {
+    "primary": "Shuffle Text Lines online",
+    "secondary": [],
+    "intro": "Randomize the order of lines using browser cryptographic randomness. Three input lines are returned in a random order.",
+    "steps": [
+      "Enter text.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "Three input lines are returned in a random order.",
+    "limitations": "Duplicate lines are retained; a shuffle can produce the original order.",
+    "faq": [
+      {
+        "question": "What inputs does shuffle text lines use?",
+        "answer": "Enter text. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Duplicate lines are retained; a shuffle can produce the original order."
+      }
+    ]
+  },
+  "extract-email-addresses": {
+    "primary": "Email Address Extractor online",
+    "secondary": [],
+    "intro": "Extract distinct common email address patterns from pasted text. The text sample contains two email addresses.",
+    "steps": [
+      "Enter text.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "The text sample contains two email addresses.",
+    "limitations": "Pattern matching is not deliverability verification; handle personal data responsibly.",
+    "faq": [
+      {
+        "question": "What inputs does email address extractor use?",
+        "answer": "Enter text. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Pattern matching is not deliverability verification; handle personal data responsibly."
+      }
+    ]
+  },
+  "extract-urls": {
+    "primary": "URL Extractor online",
+    "secondary": [],
+    "intro": "Find distinct HTTP and HTTPS URLs in plain text without visiting them. Two website links are extracted from the sample.",
+    "steps": [
+      "Enter text.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "Two website links are extracted from the sample.",
+    "limitations": "Heuristic punctuation trimming may not handle every valid URL; no URLs are fetched.",
+    "faq": [
+      {
+        "question": "What inputs does url extractor use?",
+        "answer": "Enter text. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Heuristic punctuation trimming may not handle every valid URL; no URLs are fetched."
+      }
+    ]
+  },
+  "text-prefix-suffix": {
+    "primary": "Add Prefix and Suffix to Lines online",
+    "secondary": [],
+    "intro": "Attach a custom prefix and suffix to every input line. Apple and pear can become bullet-style lines ending with an exclamation mark.",
+    "steps": [
+      "Enter text, prefix, suffix.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "Apple and pear can become bullet-style lines ending with an exclamation mark.",
+    "limitations": "Empty input lines also receive the selected prefix and suffix.",
+    "faq": [
+      {
+        "question": "What inputs does add prefix and suffix to lines use?",
+        "answer": "Enter text, prefix, suffix. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Empty input lines also receive the selected prefix and suffix."
+      }
+    ]
+  },
+  "text-truncator": {
+    "primary": "Text Truncator online",
+    "secondary": [],
+    "intro": "Shorten text to a maximum number of Unicode code points, with an optional ellipsis. A limit of eight shortens Hello world to Hello w… .",
+    "steps": [
+      "Enter text, maximum characters, add ellipsis.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "A limit of eight shortens Hello world to Hello w… .",
+    "limitations": "Unicode code points are not always perceived characters; some emoji may be split.",
+    "faq": [
+      {
+        "question": "What inputs does text truncator use?",
+        "answer": "Enter text, maximum characters, add ellipsis. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Unicode code points are not always perceived characters; some emoji may be split."
+      }
+    ]
+  },
+  "text-to-hex": {
+    "primary": "Text to Hex Converter online",
+    "secondary": [],
+    "intro": "Encode text as hexadecimal UTF-8 bytes. Hello becomes 48656c6c6f.",
+    "steps": [
+      "Enter text.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "Hello becomes 48656c6c6f.",
+    "limitations": "This encodes bytes, not encryption.",
+    "faq": [
+      {
+        "question": "What inputs does text to hex converter use?",
+        "answer": "Enter text. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "This encodes bytes, not encryption."
+      }
+    ]
+  },
+  "hex-to-text": {
+    "primary": "Hex to Text Converter online",
+    "secondary": [],
+    "intro": "Decode pairs of hexadecimal bytes as UTF-8 text. 48656c6c6f becomes Hello.",
+    "steps": [
+      "Enter hex bytes.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "48656c6c6f becomes Hello.",
+    "limitations": "Non-UTF-8 binary content cannot always be decoded as text.",
+    "faq": [
+      {
+        "question": "What inputs does hex to text converter use?",
+        "answer": "Enter hex bytes. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Non-UTF-8 binary content cannot always be decoded as text."
+      }
+    ]
+  },
+  "number-base-converter": {
+    "primary": "Number Base Converter online",
+    "secondary": [],
+    "intro": "Convert signed whole numbers between bases 2 through 36 without losing large-integer precision. Hexadecimal FF equals decimal 255.",
+    "steps": [
+      "Enter number, from base, to base.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "Hexadecimal FF equals decimal 255.",
+    "limitations": "Whole numbers only; prefixes such as 0x are not accepted.",
+    "faq": [
+      {
+        "question": "What inputs does number base converter use?",
+        "answer": "Enter number, from base, to base. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Whole numbers only; prefixes such as 0x are not accepted."
+      }
+    ]
+  },
+  "unicode-codepoint-converter": {
+    "primary": "Unicode Code Point Inspector online",
+    "secondary": [],
+    "intro": "List Unicode code point values for characters in a text string. A maps to U+0041 and 😀 maps to U+1F600.",
+    "steps": [
+      "Enter text.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "A maps to U+0041 and 😀 maps to U+1F600.",
+    "limitations": "Some displayed graphemes are sequences of multiple code points.",
+    "faq": [
+      {
+        "question": "What inputs does unicode code point inspector use?",
+        "answer": "Enter text. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Some displayed graphemes are sequences of multiple code points."
+      }
+    ]
+  },
+  "json-string-escape": {
+    "primary": "JSON String Escape online",
+    "secondary": [],
+    "intro": "Encode text into a valid quoted JSON string literal. A newline is escaped as \\n in the resulting string literal.",
+    "steps": [
+      "Enter text.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "A newline is escaped as \\n in the resulting string literal.",
+    "limitations": "Produces a string literal, not a full object schema.",
+    "faq": [
+      {
+        "question": "What inputs does json string escape use?",
+        "answer": "Enter text. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Produces a string literal, not a full object schema."
+      }
+    ]
+  },
+  "json-string-unescape": {
+    "primary": "JSON String Unescape online",
+    "secondary": [],
+    "intro": "Decode a quoted JSON string literal back into its original text. A JSON literal containing \\n becomes two lines.",
+    "steps": [
+      "Enter json string.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "A JSON literal containing \\n becomes two lines.",
+    "limitations": "Other JSON types are rejected.",
+    "faq": [
+      {
+        "question": "What inputs does json string unescape use?",
+        "answer": "Enter json string. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Other JSON types are rejected."
+      }
+    ]
+  },
+  "json-key-extractor": {
+    "primary": "JSON Key Path Extractor online",
+    "secondary": [],
+    "intro": "List paths to fields and array values in a JSON document. The sample includes /user/name and /tags/0 as JSON Pointer paths.",
+    "steps": [
+      "Enter json.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "The sample includes /user/name and /tags/0 as JSON Pointer paths.",
+    "limitations": "Array positions are zero-based; only existing paths are shown.",
+    "faq": [
+      {
+        "question": "What inputs does json key path extractor use?",
+        "answer": "Enter json. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Array positions are zero-based; only existing paths are shown."
+      }
+    ]
+  },
+  "json-array-sorter": {
+    "primary": "JSON Array Sorter online",
+    "secondary": [],
+    "intro": "Sort a JSON array of numbers or an array of strings. [8,2,10,1] sorts numerically to [1,2,8,10].",
+    "steps": [
+      "Enter json array, direction.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "[8,2,10,1] sorts numerically to [1,2,8,10].",
+    "limitations": "Mixed-type arrays and object entries are not supported.",
+    "faq": [
+      {
+        "question": "What inputs does json array sorter use?",
+        "answer": "Enter json array, direction. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Mixed-type arrays and object entries are not supported."
+      }
+    ]
+  },
+  "url-query-builder": {
+    "primary": "URL Query Builder online",
+    "secondary": [],
+    "intro": "Append or replace query parameters in an HTTP or HTTPS URL using key=value lines. A query for free tools is encoded with a page parameter.",
+    "steps": [
+      "Enter base url, parameters.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "A query for free tools is encoded with a page parameter.",
+    "limitations": "Repeated parameter keys are replaced; URL is not fetched.",
+    "faq": [
+      {
+        "question": "What inputs does url query builder use?",
+        "answer": "Enter base url, parameters. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Repeated parameter keys are replaced; URL is not fetched."
+      }
+    ]
+  },
+  "base64url-encoder": {
+    "primary": "Base64URL Encoder online",
+    "secondary": [],
+    "intro": "Encode UTF-8 text into the URL-safe Base64 alphabet without padding. URL-safe encoding replaces plus and slash and removes padding.",
+    "steps": [
+      "Enter text.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "URL-safe encoding replaces plus and slash and removes padding.",
+    "limitations": "Encoding is not encryption.",
+    "faq": [
+      {
+        "question": "What inputs does base64url encoder use?",
+        "answer": "Enter text. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Encoding is not encryption."
+      }
+    ]
+  },
+  "base64url-decoder": {
+    "primary": "Base64URL Decoder online",
+    "secondary": [],
+    "intro": "Decode URL-safe Base64 text as UTF-8 characters. aGVsbG8_ decodes to hello?.",
+    "steps": [
+      "Enter base64url.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "aGVsbG8_ decodes to hello?.",
+    "limitations": "Binary or non-UTF-8 input may not be readable text.",
+    "faq": [
+      {
+        "question": "What inputs does base64url decoder use?",
+        "answer": "Enter base64url. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Binary or non-UTF-8 input may not be readable text."
+      }
+    ]
+  },
+  "sha512-hash-generator": {
+    "primary": "SHA-512 Hash Generator online",
+    "secondary": [],
+    "intro": "Generate a SHA-512 hexadecimal digest of UTF-8 text locally. The text abc produces a repeatable 128-character hexadecimal digest.",
+    "steps": [
+      "Enter text.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "The text abc produces a repeatable 128-character hexadecimal digest.",
+    "limitations": "Hashing does not encrypt data; do not use plain SHA-512 for password storage.",
+    "faq": [
+      {
+        "question": "What inputs does sha-512 hash generator use?",
+        "answer": "Enter text. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Hashing does not encrypt data; do not use plain SHA-512 for password storage."
+      }
+    ]
+  },
+  "sha384-hash-generator": {
+    "primary": "SHA-384 Hash Generator online",
+    "secondary": [],
+    "intro": "Generate a SHA-384 digest from UTF-8 text for checksum comparisons. The text abc yields a 96-character hexadecimal digest.",
+    "steps": [
+      "Enter text.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "The text abc yields a 96-character hexadecimal digest.",
+    "limitations": "Hash output is one-way and not encryption.",
+    "faq": [
+      {
+        "question": "What inputs does sha-384 hash generator use?",
+        "answer": "Enter text. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Hash output is one-way and not encryption."
+      }
+    ]
+  },
+  "secure-token-generator": {
+    "primary": "Secure Random Token Generator online",
+    "secondary": [],
+    "intro": "Generate random hexadecimal tokens from cryptographically secure browser bytes. 32 bytes produce a token with 64 hexadecimal characters.",
+    "steps": [
+      "Enter random bytes, number of tokens.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "32 bytes produce a token with 64 hexadecimal characters.",
+    "limitations": "Tokens should be treated as secrets; storage and rotation remain your responsibility.",
+    "faq": [
+      {
+        "question": "What inputs does secure random token generator use?",
+        "answer": "Enter random bytes, number of tokens. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Tokens should be treated as secrets; storage and rotation remain your responsibility."
+      }
+    ]
+  },
+  "hmac-sha256-generator": {
+    "primary": "HMAC-SHA256 Generator online",
+    "secondary": [],
+    "intro": "Compute a keyed HMAC-SHA256 digest for a message using Web Crypto. The example is a common HMAC test vector using key as its test secret.",
+    "steps": [
+      "Enter message, secret key (test value).",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "The example is a common HMAC test vector using key as its test secret.",
+    "limitations": "Use only authorized test values; this does not replace server-side secret management.",
+    "faq": [
+      {
+        "question": "What inputs does hmac-sha256 generator use?",
+        "answer": "Enter message, secret key (test value). You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Use only authorized test values; this does not replace server-side secret management."
+      }
+    ]
+  },
+  "date-difference-calculator": {
+    "primary": "Date Difference Calculator online",
+    "secondary": [],
+    "intro": "Count calendar days and full weeks between two dates using UTC dates. January 1 to January 31 spans 30 elapsed days.",
+    "steps": [
+      "Enter start date, end date.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "January 1 to January 31 spans 30 elapsed days.",
+    "limitations": "Start day is excluded from elapsed-day count.",
+    "faq": [
+      {
+        "question": "What inputs does date difference calculator use?",
+        "answer": "Enter start date, end date. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Start day is excluded from elapsed-day count."
+      }
+    ]
+  },
+  "add-days-to-date": {
+    "primary": "Add or Subtract Days from Date online",
+    "secondary": [],
+    "intro": "Find the calendar date a specified number of days before or after a starting date. Seven days after December 24, 2026 is December 31.",
+    "steps": [
+      "Enter starting date, days to add (negative to subtract).",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "Seven days after December 24, 2026 is December 31.",
+    "limitations": "Uses calendar days, including weekends and holidays.",
+    "faq": [
+      {
+        "question": "What inputs does add or subtract days from date use?",
+        "answer": "Enter starting date, days to add (negative to subtract). You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Uses calendar days, including weekends and holidays."
+      }
+    ]
+  },
+  "day-of-week-calculator": {
+    "primary": "Day of Week Calculator online",
+    "secondary": [],
+    "intro": "Find the weekday corresponding to a Gregorian calendar date. December 24, 2026 falls on Thursday.",
+    "steps": [
+      "Enter date.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "December 24, 2026 falls on Thursday.",
+    "limitations": "Uses the proleptic Gregorian calendar, not historical local calendar changes.",
+    "faq": [
+      {
+        "question": "What inputs does day of week calculator use?",
+        "answer": "Enter date. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Uses the proleptic Gregorian calendar, not historical local calendar changes."
+      }
+    ]
+  },
+  "week-number-calculator": {
+    "primary": "ISO Week Number Calculator online",
+    "secondary": [],
+    "intro": "Find the ISO 8601 week number and week-year for a date. January 1, 2027 belongs to ISO week 53 of 2026.",
+    "steps": [
+      "Enter date.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "January 1, 2027 belongs to ISO week 53 of 2026.",
+    "limitations": "ISO weeks begin on Monday; local week numbering may differ.",
+    "faq": [
+      {
+        "question": "What inputs does iso week number calculator use?",
+        "answer": "Enter date. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "ISO weeks begin on Monday; local week numbering may differ."
+      }
+    ]
+  },
+  "time-duration-calculator": {
+    "primary": "Time Duration Calculator online",
+    "secondary": [],
+    "intro": "Calculate elapsed minutes and hours between two clock times, crossing midnight if necessary. 22:30 to 01:15 is 2 hours and 45 minutes.",
+    "steps": [
+      "Enter start time, end time.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "22:30 to 01:15 is 2 hours and 45 minutes.",
+    "limitations": "Assumes less than one day; matching times mean zero duration.",
+    "faq": [
+      {
+        "question": "What inputs does time duration calculator use?",
+        "answer": "Enter start time, end time. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Assumes less than one day; matching times mean zero duration."
+      }
+    ]
+  },
+  "work-hours-calculator": {
+    "primary": "Work Hours Calculator online",
+    "secondary": [],
+    "intro": "Calculate net working hours after a break and estimate pay at a supplied hourly rate. 09:00–17:30 with a 30 minute break yields eight paid hours.",
+    "steps": [
+      "Enter start time, end time, break minutes, hourly rate.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "09:00–17:30 with a 30 minute break yields eight paid hours.",
+    "limitations": "Assumes one shift under 24 hours; overtime, tax and payroll rules are not included.",
+    "faq": [
+      {
+        "question": "What inputs does work hours calculator use?",
+        "answer": "Enter start time, end time, break minutes, hourly rate. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Assumes one shift under 24 hours; overtime, tax and payroll rules are not included."
+      }
+    ]
+  },
+  "mode-calculator": {
+    "primary": "Mode Calculator online",
+    "secondary": [],
+    "intro": "Find all most frequently occurring numeric values in a dataset. 2 and 3 both appear twice, giving two modes.",
+    "steps": [
+      "Enter numbers.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "2 and 3 both appear twice, giving two modes.",
+    "limitations": "If all numbers occur once, this tool reports no repeated mode.",
+    "faq": [
+      {
+        "question": "What inputs does mode calculator use?",
+        "answer": "Enter numbers. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "If all numbers occur once, this tool reports no repeated mode."
+      }
+    ]
+  },
+  "range-calculator": {
+    "primary": "Data Range Calculator online",
+    "secondary": [],
+    "intro": "Calculate minimum, maximum and range from a numeric dataset. The range of 5,2,8,12 is 10.",
+    "steps": [
+      "Enter numbers.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "The range of 5,2,8,12 is 10.",
+    "limitations": "Range uses extremes and is sensitive to outliers.",
+    "faq": [
+      {
+        "question": "What inputs does data range calculator use?",
+        "answer": "Enter numbers. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Range uses extremes and is sensitive to outliers."
+      }
+    ]
+  },
+  "factorial-calculator": {
+    "primary": "Factorial Calculator online",
+    "secondary": [],
+    "intro": "Find the exact factorial of an integer from zero through 1000. 10! is 3628800.",
+    "steps": [
+      "Enter nonnegative integer.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "10! is 3628800.",
+    "limitations": "Only nonnegative integers are accepted; size is capped at 1000.",
+    "faq": [
+      {
+        "question": "What inputs does factorial calculator use?",
+        "answer": "Enter nonnegative integer. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Only nonnegative integers are accepted; size is capped at 1000."
+      }
+    ]
+  },
+  "prime-number-checker": {
+    "primary": "Prime Number Checker online",
+    "secondary": [],
+    "intro": "Determine whether a whole number up to one trillion is prime. 97 is prime; 99 is divisible by 3.",
+    "steps": [
+      "Enter integer.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "97 is prime; 99 is divisible by 3.",
+    "limitations": "Limited to integers up to one trillion.",
+    "faq": [
+      {
+        "question": "What inputs does prime number checker use?",
+        "answer": "Enter integer. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Limited to integers up to one trillion."
+      }
+    ]
+  },
+  "permutation-combination-calculator": {
+    "primary": "Permutation and Combination Calculator online",
+    "secondary": [],
+    "intro": "Calculate exact nPr and nCr counts for selections without replacement. Choosing three from ten gives 120 combinations or 720 ordered selections.",
+    "steps": [
+      "Enter total items n, chosen items r.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "Choosing three from ten gives 120 combinations or 720 ordered selections.",
+    "limitations": "Assumes distinct items and no replacement.",
+    "faq": [
+      {
+        "question": "What inputs does permutation and combination calculator use?",
+        "answer": "Enter total items n, chosen items r. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Assumes distinct items and no replacement."
+      }
+    ]
+  },
+  "circle-calculator": {
+    "primary": "Circle Calculator online",
+    "secondary": [],
+    "intro": "Calculate circle area, circumference and diameter from a radius. A radius of 5 gives a diameter of 10 and area near 78.54 square units.",
+    "steps": [
+      "Enter radius.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "A radius of 5 gives a diameter of 10 and area near 78.54 square units.",
+    "limitations": "Results use a floating-point approximation of pi.",
+    "faq": [
+      {
+        "question": "What inputs does circle calculator use?",
+        "answer": "Enter radius. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Results use a floating-point approximation of pi."
+      }
+    ]
+  },
+  "triangle-area-calculator": {
+    "primary": "Triangle Area Calculator online",
+    "secondary": [],
+    "intro": "Calculate triangle area using perpendicular height and base length. A base of 10 and height of 6 produces area 30.",
+    "steps": [
+      "Enter base, perpendicular height.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "A base of 10 and height of 6 produces area 30.",
+    "limitations": "Height must be perpendicular to the base, with matching units.",
+    "faq": [
+      {
+        "question": "What inputs does triangle area calculator use?",
+        "answer": "Enter base, perpendicular height. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Height must be perpendicular to the base, with matching units."
+      }
+    ]
+  },
+  "sphere-volume-calculator": {
+    "primary": "Sphere Volume Calculator online",
+    "secondary": [],
+    "intro": "Compute sphere volume and surface area from its radius. Radius 3 produces volume about 113.1 cubic units.",
+    "steps": [
+      "Enter radius.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "Radius 3 produces volume about 113.1 cubic units.",
+    "limitations": "Assumes a perfect sphere.",
+    "faq": [
+      {
+        "question": "What inputs does sphere volume calculator use?",
+        "answer": "Enter radius. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Assumes a perfect sphere."
+      }
+    ]
+  },
+  "angle-converter": {
+    "primary": "Angle Converter online",
+    "secondary": [],
+    "intro": "Convert angles between degrees, radians and turns. 180 degrees equals pi radians.",
+    "steps": [
+      "Enter angle, from, to.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "180 degrees equals pi radians.",
+    "limitations": "Does not normalize angles to a single rotation.",
+    "faq": [
+      {
+        "question": "What inputs does angle converter use?",
+        "answer": "Enter angle, from, to. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Does not normalize angles to a single rotation."
+      }
+    ]
+  },
+  "frequency-converter": {
+    "primary": "Frequency Converter online",
+    "secondary": [],
+    "intro": "Convert frequency values between Hz, kHz, MHz and GHz. 2400 MHz equals 2.4 GHz.",
+    "steps": [
+      "Enter frequency, from, to.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "2400 MHz equals 2.4 GHz.",
+    "limitations": "Uses decimal SI prefixes.",
+    "faq": [
+      {
+        "question": "What inputs does frequency converter use?",
+        "answer": "Enter frequency, from, to. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Uses decimal SI prefixes."
+      }
+    ]
+  },
+  "force-converter": {
+    "primary": "Force Converter online",
+    "secondary": [],
+    "intro": "Convert force between newtons, kilonewtons and pound-force. 1 kilonewton equals 1000 newtons.",
+    "steps": [
+      "Enter force, from, to.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "1 kilonewton equals 1000 newtons.",
+    "limitations": "Force is not the same physical quantity as mass.",
+    "faq": [
+      {
+        "question": "What inputs does force converter use?",
+        "answer": "Enter force, from, to. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Force is not the same physical quantity as mass."
+      }
+    ]
+  },
+  "torque-converter": {
+    "primary": "Torque Converter online",
+    "secondary": [],
+    "intro": "Convert torque between newton metres, pound-feet and pound-inches. 12 pound-inches equals one pound-foot.",
+    "steps": [
+      "Enter torque, from, to.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "12 pound-inches equals one pound-foot.",
+    "limitations": "Follow manufacturer torque specifications; this only converts units.",
+    "faq": [
+      {
+        "question": "What inputs does torque converter use?",
+        "answer": "Enter torque, from, to. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Follow manufacturer torque specifications; this only converts units."
+      }
+    ]
+  },
+  "data-rate-converter": {
+    "primary": "Data Rate Converter online",
+    "secondary": [],
+    "intro": "Convert decimal data rates between bits and bytes per second. 100 Mbps is 12.5 MB/s before protocol overhead.",
+    "steps": [
+      "Enter data rate, from, to.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "100 Mbps is 12.5 MB/s before protocol overhead.",
+    "limitations": "Decimal prefixes are used, not binary storage units.",
+    "faq": [
+      {
+        "question": "What inputs does data rate converter use?",
+        "answer": "Enter data rate, from, to. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Decimal prefixes are used, not binary storage units."
+      }
+    ]
+  },
+  "px-rem-converter": {
+    "primary": "Pixel to REM Converter online",
+    "secondary": [],
+    "intro": "Convert CSS pixel values to rem using a custom root font size, or convert rem back to pixels. 24px divided by a 16px root font size equals 1.5rem.",
+    "steps": [
+      "Enter value, root font size (px), conversion.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "24px divided by a 16px root font size equals 1.5rem.",
+    "limitations": "Actual rendering depends on the root font size in the page.",
+    "faq": [
+      {
+        "question": "What inputs does pixel to rem converter use?",
+        "answer": "Enter value, root font size (px), conversion. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Actual rendering depends on the root font size in the page."
+      }
+    ]
+  },
+  "css-clamp-generator": {
+    "primary": "CSS Fluid Clamp Generator online",
+    "secondary": [],
+    "intro": "Generate a CSS clamp expression for a size that scales between two viewport widths. A 16px to 32px range scales across viewport widths 320px to 1280px.",
+    "steps": [
+      "Enter minimum size (px), maximum size (px), minimum viewport (px), maximum viewport (px).",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "A 16px to 32px range scales across viewport widths 320px to 1280px.",
+    "limitations": "Uses px size bounds; test responsiveness and zoom in your layout.",
+    "faq": [
+      {
+        "question": "What inputs does css fluid clamp generator use?",
+        "answer": "Enter minimum size (px), maximum size (px), minimum viewport (px), maximum viewport (px). You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Uses px size bounds; test responsiveness and zoom in your layout."
+      }
+    ]
+  },
+  "cost-per-click-calculator": {
+    "primary": "Cost per Click Calculator online",
+    "secondary": [],
+    "intro": "Calculate average advertising spend per click. 150 spend for 300 clicks costs 0.50 each.",
+    "steps": [
+      "Enter ad spend, clicks.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "150 spend for 300 clicks costs 0.50 each.",
+    "limitations": "Does not measure conversion quality or include costs outside the entered spend.",
+    "faq": [
+      {
+        "question": "What inputs does cost per click calculator use?",
+        "answer": "Enter ad spend, clicks. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Does not measure conversion quality or include costs outside the entered spend."
+      }
+    ]
+  },
+  "cpm-calculator": {
+    "primary": "CPM Calculator online",
+    "secondary": [],
+    "intro": "Calculate advertising cost per thousand impressions from spend and impression count. 75 spend across 30,000 impressions gives CPM 2.50.",
+    "steps": [
+      "Enter ad spend, impressions.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "75 spend across 30,000 impressions gives CPM 2.50.",
+    "limitations": "Impressions can include repeat viewers and do not measure clicks or sales.",
+    "faq": [
+      {
+        "question": "What inputs does cpm calculator use?",
+        "answer": "Enter ad spend, impressions. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Impressions can include repeat viewers and do not measure clicks or sales."
+      }
+    ]
+  },
+  "ctr-calculator": {
+    "primary": "Click Through Rate Calculator online",
+    "secondary": [],
+    "intro": "Calculate click-through rate from impressions and clicks. 250 clicks from 10000 impressions yields 2.5%.",
+    "steps": [
+      "Enter impressions, clicks.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "250 clicks from 10000 impressions yields 2.5%.",
+    "limitations": "Use comparable click and impression counts from the same period.",
+    "faq": [
+      {
+        "question": "What inputs does click through rate calculator use?",
+        "answer": "Enter impressions, clicks. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Use comparable click and impression counts from the same period."
+      }
+    ]
+  },
+  "cost-savings-calculator": {
+    "primary": "Cost Savings Calculator online",
+    "secondary": [],
+    "intro": "Calculate amount saved and percentage savings when replacing an old cost with a lower cost. Reducing a cost from 240 to 180 saves 60, or 25%.",
+    "steps": [
+      "Enter original cost, new cost.",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "Reducing a cost from 240 to 180 saves 60, or 25%.",
+    "limitations": "A negative savings rate means the new cost is higher.",
+    "faq": [
+      {
+        "question": "What inputs does cost savings calculator use?",
+        "answer": "Enter original cost, new cost. You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "A negative savings rate means the new cost is higher."
+      }
+    ]
+  },
+  "price-percentage-increase-calculator": {
+    "primary": "Price After Percentage Increase online",
+    "secondary": [],
+    "intro": "Calculate the new price and amount added after a percentage increase. Increasing 80 by 25% yields 100.",
+    "steps": [
+      "Enter original price, increase (%).",
+      "Run the tool to generate the result in your browser.",
+      "Check the result against your source input and the example before using it."
+    ],
+    "example": "Increasing 80 by 25% yields 100.",
+    "limitations": "Assumes a single percentage adjustment, not compound increases.",
+    "faq": [
+      {
+        "question": "What inputs does price after percentage increase use?",
+        "answer": "Enter original price, increase (%). You can replace the sample values with your own."
+      },
+      {
+        "question": "What are the limitations of this tool?",
+        "answer": "Assumes a single percentage adjustment, not compound increases."
+      }
+    ]
+  }
+});

@@ -2586,6 +2586,950 @@ utilityDefinitions.push(...[
     ]
   }
 ]);
+utilityDefinitions.push(...[
+  {
+    "category": "Text",
+    "slug": "word-frequency-counter",
+    "name": "Word Frequency Counter",
+    "description": "Count occurrences of each word in a text passage, including common words.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "Red blue red green blue red",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Text",
+    "slug": "reading-time-calculator",
+    "name": "Reading Time Calculator",
+    "description": "Estimate silent reading time from word count and a custom reading speed.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "A short example has five words.",
+        "type": "textarea"
+      },
+      {
+        "label": "Words per minute",
+        "value": "200",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Text",
+    "slug": "speaking-time-calculator",
+    "name": "Speaking Time Calculator",
+    "description": "Estimate a script's spoken duration using a chosen words-per-minute pace.",
+    "fields": [
+      {
+        "label": "Script",
+        "value": "Welcome to the show and thank you for joining us.",
+        "type": "textarea"
+      },
+      {
+        "label": "Words per minute",
+        "value": "120",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Text",
+    "slug": "line-number-generator",
+    "name": "Add Line Numbers to Text",
+    "description": "Prefix every input line with a sequential number starting at a chosen value.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "First\nSecond\nThird",
+        "type": "textarea"
+      },
+      {
+        "label": "Starting number",
+        "value": "1",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Text",
+    "slug": "remove-blank-lines",
+    "name": "Remove Blank Lines",
+    "description": "Delete empty or whitespace-only lines while preserving other line content.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "first\n\n  \nsecond",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Text",
+    "slug": "shuffle-lines",
+    "name": "Shuffle Text Lines",
+    "description": "Randomize the order of lines using browser cryptographic randomness.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "apple\nbanana\ncherry",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Text",
+    "slug": "extract-email-addresses",
+    "name": "Email Address Extractor",
+    "description": "Extract distinct common email address patterns from pasted text.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "Contact hello@example.com or team@example.org",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Text",
+    "slug": "extract-urls",
+    "name": "URL Extractor",
+    "description": "Find distinct HTTP and HTTPS URLs in plain text without visiting them.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "See https://example.com and https://example.org/page",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Text",
+    "slug": "text-prefix-suffix",
+    "name": "Add Prefix and Suffix to Lines",
+    "description": "Attach a custom prefix and suffix to every input line.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "apple\npear",
+        "type": "textarea"
+      },
+      {
+        "label": "Prefix",
+        "value": "- ",
+        "type": "text"
+      },
+      {
+        "label": "Suffix",
+        "value": "!",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "category": "Text",
+    "slug": "text-truncator",
+    "name": "Text Truncator",
+    "description": "Shorten text to a maximum number of Unicode code points, with an optional ellipsis.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "Hello world",
+        "type": "textarea"
+      },
+      {
+        "label": "Maximum characters",
+        "value": "8",
+        "type": "number"
+      },
+      {
+        "label": "Add ellipsis",
+        "value": "Yes",
+        "type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "text-to-hex",
+    "name": "Text to Hex Converter",
+    "description": "Encode text as hexadecimal UTF-8 bytes.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "Hello",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "hex-to-text",
+    "name": "Hex to Text Converter",
+    "description": "Decode pairs of hexadecimal bytes as UTF-8 text.",
+    "fields": [
+      {
+        "label": "Hex bytes",
+        "value": "48656c6c6f",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "number-base-converter",
+    "name": "Number Base Converter",
+    "description": "Convert signed whole numbers between bases 2 through 36 without losing large-integer precision.",
+    "fields": [
+      {
+        "label": "Number",
+        "value": "FF",
+        "type": "text"
+      },
+      {
+        "label": "From base",
+        "value": "16",
+        "type": "number"
+      },
+      {
+        "label": "To base",
+        "value": "10",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "unicode-codepoint-converter",
+    "name": "Unicode Code Point Inspector",
+    "description": "List Unicode code point values for characters in a text string.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "A😀",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "json-string-escape",
+    "name": "JSON String Escape",
+    "description": "Encode text into a valid quoted JSON string literal.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "Line 1\nLine 2",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "json-string-unescape",
+    "name": "JSON String Unescape",
+    "description": "Decode a quoted JSON string literal back into its original text.",
+    "fields": [
+      {
+        "label": "JSON string",
+        "value": "\"Line 1\\nLine 2\"",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "json-key-extractor",
+    "name": "JSON Key Path Extractor",
+    "description": "List paths to fields and array values in a JSON document.",
+    "fields": [
+      {
+        "label": "JSON",
+        "value": "{\"user\":{\"name\":\"Ali\"},\"tags\":[\"a\",\"b\"]}",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "json-array-sorter",
+    "name": "JSON Array Sorter",
+    "description": "Sort a JSON array of numbers or an array of strings.",
+    "fields": [
+      {
+        "label": "JSON array",
+        "value": "[8,2,10,1]",
+        "type": "textarea"
+      },
+      {
+        "label": "Direction",
+        "value": "Ascending",
+        "type": "select",
+        "options": [
+          "Ascending",
+          "Descending"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "url-query-builder",
+    "name": "URL Query Builder",
+    "description": "Append or replace query parameters in an HTTP or HTTPS URL using key=value lines.",
+    "fields": [
+      {
+        "label": "Base URL",
+        "value": "https://example.com/search",
+        "type": "text"
+      },
+      {
+        "label": "Parameters",
+        "value": "q=free tools\npage=2",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "base64url-encoder",
+    "name": "Base64URL Encoder",
+    "description": "Encode UTF-8 text into the URL-safe Base64 alphabet without padding.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "hello?",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "base64url-decoder",
+    "name": "Base64URL Decoder",
+    "description": "Decode URL-safe Base64 text as UTF-8 characters.",
+    "fields": [
+      {
+        "label": "Base64URL",
+        "value": "aGVsbG8_",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Security",
+    "slug": "sha512-hash-generator",
+    "name": "SHA-512 Hash Generator",
+    "description": "Generate a SHA-512 hexadecimal digest of UTF-8 text locally.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "abc",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Security",
+    "slug": "sha384-hash-generator",
+    "name": "SHA-384 Hash Generator",
+    "description": "Generate a SHA-384 digest from UTF-8 text for checksum comparisons.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "abc",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Security",
+    "slug": "secure-token-generator",
+    "name": "Secure Random Token Generator",
+    "description": "Generate random hexadecimal tokens from cryptographically secure browser bytes.",
+    "fields": [
+      {
+        "label": "Random bytes",
+        "value": "32",
+        "type": "number"
+      },
+      {
+        "label": "Number of tokens",
+        "value": "2",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Security",
+    "slug": "hmac-sha256-generator",
+    "name": "HMAC-SHA256 Generator",
+    "description": "Compute a keyed HMAC-SHA256 digest for a message using Web Crypto.",
+    "fields": [
+      {
+        "label": "Message",
+        "value": "The quick brown fox jumps over the lazy dog",
+        "type": "textarea"
+      },
+      {
+        "label": "Secret key (test value)",
+        "value": "key",
+        "type": "password"
+      }
+    ]
+  },
+  {
+    "category": "Productivity",
+    "slug": "date-difference-calculator",
+    "name": "Date Difference Calculator",
+    "description": "Count calendar days and full weeks between two dates using UTC dates.",
+    "fields": [
+      {
+        "label": "Start date",
+        "value": "2026-01-01",
+        "type": "date"
+      },
+      {
+        "label": "End date",
+        "value": "2026-01-31",
+        "type": "date"
+      }
+    ]
+  },
+  {
+    "category": "Productivity",
+    "slug": "add-days-to-date",
+    "name": "Add or Subtract Days from Date",
+    "description": "Find the calendar date a specified number of days before or after a starting date.",
+    "fields": [
+      {
+        "label": "Starting date",
+        "value": "2026-12-24",
+        "type": "date"
+      },
+      {
+        "label": "Days to add (negative to subtract)",
+        "value": "7",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Productivity",
+    "slug": "day-of-week-calculator",
+    "name": "Day of Week Calculator",
+    "description": "Find the weekday corresponding to a Gregorian calendar date.",
+    "fields": [
+      {
+        "label": "Date",
+        "value": "2026-12-24",
+        "type": "date"
+      }
+    ]
+  },
+  {
+    "category": "Productivity",
+    "slug": "week-number-calculator",
+    "name": "ISO Week Number Calculator",
+    "description": "Find the ISO 8601 week number and week-year for a date.",
+    "fields": [
+      {
+        "label": "Date",
+        "value": "2027-01-01",
+        "type": "date"
+      }
+    ]
+  },
+  {
+    "category": "Productivity",
+    "slug": "time-duration-calculator",
+    "name": "Time Duration Calculator",
+    "description": "Calculate elapsed minutes and hours between two clock times, crossing midnight if necessary.",
+    "fields": [
+      {
+        "label": "Start time",
+        "value": "22:30",
+        "type": "time"
+      },
+      {
+        "label": "End time",
+        "value": "01:15",
+        "type": "time"
+      }
+    ]
+  },
+  {
+    "category": "Productivity",
+    "slug": "work-hours-calculator",
+    "name": "Work Hours Calculator",
+    "description": "Calculate net working hours after a break and estimate pay at a supplied hourly rate.",
+    "fields": [
+      {
+        "label": "Start time",
+        "value": "09:00",
+        "type": "time"
+      },
+      {
+        "label": "End time",
+        "value": "17:30",
+        "type": "time"
+      },
+      {
+        "label": "Break minutes",
+        "value": "30",
+        "type": "number"
+      },
+      {
+        "label": "Hourly rate",
+        "value": "20",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "mode-calculator",
+    "name": "Mode Calculator",
+    "description": "Find all most frequently occurring numeric values in a dataset.",
+    "fields": [
+      {
+        "label": "Numbers",
+        "value": "1,2,2,3,3,4",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "range-calculator",
+    "name": "Data Range Calculator",
+    "description": "Calculate minimum, maximum and range from a numeric dataset.",
+    "fields": [
+      {
+        "label": "Numbers",
+        "value": "5,2,8,12",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "factorial-calculator",
+    "name": "Factorial Calculator",
+    "description": "Find the exact factorial of an integer from zero through 1000.",
+    "fields": [
+      {
+        "label": "Nonnegative integer",
+        "value": "10",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "prime-number-checker",
+    "name": "Prime Number Checker",
+    "description": "Determine whether a whole number up to one trillion is prime.",
+    "fields": [
+      {
+        "label": "Integer",
+        "value": "97",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "permutation-combination-calculator",
+    "name": "Permutation and Combination Calculator",
+    "description": "Calculate exact nPr and nCr counts for selections without replacement.",
+    "fields": [
+      {
+        "label": "Total items n",
+        "value": "10",
+        "type": "number"
+      },
+      {
+        "label": "Chosen items r",
+        "value": "3",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "circle-calculator",
+    "name": "Circle Calculator",
+    "description": "Calculate circle area, circumference and diameter from a radius.",
+    "fields": [
+      {
+        "label": "Radius",
+        "value": "5",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "triangle-area-calculator",
+    "name": "Triangle Area Calculator",
+    "description": "Calculate triangle area using perpendicular height and base length.",
+    "fields": [
+      {
+        "label": "Base",
+        "value": "10",
+        "type": "number"
+      },
+      {
+        "label": "Perpendicular height",
+        "value": "6",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "sphere-volume-calculator",
+    "name": "Sphere Volume Calculator",
+    "description": "Compute sphere volume and surface area from its radius.",
+    "fields": [
+      {
+        "label": "Radius",
+        "value": "3",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Converter",
+    "slug": "angle-converter",
+    "name": "Angle Converter",
+    "description": "Convert angles between degrees, radians and turns.",
+    "fields": [
+      {
+        "label": "Angle",
+        "value": "180",
+        "type": "number"
+      },
+      {
+        "label": "From",
+        "value": "Degrees",
+        "type": "select",
+        "options": [
+          "Degrees",
+          "Radians",
+          "Turns"
+        ]
+      },
+      {
+        "label": "To",
+        "value": "Radians",
+        "type": "select",
+        "options": [
+          "Degrees",
+          "Radians",
+          "Turns"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Converter",
+    "slug": "frequency-converter",
+    "name": "Frequency Converter",
+    "description": "Convert frequency values between Hz, kHz, MHz and GHz.",
+    "fields": [
+      {
+        "label": "Frequency",
+        "value": "2400",
+        "type": "number"
+      },
+      {
+        "label": "From",
+        "value": "MHz",
+        "type": "select",
+        "options": [
+          "Hz",
+          "kHz",
+          "MHz",
+          "GHz"
+        ]
+      },
+      {
+        "label": "To",
+        "value": "GHz",
+        "type": "select",
+        "options": [
+          "Hz",
+          "kHz",
+          "MHz",
+          "GHz"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Converter",
+    "slug": "force-converter",
+    "name": "Force Converter",
+    "description": "Convert force between newtons, kilonewtons and pound-force.",
+    "fields": [
+      {
+        "label": "Force",
+        "value": "1",
+        "type": "number"
+      },
+      {
+        "label": "From",
+        "value": "kN",
+        "type": "select",
+        "options": [
+          "N",
+          "kN",
+          "lbf"
+        ]
+      },
+      {
+        "label": "To",
+        "value": "N",
+        "type": "select",
+        "options": [
+          "N",
+          "kN",
+          "lbf"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Converter",
+    "slug": "torque-converter",
+    "name": "Torque Converter",
+    "description": "Convert torque between newton metres, pound-feet and pound-inches.",
+    "fields": [
+      {
+        "label": "Torque",
+        "value": "12",
+        "type": "number"
+      },
+      {
+        "label": "From",
+        "value": "lbf·in",
+        "type": "select",
+        "options": [
+          "N·m",
+          "lbf·ft",
+          "lbf·in"
+        ]
+      },
+      {
+        "label": "To",
+        "value": "lbf·ft",
+        "type": "select",
+        "options": [
+          "N·m",
+          "lbf·ft",
+          "lbf·in"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Converter",
+    "slug": "data-rate-converter",
+    "name": "Data Rate Converter",
+    "description": "Convert decimal data rates between bits and bytes per second.",
+    "fields": [
+      {
+        "label": "Data rate",
+        "value": "100",
+        "type": "number"
+      },
+      {
+        "label": "From",
+        "value": "Mbps",
+        "type": "select",
+        "options": [
+          "bps",
+          "kbps",
+          "Mbps",
+          "Gbps",
+          "B/s",
+          "kB/s",
+          "MB/s",
+          "GB/s"
+        ]
+      },
+      {
+        "label": "To",
+        "value": "MB/s",
+        "type": "select",
+        "options": [
+          "bps",
+          "kbps",
+          "Mbps",
+          "Gbps",
+          "B/s",
+          "kB/s",
+          "MB/s",
+          "GB/s"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Design",
+    "slug": "px-rem-converter",
+    "name": "Pixel to REM Converter",
+    "description": "Convert CSS pixel values to rem using a custom root font size, or convert rem back to pixels.",
+    "fields": [
+      {
+        "label": "Value",
+        "value": "24",
+        "type": "number"
+      },
+      {
+        "label": "Root font size (px)",
+        "value": "16",
+        "type": "number"
+      },
+      {
+        "label": "Conversion",
+        "value": "px to rem",
+        "type": "select",
+        "options": [
+          "px to rem",
+          "rem to px"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Design",
+    "slug": "css-clamp-generator",
+    "name": "CSS Fluid Clamp Generator",
+    "description": "Generate a CSS clamp expression for a size that scales between two viewport widths.",
+    "fields": [
+      {
+        "label": "Minimum size (px)",
+        "value": "16",
+        "type": "number"
+      },
+      {
+        "label": "Maximum size (px)",
+        "value": "32",
+        "type": "number"
+      },
+      {
+        "label": "Minimum viewport (px)",
+        "value": "320",
+        "type": "number"
+      },
+      {
+        "label": "Maximum viewport (px)",
+        "value": "1280",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Ecommerce",
+    "slug": "cost-per-click-calculator",
+    "name": "Cost per Click Calculator",
+    "description": "Calculate average advertising spend per click.",
+    "fields": [
+      {
+        "label": "Ad spend",
+        "value": "150",
+        "type": "number"
+      },
+      {
+        "label": "Clicks",
+        "value": "300",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Ecommerce",
+    "slug": "cpm-calculator",
+    "name": "CPM Calculator",
+    "description": "Calculate advertising cost per thousand impressions from spend and impression count.",
+    "fields": [
+      {
+        "label": "Ad spend",
+        "value": "75",
+        "type": "number"
+      },
+      {
+        "label": "Impressions",
+        "value": "30000",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Ecommerce",
+    "slug": "ctr-calculator",
+    "name": "Click Through Rate Calculator",
+    "description": "Calculate click-through rate from impressions and clicks.",
+    "fields": [
+      {
+        "label": "Impressions",
+        "value": "10000",
+        "type": "number"
+      },
+      {
+        "label": "Clicks",
+        "value": "250",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Calculator",
+    "slug": "cost-savings-calculator",
+    "name": "Cost Savings Calculator",
+    "description": "Calculate amount saved and percentage savings when replacing an old cost with a lower cost.",
+    "fields": [
+      {
+        "label": "Original cost",
+        "value": "240",
+        "type": "number"
+      },
+      {
+        "label": "New cost",
+        "value": "180",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Calculator",
+    "slug": "price-percentage-increase-calculator",
+    "name": "Price After Percentage Increase",
+    "description": "Calculate the new price and amount added after a percentage increase.",
+    "fields": [
+      {
+        "label": "Original price",
+        "value": "80",
+        "type": "number"
+      },
+      {
+        "label": "Increase (%)",
+        "value": "25",
+        "type": "number"
+      }
+    ]
+  }
+]);
 export const imageDefinitions:UtilityDefinition[]=[
   {
     "slug": "image-blur",

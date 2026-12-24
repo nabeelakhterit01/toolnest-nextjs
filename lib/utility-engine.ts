@@ -28,6 +28,12 @@ function gcd(a:number,b:number){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b
 const isIP=(s:string)=>{const a=s.split('.');return a.length===4&&a.every(x=>/^(0|[1-9]\d{0,2})$/.test(x)&&Number(x)<=255)};
 const ipOut=(n:number)=>[24,16,8,0].map(i=>Math.floor(n/2**i)%256).join('.');
 
+
+const bytesHex=(bytes:Uint8Array)=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+const hexBytes=(s:string)=>{const h=s.replace(/\s/g,'');if(h.length%2||!/^[0-9a-f]*$/i.test(h))throw Error('Use pairs of hexadecimal digits.');return Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16))};
+function dateUTC(s:string){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))throw Error('Use a valid date.');const d=new Date(s+'T00:00:00Z');if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==s)throw Error('Invalid calendar date.');return d.getTime()}
+function clockMinutes(s:string){if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s))throw Error('Use a valid HH:MM time.');const [h,m]=s.split(':').map(Number);return h*60+m}
+
 export async function runUtility(slug:string,v:string[]):Promise<string>{switch(slug){
 case "length-converter":{const factors:Record<string,number>={"m":1,"cm":0.01,"mm":0.001,"km":1000,"in":0.0254,"ft":0.3048,"yd":0.9144,"mi":1609.344};return fmt(num(v[0])*factors[v[1]]/factors[v[2]])+' '+v[2]}
 case "weight-converter":{const factors:Record<string,number>={"kg":1,"g":0.001,"mg":0.000001,"lb":0.45359237,"oz":0.028349523125,"tonne":1000};return fmt(num(v[0])*factors[v[1]]/factors[v[2]])+' '+v[2]}
@@ -146,4 +152,55 @@ case "unit-price-calculator":{const a=nonnegative(v[0])/positive(v[1]),b=nonnega
 case "average-speed-calculator":{const x=nonnegative(v[0])/positive(v[1]);return fmt(x)+' km/h\n'+fmt(x/3.6)+' m/s';}
 case "whatsapp-link-generator":{const p=v[0].replace(/[\s()+-]/g,'');if(!/^[1-9]\d{6,14}$/.test(p))throw Error('Enter the international number with country code, 7–15 digits.');return 'https://wa.me/'+p+(v[1]?'?text='+encodeURIComponent(v[1]):'');}
 case "hashtag-formatter":{const tags=[...new Set(lines(v[0]).map(x=>'#'+x.replace(/[^\p{L}\p{N}_]/gu,'').toLowerCase()).filter(x=>x.length>1))];return tags.join(' ')+'\n\nCount: '+tags.length;}
+case "word-frequency-counter":{const counts=new Map<string,number>();for(const w of tokenize(v[0]))counts.set(w,(counts.get(w)||0)+1);return [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([w,n])=>w+': '+n).join('\n')||'No words found.';}
+case "reading-time-calculator":{const n=v[0].trim()?v[0].trim().split(/\s+/u).length:0;return 'Words: '+n+'\nEstimated seconds: '+fmt(n/positive(v[1])*60);}
+case "speaking-time-calculator":{const n=v[0].trim()?v[0].trim().split(/\s+/u).length:0;return 'Words: '+n+'\nApproximate seconds: '+fmt(n/positive(v[1])*60);}
+case "line-number-generator":{const start=integer(v[1],0,1e9);return v[0].split(/\r?\n/).map((l,i)=>(start+i)+'. '+l).join('\n');}
+case "remove-blank-lines":{return v[0].split(/\r?\n/).filter(l=>l.trim()).join('\n');}
+case "shuffle-lines":{const a=v[0].split(/\r?\n/);if(a.length>10000)throw Error('Maximum 10,000 lines.');for(let i=a.length-1;i>0;i--){const j=randomInt(i+1);[a[i],a[j]]=[a[j],a[i]]}return a.join('\n');}
+case "extract-email-addresses":{return [...new Set(v[0].match(/[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)+/gi)||[])].join('\n')||'No email patterns found.';}
+case "extract-urls":{return [...new Set((v[0].match(/https?:\/\/[^\s<>"']+/gi)||[]).map(x=>x.replace(/[.,;!?]+$/,'')))].join('\n')||'No URLs found.';}
+case "text-prefix-suffix":{const a=v[0].split(/\r?\n/);if(v[0].length+a.length*(v[1].length+v[2].length)>500000)throw Error('Result too large.');return a.map(l=>v[1]+l+v[2]).join('\n');}
+case "text-truncator":{const a=[...v[0]],n=integer(v[1],1,200000);return a.length<=n?v[0]:v[2]==='Yes'?a.slice(0,n-1).join('')+'…':a.slice(0,n).join('');}
+case "text-to-hex":{return bytesHex(new TextEncoder().encode(v[0]));}
+case "hex-to-text":{return new TextDecoder('utf-8',{fatal:true}).decode(hexBytes(v[0]));}
+case "number-base-converter":{const a=integer(v[1],2,36),b=integer(v[2],2,36),s=v[0].trim().toLowerCase();if(!/^-?[0-9a-z]+$/.test(s)||s.length>1000)throw Error('Enter up to 1000 digits.');let n=BigInt(0);for(const c of s.replace(/^-/,'').split('')){const d=parseInt(c,36);if(d>=a)throw Error('Digit not valid in the selected base.');n=n*BigInt(a)+BigInt(d)}return (s.startsWith('-')?-n:n).toString(b);}
+case "unicode-codepoint-converter":{const a=[...v[0]];if(a.length>10000)throw Error('Maximum 10,000 code points.');return a.map(c=>JSON.stringify(c)+' U+'+c.codePointAt(0)!.toString(16).toUpperCase().padStart(4,'0')).join('\n');}
+case "json-string-escape":{return JSON.stringify(v[0]);}
+case "json-string-unescape":{const x=JSON.parse(v[0]);if(typeof x!=='string')throw Error('Input must be a quoted JSON string.');return x;}
+case "json-key-extractor":{const root=JSON.parse(v[0]),out:string[]=[];const walk=(x:unknown,p:string,depth:number)=>{if(depth>100||out.length>=10000)throw Error('JSON nesting or entry limit exceeded.');if(x&&typeof x==='object'){for(const [k,y] of Object.entries(x)){const next=p+'/'+k.replace(/~/g,'~0').replace(/\//g,'~1');out.push(next);walk(y,next,depth+1)}}};walk(root,'',0);return out.join('\n')||'No nested keys.';}
+case "json-array-sorter":{const a=JSON.parse(v[0]);if(!Array.isArray(a)||a.length>10000)throw Error('Enter an array of up to 10,000 entries.');if(a.every(x=>typeof x==='number'))a.sort((x,y)=>x-y);else if(a.every(x=>typeof x==='string'))a.sort((x,y)=>x<y?-1:x>y?1:0);else throw Error('Use only numbers or only strings.');if(v[1]==='Descending')a.reverse();return JSON.stringify(a,null,2);}
+case "url-query-builder":{const u=new URL(url(v[0]));for(const line of lines(v[1])){const i=line.indexOf('=');if(i<1)throw Error('Use key=value on each line.');u.searchParams.set(line.slice(0,i),line.slice(i+1))}return u.href;}
+case "base64url-encoder":{return btoa(Array.from(new TextEncoder().encode(v[0]),x=>String.fromCharCode(x)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+case "base64url-decoder":{const s=v[0].trim();if(!/^[A-Za-z0-9_-]+={0,2}$/.test(s)||s.replace(/=+$/,'').length%4===1)throw Error('Invalid Base64URL.');const raw=s.replace(/-/g,'+').replace(/_/g,'/').replace(/=+$/,'');return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(raw),x=>x.charCodeAt(0)));}
+case "sha512-hash-generator":{return bytesHex(new Uint8Array(await crypto.subtle.digest('SHA-512',new TextEncoder().encode(v[0]))));}
+case "sha384-hash-generator":{return bytesHex(new Uint8Array(await crypto.subtle.digest('SHA-384',new TextEncoder().encode(v[0]))));}
+case "secure-token-generator":{const n=integer(v[0],16,128),count=integer(v[1],1,50);return Array.from({length:count},()=>bytesHex(crypto.getRandomValues(new Uint8Array(n)))).join('\n');}
+case "hmac-sha256-generator":{if(!v[1])throw Error('Enter a key.');const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(v[1]),{name:'HMAC',hash:'SHA-256'},false,['sign']);return bytesHex(new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(v[0]))));}
+case "date-difference-calculator":{const n=(dateUTC(v[1])-dateUTC(v[0]))/86400000;if(n<0)throw Error('End date must not precede start date.');return n+' days\n'+Math.floor(n/7)+' full weeks, '+n%7+' days';}
+case "add-days-to-date":{return new Date(dateUTC(v[0])+integer(v[1],-1000000,1000000)*86400000).toISOString().split('T')[0];}
+case "day-of-week-calculator":{return new Intl.DateTimeFormat('en-US',{weekday:'long',timeZone:'UTC'}).format(new Date(dateUTC(v[0])));}
+case "week-number-calculator":{const d=new Date(dateUTC(v[0]));d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));const y=d.getUTCFullYear(),start=new Date(0);start.setUTCFullYear(y,0,1);start.setUTCHours(0,0,0,0);return y+'-W'+String(Math.ceil(((d.getTime()-start.getTime())/86400000+1)/7)).padStart(2,'0');}
+case "time-duration-calculator":{const a=clockMinutes(v[0]),b=clockMinutes(v[1]),n=(b-a+1440)%1440;return Math.floor(n/60)+' hours '+n%60+' minutes\n'+n+' total minutes';}
+case "work-hours-calculator":{const n=(clockMinutes(v[1])-clockMinutes(v[0])+1440)%1440-integer(v[2],0,1440);if(n<0)throw Error('Break exceeds shift duration.');return 'Net hours: '+fmt(n/60)+'\nEstimated gross pay: '+money(n/60*nonnegative(v[3]));}
+case "mode-calculator":{const a=listNums(v[0]),m=new Map<number,number>();for(const x of a)m.set(x,(m.get(x)||0)+1);const max=Math.max(...m.values());return max===1?'No repeated mode.':'Mode(s): '+[...m].filter(([x,n])=>n===max).map(([x])=>x).sort((a,b)=>a-b).join(', ')+'\nFrequency: '+max;}
+case "range-calculator":{const a=listNums(v[0]),lo=Math.min(...a),hi=Math.max(...a);return 'Minimum: '+lo+'\nMaximum: '+hi+'\nRange: '+fmt(hi-lo);}
+case "factorial-calculator":{const n=integer(v[0],0,1000);let a=BigInt(1);for(let i=2;i<=n;i++)a*=BigInt(i);return a.toString();}
+case "prime-number-checker":{const n=integer(v[0],0,1e12);if(n<2)return 'Not prime';if(n===2)return 'Prime';if(n%2===0)return 'Not prime (divisible by 2)';for(let d=3;d*d<=n;d+=2)if(n%d===0)return 'Not prime (divisible by '+d+')';return 'Prime';}
+case "permutation-combination-calculator":{const n=integer(v[0],0,1000),r=integer(v[1],0,n);let p=BigInt(1),f=BigInt(1);for(let i=0;i<r;i++){p*=BigInt(n-i);f*=BigInt(i+1)}return 'Permutations: '+p.toString()+'\nCombinations: '+(p/f).toString();}
+case "circle-calculator":{const r=positive(v[0]);return 'Diameter: '+fmt(2*r)+'\nCircumference: '+fmt(2*Math.PI*r)+'\nArea: '+fmt(Math.PI*r*r);}
+case "triangle-area-calculator":{return fmt(positive(v[0])*positive(v[1])/2)+' square units';}
+case "sphere-volume-calculator":{const r=positive(v[0]);return 'Volume: '+fmt(4*Math.PI*r**3/3)+' cubic units\nSurface area: '+fmt(4*Math.PI*r*r)+' square units';}
+case "angle-converter":{const f:Record<string,number>={Degrees:Math.PI/180,Radians:1,Turns:2*Math.PI};return fmt(num(v[0])*f[v[1]]/f[v[2]])+' '+v[2];}
+case "frequency-converter":{const f:Record<string,number>={Hz:1,kHz:1e3,MHz:1e6,GHz:1e9};return fmt(nonnegative(v[0])*f[v[1]]/f[v[2]])+' '+v[2];}
+case "force-converter":{const f:Record<string,number>={N:1,kN:1000,lbf:4.4482216152605};return fmt(num(v[0])*f[v[1]]/f[v[2]])+' '+v[2];}
+case "torque-converter":{const f:Record<string,number>={'N·m':1,'lbf·ft':1.3558179483314,'lbf·in':1.3558179483314/12};return fmt(num(v[0])*f[v[1]]/f[v[2]])+' '+v[2];}
+case "data-rate-converter":{const f:Record<string,number>={bps:1,kbps:1000,Mbps:1e6,Gbps:1e9,'B/s':8,'kB/s':8000,'MB/s':8e6,'GB/s':8e9};return fmt(nonnegative(v[0])*f[v[1]]/f[v[2]])+' '+v[2];}
+case "px-rem-converter":{const a=num(v[0]),b=positive(v[1]);return v[2]==='px to rem'?fmt(a/b)+'rem':fmt(a*b)+'px';}
+case "css-clamp-generator":{const a=nonnegative(v[0]),b=nonnegative(v[1]),x=positive(v[2]),y=positive(v[3]);if(b<a||y<=x)throw Error('Maximum size must be at least minimum; maximum viewport must be greater.');const m=(b-a)/(y-x)*100,k=a-m*x/100;return 'clamp('+fmt(a)+'px, calc('+fmt(k)+'px + '+fmt(m)+'vw), '+fmt(b)+'px)';}
+case "cost-per-click-calculator":{return money(nonnegative(v[0])/integer(v[1],1,1e12))+' per click';}
+case "cpm-calculator":{return money(nonnegative(v[0])*1000/integer(v[1],1,1e12))+' per 1,000 impressions';}
+case "ctr-calculator":{const i=integer(v[0],1,1e12),c=integer(v[1],0,i);return fmt(c/i*100)+'%';}
+case "cost-savings-calculator":{const a=positive(v[0]),b=nonnegative(v[1]);return 'Savings: '+money(a-b)+'\nSavings rate: '+fmt((a-b)/a*100)+'%';}
+case "price-percentage-increase-calculator":{const a=nonnegative(v[0]),b=a*nonnegative(v[1])/100;return 'New price: '+money(a+b)+'\nIncrease: '+money(b);}
 default:throw Error('Unknown utility.')}}
