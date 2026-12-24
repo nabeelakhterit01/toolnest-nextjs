@@ -1,3 +1,4 @@
+import {completeToolSeo} from './tool-search';
 import {workflowDefinitions} from './workflow-tools';
 import {practicalDefinitions} from './practical-tools';
 import {extendedDefinitions} from './extended-tools';
@@ -3398,3 +3399,5 @@ Object.assign(toolSeo,{
 });
 
 for(const t of workflowDefinitions){toolSeo[t.slug]={primary:t.name+' online',secondary:[],intro:t.description+' '+t.example,steps:['Enter '+t.fields.map(f=>f.label.toLowerCase()).join(', ')+'.','Run the browser utility and inspect the result.','Review the example and limitations before using the output.'],example:t.example,limitations:t.limitations,faq:[{question:'What does '+t.name.toLowerCase()+' do?',answer:t.description},{question:'What should I check before using the result?',answer:t.limitations}]};}
+
+completeToolSeo(toolSeo);
