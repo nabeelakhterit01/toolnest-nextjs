@@ -1,3 +1,4 @@
+import {runWorkflow} from './workflow-tools';
 import type {UtilityDefinition} from './utility-catalog';
 export type PracticalDefinition=UtilityDefinition&{example:string;limitations:string};
 export const practicalDefinitions:PracticalDefinition[]=[
@@ -1750,4 +1751,4 @@ case "css-z-index-scale":{const a=lines(v[0]),n=int(v[1],-100000,100000),s=int(v
 case "css-transition-generator":{if(!/^(?:--)?[a-z][a-z0-9-]*$/i.test(v[0])||!['ease','linear','ease-in','ease-out','ease-in-out'].includes(v[2]))throw Error('Invalid CSS option.');return 'transition: '+v[0]+' '+fmt(nonneg(v[1]))+'s '+v[2]+' '+fmt(nonneg(v[3]))+'s;';}
 case "css-text-shadow-generator":{rgb(v[3]);return 'text-shadow: '+fmt(num(v[0]))+'px '+fmt(num(v[1]))+'px '+fmt(nonneg(v[2]))+'px '+v[3]+';';}
 case "css-object-fit-generator":{if(!['cover','contain','fill','none','scale-down'].includes(v[0]))throw Error('Choose object fit.');const x=num(v[1]),y=num(v[2]);if(x<0||x>100||y<0||y>100)throw Error('Position must be 0–100%.');return 'width: 100%;\naspect-ratio: '+fmt(pos(v[3]))+' / '+fmt(pos(v[4]))+';\nobject-fit: '+v[0]+';\nobject-position: '+fmt(x)+'% '+fmt(y)+'%;';}
-default:throw Error('Unknown utility.')}}
+default:return runWorkflow(slug,v)}}

@@ -1,3 +1,4 @@
+import {workflowDefinitions} from './workflow-tools';
 import {practicalDefinitions} from './practical-tools';
 import {extendedDefinitions} from './extended-tools';
 import {specializedDefinitions} from './specialized-tools';
@@ -4649,5 +4650,5 @@ imageDefinitions.push(...[
     "kind": "square"
   }
 ]);
-utilityDefinitions.push(...specializedDefinitions,...extendedDefinitions,...practicalDefinitions);
+utilityDefinitions.push(...specializedDefinitions,...extendedDefinitions,...practicalDefinitions,...workflowDefinitions);
 export const newUtilityTools=[...utilityDefinitions,...imageDefinitions].map(({slug,name,description,category})=>({slug,name,description,category,icon:'tool'}));
