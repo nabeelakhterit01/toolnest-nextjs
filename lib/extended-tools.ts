@@ -1,3 +1,4 @@
+import {runPractical} from './practical-tools';
 import type {UtilityDefinition} from './utility-catalog';
 export type ExtendedDefinition=UtilityDefinition&{example:string;limitations:string};
 export const extendedDefinitions:ExtendedDefinition[]=[
@@ -1615,4 +1616,4 @@ case "event-schema-generator":{return JSON.stringify({'@context':'https://schema
 case "about-page-schema-generator":{return JSON.stringify({'@context':'https://schema.org','@type':'AboutPage',...{name:required(v[0]),url:web(v[1]).href,description:required(v[2])}},null,2);}
 case "contact-page-schema-generator":{return JSON.stringify({'@context':'https://schema.org','@type':'ContactPage',...{name:required(v[0]),url:web(v[1]).href,description:required(v[2])}},null,2);}
 case "collection-page-schema-generator":{return JSON.stringify({'@context':'https://schema.org','@type':'CollectionPage',...{name:required(v[0]),url:web(v[1]).href,description:required(v[2])}},null,2);}
-default:throw Error('Unknown utility.')}}
+default:return runPractical(slug,v)}}

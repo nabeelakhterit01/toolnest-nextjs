@@ -1,3 +1,4 @@
+import {practicalDefinitions} from './practical-tools';
 import {extendedDefinitions} from './extended-tools';
 import {specializedDefinitions} from './specialized-tools';
 export type UtilityField={label:string;value:string;type:string;options?:string[]};
@@ -4648,5 +4649,5 @@ imageDefinitions.push(...[
     "kind": "square"
   }
 ]);
-utilityDefinitions.push(...specializedDefinitions,...extendedDefinitions);
+utilityDefinitions.push(...specializedDefinitions,...extendedDefinitions,...practicalDefinitions);
 export const newUtilityTools=[...utilityDefinitions,...imageDefinitions].map(({slug,name,description,category})=>({slug,name,description,category,icon:'tool'}));

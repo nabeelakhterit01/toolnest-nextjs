@@ -1,3 +1,4 @@
+import {practicalDefinitions} from './practical-tools';
 import {extendedDefinitions} from './extended-tools';
 import {fileTools} from './file-tools';
 import {specializedDefinitions} from './specialized-tools';
@@ -3192,3 +3193,205 @@ for(const t of specializedDefinitions){toolSeo[t.slug]={primary:t.name+' online'
 
 for(const t of extendedDefinitions){toolSeo[t.slug]={primary:t.name+' online',secondary:[],intro:t.description+' '+t.example,steps:['Enter '+t.fields.map(f=>f.label.toLowerCase()).join(', ')+'.','Run the browser utility and inspect the result.','Review the example and limitations before copying or downloading the output.'],example:t.example,limitations:t.limitations,faq:[{question:'What does '+t.name.toLowerCase()+' do?',answer:t.description},{question:'What should I check before using the result?',answer:t.limitations}]};}
 for(const t of fileTools){toolSeo[t.slug]={primary:t.name+' online',secondary:[],intro:t.description+' '+t.example,steps:[t.multiple?'Select two supported local files.':'Select a supported local file.','Choose any available conversion settings and run the operation.','Review the result and use the download button if a new file is produced.'],example:t.example,limitations:t.limitations,faq:[{question:'Does the '+t.name.toLowerCase()+' upload files?',answer:'No. The selected files are processed locally by browser APIs.'},{question:'What limitations apply?',answer:t.limitations}]};}
+
+for(const t of practicalDefinitions){toolSeo[t.slug]={primary:t.name+' online',secondary:[],intro:t.description+' '+t.example,steps:['Enter '+t.fields.map(f=>f.label.toLowerCase()).join(', ')+'.','Run the browser utility and inspect the result.','Review the example and limitations before using the output.'],example:t.example,limitations:t.limitations,faq:[{question:'What does '+t.name.toLowerCase()+' do?',answer:t.description},{question:'What should I check before using the result?',answer:t.limitations}]};}
+Object.assign(toolSeo,{
+  "images-to-pdf": {
+    "primary": "JPG and PNG to PDF Converter online",
+    "secondary": [],
+    "intro": "Combine local JPEG and PNG images into a PDF with one image per page. Select two photos and download a two-page PDF in selection order.",
+    "steps": [
+      "Select local JPEG or PNG images.",
+      "Choose any required settings and run the operation.",
+      "Inspect the result or download and open the new PDF."
+    ],
+    "example": "Select two photos and download a two-page PDF in selection order.",
+    "limitations": "Supports JPEG and PNG only; pages use fixed A4 portrait size and retain image proportions.",
+    "faq": [
+      {
+        "question": "What does jpg and png to pdf converter do?",
+        "answer": "Combine local JPEG and PNG images into a PDF with one image per page."
+      },
+      {
+        "question": "What limitations apply?",
+        "answer": "Supports JPEG and PNG only; pages use fixed A4 portrait size and retain image proportions."
+      }
+    ]
+  },
+  "text-to-pdf": {
+    "primary": "Plain Text to PDF Converter online",
+    "secondary": [],
+    "intro": "Create a simple paginated PDF from printable ASCII text. Paste a plain English note and download it as an A4 document.",
+    "steps": [
+      "Enter the text to include in the PDF.",
+      "Choose any required settings and run the operation.",
+      "Inspect the result or download and open the new PDF."
+    ],
+    "example": "Paste a plain English note and download it as an A4 document.",
+    "limitations": "This tool supports printable ASCII and line breaks only; it does not preserve rich formatting or non-Latin scripts.",
+    "faq": [
+      {
+        "question": "What does plain text to pdf converter do?",
+        "answer": "Create a simple paginated PDF from printable ASCII text."
+      },
+      {
+        "question": "What limitations apply?",
+        "answer": "This tool supports printable ASCII and line breaks only; it does not preserve rich formatting or non-Latin scripts."
+      }
+    ]
+  },
+  "blank-pdf-generator": {
+    "primary": "Blank PDF Generator online",
+    "secondary": [],
+    "intro": "Create a blank multi-page PDF with an A4 or US Letter page size. Choose A4 and five pages to generate an empty five-page document.",
+    "steps": [
+      "Choose paper size and page count.",
+      "Choose any required settings and run the operation.",
+      "Inspect the result or download and open the new PDF."
+    ],
+    "example": "Choose A4 and five pages to generate an empty five-page document.",
+    "limitations": "Creates blank pages, not a form template.",
+    "faq": [
+      {
+        "question": "What does blank pdf generator do?",
+        "answer": "Create a blank multi-page PDF with an A4 or US Letter page size."
+      },
+      {
+        "question": "What limitations apply?",
+        "answer": "Creates blank pages, not a form template."
+      }
+    ]
+  },
+  "pdf-page-size-checker": {
+    "primary": "PDF Page Size Checker online",
+    "secondary": [],
+    "intro": "Inspect the media dimensions and rotation of every page in a PDF. Check whether pages are A4, Letter or mixed dimensions by reviewing their measured widths and heights.",
+    "steps": [
+      "Select the supported local PDF file or files.",
+      "Choose any required settings and run the operation.",
+      "Inspect the result or download and open the new PDF."
+    ],
+    "example": "Check whether pages are A4, Letter or mixed dimensions by reviewing their measured widths and heights.",
+    "limitations": "Lists raw media size in points and rotation; crop boxes may change visible area.",
+    "faq": [
+      {
+        "question": "What does pdf page size checker do?",
+        "answer": "Inspect the media dimensions and rotation of every page in a PDF."
+      },
+      {
+        "question": "What limitations apply?",
+        "answer": "Lists raw media size in points and rotation; crop boxes may change visible area."
+      }
+    ]
+  },
+  "pdf-rotate-selected-pages": {
+    "primary": "Rotate Selected PDF Pages online",
+    "secondary": [],
+    "intro": "Apply a relative clockwise rotation to selected PDF page numbers, leaving other pages unchanged. Rotate pages 2 and 4 by 90 degrees without rotating the other pages.",
+    "steps": [
+      "Select the supported local PDF file or files.",
+      "Choose any required settings and run the operation.",
+      "Inspect the result or download and open the new PDF."
+    ],
+    "example": "Rotate pages 2 and 4 by 90 degrees without rotating the other pages.",
+    "limitations": "Some forms, annotations and signatures may not survive editing; keep the original PDF.",
+    "faq": [
+      {
+        "question": "What does rotate selected pdf pages do?",
+        "answer": "Apply a relative clockwise rotation to selected PDF page numbers, leaving other pages unchanged."
+      },
+      {
+        "question": "What limitations apply?",
+        "answer": "Some forms, annotations and signatures may not survive editing; keep the original PDF."
+      }
+    ]
+  },
+  "pdf-insert-document": {
+    "primary": "Insert PDF into Another PDF online",
+    "secondary": [],
+    "intro": "Insert every page of a second PDF before a chosen page position in the base document. Insert a two-page attachment before page three of a five-page PDF.",
+    "steps": [
+      "Select the supported local PDF file or files.",
+      "Choose any required settings and run the operation.",
+      "Inspect the result or download and open the new PDF."
+    ],
+    "example": "Insert a two-page attachment before page three of a five-page PDF.",
+    "limitations": "Unencrypted documents only; document-level features may not be preserved when pages are copied.",
+    "faq": [
+      {
+        "question": "What does insert pdf into another pdf do?",
+        "answer": "Insert every page of a second PDF before a chosen page position in the base document."
+      },
+      {
+        "question": "What limitations apply?",
+        "answer": "Unencrypted documents only; document-level features may not be preserved when pages are copied."
+      }
+    ]
+  },
+  "pdf-interleave-pages": {
+    "primary": "Interleave PDF Pages online",
+    "secondary": [],
+    "intro": "Alternate pages from two PDF files, appending any remaining pages from the longer document. A1, A2 and B1, B2 become A1, B1, A2, B2.",
+    "steps": [
+      "Select the supported local PDF file or files.",
+      "Choose any required settings and run the operation.",
+      "Inspect the result or download and open the new PDF."
+    ],
+    "example": "A1, A2 and B1, B2 become A1, B1, A2, B2.",
+    "limitations": "Unencrypted files only; copied pages may not preserve document-level features.",
+    "faq": [
+      {
+        "question": "What does interleave pdf pages do?",
+        "answer": "Alternate pages from two PDF files, appending any remaining pages from the longer document."
+      },
+      {
+        "question": "What limitations apply?",
+        "answer": "Unencrypted files only; copied pages may not preserve document-level features."
+      }
+    ]
+  },
+  "pdf-crop-margins": {
+    "primary": "Crop PDF Page Margins online",
+    "secondary": [],
+    "intro": "Set an inset crop box on each PDF page using a margin in points. An inset of 18 points hides a quarter inch from each media edge.",
+    "steps": [
+      "Select the supported local PDF file or files.",
+      "Choose any required settings and run the operation.",
+      "Inspect the result or download and open the new PDF."
+    ],
+    "example": "An inset of 18 points hides a quarter inch from each media edge.",
+    "limitations": "This changes the visible crop box only. Hidden content remains in the PDF; it is not redaction.",
+    "faq": [
+      {
+        "question": "What does crop pdf page margins do?",
+        "answer": "Set an inset crop box on each PDF page using a margin in points."
+      },
+      {
+        "question": "What limitations apply?",
+        "answer": "This changes the visible crop box only. Hidden content remains in the PDF; it is not redaction."
+      }
+    ]
+  },
+  "pdf-reset-crop-box": {
+    "primary": "Reset PDF Crop Box online",
+    "secondary": [],
+    "intro": "Reset each PDF page crop box to its full media box. Restore the full visible media boundary when a previous crop box hid a margin.",
+    "steps": [
+      "Select the supported local PDF file or files.",
+      "Choose any required settings and run the operation.",
+      "Inspect the result or download and open the new PDF."
+    ],
+    "example": "Restore the full visible media boundary when a previous crop box hid a margin.",
+    "limitations": "Does not recover removed content or change the source page dimensions.",
+    "faq": [
+      {
+        "question": "What does reset pdf crop box do?",
+        "answer": "Reset each PDF page crop box to its full media box."
+      },
+      {
+        "question": "What limitations apply?",
+        "answer": "Does not recover removed content or change the source page dimensions."
+      }
+    ]
+  }
+});

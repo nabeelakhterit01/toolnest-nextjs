@@ -78,6 +78,15 @@ export const tools:Tool[]=[
 {"slug":"pdf-optimize","name":"Optimize PDF Structure","description":"Rewrite an unencrypted PDF with object streams enabled and compare input and output sizes.","category":"PDF","icon":"file"},
 {"slug":"pdf-metadata-viewer","name":"PDF Metadata Viewer","description":"Inspect embedded document title, author, subject, keywords, creator, producer and page count.","category":"PDF","icon":"file"},
 ...fileTools.map(({slug,name,category,description})=>({slug,name,category,description,icon:'file'})),
+{"slug":"images-to-pdf","name":"JPG and PNG to PDF Converter","description":"Combine local JPEG and PNG images into a PDF with one image per page.","category":"PDF","icon":"file"},
+{"slug":"text-to-pdf","name":"Plain Text to PDF Converter","description":"Create a simple paginated PDF from printable ASCII text.","category":"PDF","icon":"file"},
+{"slug":"blank-pdf-generator","name":"Blank PDF Generator","description":"Create a blank multi-page PDF with an A4 or US Letter page size.","category":"PDF","icon":"file"},
+{"slug":"pdf-page-size-checker","name":"PDF Page Size Checker","description":"Inspect the media dimensions and rotation of every page in a PDF.","category":"PDF","icon":"file"},
+{"slug":"pdf-rotate-selected-pages","name":"Rotate Selected PDF Pages","description":"Apply a relative clockwise rotation to selected PDF page numbers, leaving other pages unchanged.","category":"PDF","icon":"file"},
+{"slug":"pdf-insert-document","name":"Insert PDF into Another PDF","description":"Insert every page of a second PDF before a chosen page position in the base document.","category":"PDF","icon":"file"},
+{"slug":"pdf-interleave-pages","name":"Interleave PDF Pages","description":"Alternate pages from two PDF files, appending any remaining pages from the longer document.","category":"PDF","icon":"file"},
+{"slug":"pdf-crop-margins","name":"Crop PDF Page Margins","description":"Set an inset crop box on each PDF page using a margin in points.","category":"PDF","icon":"file"},
+{"slug":"pdf-reset-crop-box","name":"Reset PDF Crop Box","description":"Reset each PDF page crop box to its full media box.","category":"PDF","icon":"file"},
 ...newUtilityTools,
 ];
 export const categories=['All','Image','Text','Developer','Security','Calculator','PDF','AI','SEO','Converter','Design','Web','Productivity','Office','Audio','Video','Construction','Ecommerce','Education','Network','Social'];
