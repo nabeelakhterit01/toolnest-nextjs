@@ -25,6 +25,7 @@ export default function Header(){
  </section>)}</div>
  </div>
  </div>
+ <Link href="/categories" onClick={close}>Categories</Link>
  <div className="nav-dropdown">
  <div className="nav-category-head"><Link href="/category/ai" onClick={close}>AI Tools</Link><button type="button" className="nav-dropdown-trigger" aria-label="Show AI tools" aria-expanded={expanded==='ai'} aria-controls="ai-tools-menu" onClick={()=>toggle('ai')}>⌄</button></div>
  <div id="ai-tools-menu" className={'nav-dropdown-menu'+(expanded==='ai'?' nav-expanded':'')}><Link className="nav-category-all" href="/category/ai" onClick={close}>View all AI tools →</Link>{tools.filter(tool=>tool.category==='AI').map(tool=><Link href={'/tools/'+tool.slug} key={tool.slug} onClick={close}>{tool.name}</Link>)}</div>

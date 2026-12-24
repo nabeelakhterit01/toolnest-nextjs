@@ -16,6 +16,7 @@ converter:{intro:'Convert measurement units and manually supplied exchange rates
 design:{intro:'Build practical CSS snippets and color palettes for web interfaces.',help:'Choose colors and values, generate the CSS or palette, and review the result in your project.',examples:'Buttons, gradients, shadows and rounded corners.'},
 web:{intro:'Inspect browser details and prepare website configuration files.',help:'Use browser-based information and configuration generators. Verify the result before publishing it.',examples:'Browser compatibility and web app manifests.'},
 productivity:{intro:'Organize dates, workdays and time zones with quick browser-based utilities.',help:'Enter the date and time information and check the time zone or holiday assumptions.',examples:'Planning deadlines, meetings and schedules.'},
+office:{intro:'Work with tabular CSV data using browser-based utilities.',help:'Paste CSV text with consistent column headings and review the result before importing it into a spreadsheet.',examples:'Combining tables, extracting rows and inspecting records.'},
 pdf:{intro:'Free online PDF utilities to work with document pages and files.',help:'Choose a PDF tool and follow its instructions. Always check the output and keep your original documents. Avoid processing sensitive documents on untrusted devices.',examples:'Combining documents, organizing pages and preparing files for sharing.'}
 };
 export function generateStaticParams(){return categories.filter(c=>c!=='All').map(c=>({category:c.toLowerCase()}))}

@@ -50,6 +50,11 @@ export const tools:Tool[]=[
 {slug:'pdf-page-counter',name:'PDF Page Counter',category:'PDF',description:'Check how many pages a PDF document contains.',icon:'file'},
 
 ...aiPrompts.map(p=>({slug:p.slug,name:p.name,category:'AI',description:p.description,icon:'sparkles'})),
+{"slug":"pdf-metadata-editor","name":"PDF Metadata Editor","category":"PDF","description":"Edit title, author, subject and keywords in a PDF.","icon":"file"},
+{"slug":"pdf-reorder-pages","name":"PDF Reorder Pages","category":"PDF","description":"Rearrange every PDF page into a custom page order.","icon":"file"},
+{"slug":"pdf-page-number","name":"PDF Page Number","category":"PDF","description":"Add centered page numbers to each page of a PDF.","icon":"file"},
+{"slug":"pdf-watermark","name":"PDF Watermark","category":"PDF","description":"Add a translucent text watermark to every PDF page.","icon":"file"},
+{"slug":"pdf-viewer","name":"PDF Viewer","category":"PDF","description":"Open and read a local PDF using your browser's viewer.","icon":"file"},
 ...newUtilityTools,
 ];
-export const categories=['All','Image','Text','Developer','Security','Calculator','PDF','AI','SEO','Converter','Design','Web','Productivity'];
+export const categories=['All','Image','Text','Developer','Security','Calculator','PDF','AI','SEO','Converter','Design','Web','Productivity','Office'];

@@ -1558,6 +1558,245 @@ export const utilityDefinitions:UtilityDefinition[]=[
         "type": "text"
       }
     ]
+  },
+  {
+    "category": "SEO",
+    "slug": "search-snippet-preview",
+    "name": "Search Snippet Preview",
+    "description": "Draft a text preview of a search title, page URL and description; actual snippets may differ.",
+    "fields": [
+      {
+        "label": "Title",
+        "value": "Free tools for everyday work",
+        "type": "text"
+      },
+      {
+        "label": "URL",
+        "value": "https://example.com/tools",
+        "type": "text"
+      },
+      {
+        "label": "Description",
+        "value": "Browse practical browser-based utilities.",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "SEO",
+    "slug": "open-graph-preview",
+    "name": "Open Graph Preview",
+    "description": "Preview social link card text from supplied title, description and URL.",
+    "fields": [
+      {
+        "label": "Page title",
+        "value": "Example",
+        "type": "text"
+      },
+      {
+        "label": "Description",
+        "value": "A useful website.",
+        "type": "textarea"
+      },
+      {
+        "label": "URL",
+        "value": "https://example.com/",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "category": "Design",
+    "slug": "neumorphism-generator",
+    "name": "Neumorphism Generator",
+    "description": "Produce soft raised-surface CSS with paired light and dark shadows.",
+    "fields": [
+      {
+        "label": "Background hex",
+        "value": "#e0e0e0",
+        "type": "text"
+      },
+      {
+        "label": "Distance (px)",
+        "value": "8",
+        "type": "number"
+      },
+      {
+        "label": "Blur (px)",
+        "value": "16",
+        "type": "number"
+      },
+      {
+        "label": "Radius (px)",
+        "value": "20",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "regex-tester",
+    "name": "Regex Tester",
+    "description": "Find regular expression matches and their positions in sample text.",
+    "fields": [
+      {
+        "label": "Pattern",
+        "value": "\\\\bword\\\\b",
+        "type": "text"
+      },
+      {
+        "label": "Flags",
+        "value": "gi",
+        "type": "text"
+      },
+      {
+        "label": "Sample text",
+        "value": "A word appears twice: word.",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "xml-formatter",
+    "name": "XML Formatter",
+    "description": "Indent XML elements where doing so will not modify existing text content.",
+    "fields": [
+      {
+        "label": "XML",
+        "value": "<root><item>Value</item><item>Another</item></root>",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "html-formatter",
+    "name": "HTML Formatter",
+    "description": "Parse HTML and format element-only sections; text-containing elements remain intact.",
+    "fields": [
+      {
+        "label": "HTML",
+        "value": "<main><section><h1>Hello</h1></section></main>",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Security",
+    "slug": "password-strength-checker",
+    "name": "Password Strength Checker",
+    "description": "Review password length, repetition and character variety locally; not a crack-time guarantee.",
+    "fields": [
+      {
+        "label": "Password",
+        "value": "",
+        "type": "password"
+      }
+    ]
+  },
+  {
+    "category": "Office",
+    "slug": "csv-merge",
+    "name": "CSV Merge",
+    "description": "Combine two CSV tables with identical headers.",
+    "fields": [
+      {
+        "label": "First CSV",
+        "value": "name,city\\nAli,Karachi",
+        "type": "textarea"
+      },
+      {
+        "label": "Second CSV",
+        "value": "name,city\\nSara,Lahore",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Office",
+    "slug": "csv-split",
+    "name": "CSV Split",
+    "description": "Extract a selected range of CSV data rows with the header included.",
+    "fields": [
+      {
+        "label": "CSV",
+        "value": "name,city\\nAli,Karachi\\nSara,Lahore",
+        "type": "textarea"
+      },
+      {
+        "label": "First data row",
+        "value": "1",
+        "type": "number"
+      },
+      {
+        "label": "Last data row",
+        "value": "1",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Office",
+    "slug": "csv-viewer",
+    "name": "CSV Viewer",
+    "description": "Inspect CSV rows as labeled records with header and column count.",
+    "fields": [
+      {
+        "label": "CSV",
+        "value": "name,city\\nAli,Karachi\\nSara,Lahore",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Web",
+    "slug": "user-agent-parser",
+    "name": "User Agent Parser",
+    "description": "Inspect common browser and operating system clues from a user-agent string.",
+    "fields": [
+      {
+        "label": "User-agent string",
+        "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Productivity",
+    "slug": "age-timeline",
+    "name": "Age Timeline",
+    "description": "Calculate elapsed weeks and days since a birth date and a selected reference date.",
+    "fields": [
+      {
+        "label": "Birth date",
+        "value": "2000-01-01",
+        "type": "date"
+      },
+      {
+        "label": "Reference date",
+        "value": "2026-12-24",
+        "type": "date"
+      }
+    ]
+  },
+  {
+    "category": "Productivity",
+    "slug": "meeting-planner",
+    "name": "Meeting Planner",
+    "description": "Compare an ISO meeting timestamp across several IANA time zones.",
+    "fields": [
+      {
+        "label": "ISO date/time",
+        "value": "2026-12-24T15:00:00Z",
+        "type": "text"
+      },
+      {
+        "label": "Time zones (one per line)",
+        "value": "Asia/Karachi\\nEurope/London\\nAmerica/New_York\\nAustralia/Sydney",
+        "type": "textarea"
+      }
+    ]
   }
 ];
 export const imageDefinitions:UtilityDefinition[]=[
