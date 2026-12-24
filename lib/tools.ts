@@ -1,4 +1,5 @@
 import {aiPrompts} from './ai-prompts';
+import {newUtilityTools} from './utility-catalog';
 export type Tool={slug:string;name:string;category:string;description:string;icon:string};
 export const tools:Tool[]=[
 {slug:'jpg-to-png',name:'JPG to PNG',category:'Image',description:'Convert JPG images to PNG directly in your browser.',icon:'image'},
@@ -49,5 +50,6 @@ export const tools:Tool[]=[
 {slug:'pdf-page-counter',name:'PDF Page Counter',category:'PDF',description:'Check how many pages a PDF document contains.',icon:'file'},
 
 ...aiPrompts.map(p=>({slug:p.slug,name:p.name,category:'AI',description:p.description,icon:'sparkles'})),
+...newUtilityTools,
 ];
-export const categories=['All','Image','Text','Developer','Security','Calculator','PDF','AI'];
+export const categories=['All','Image','Text','Developer','Security','Calculator','PDF','AI','SEO','Converter','Design','Web','Productivity'];

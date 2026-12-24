@@ -18,7 +18,7 @@ export default function Header(){
  <div className="nav-dropdown nav-all-tools">
  <div className="nav-category-head"><Link href="/tools" onClick={close}>All Tools</Link><button type="button" className="nav-dropdown-trigger" aria-label="Show all tools" aria-expanded={expanded==='all'} aria-controls="all-tools-menu" onClick={()=>toggle('all')}>⌄</button></div>
  <div id="all-tools-menu" className={'nav-dropdown-menu nav-mega-menu'+(expanded==='all'?' nav-expanded':'')}>
- <Link className="nav-category-all nav-mega-all" href="/tools" onClick={close}>View all tools →</Link>
+ <Link className="nav-category-all nav-mega-all" href="/tools" onClick={close}>View all tools →</Link><Link className="nav-category-all" href="/categories" onClick={close}>Browse categories →</Link>
  <div className="nav-mega-grid">{categories.filter(category=>category!=='All').map(category=><section className="nav-mega-group" key={category}>
  <Link className="nav-category-all" href={'/category/'+category.toLowerCase()} onClick={close}>{category} Tools →</Link>
  {tools.filter(tool=>tool.category===category).map(tool=><Link href={'/tools/'+tool.slug} key={tool.slug} onClick={close}>{tool.name}</Link>)}
