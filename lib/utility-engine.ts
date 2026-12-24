@@ -22,6 +22,12 @@ const csvCell=(value:unknown)=>{const raw=value==null?'':typeof value==='object'
 
 function regexJob(mode:'replace'|'match',text:string,pattern:string,flags:string,replacement=''):Promise<string>{return new Promise((resolve,reject)=>{const workerSource='self.onmessage=e=>{try{const {mode,text,pattern,flags,replacement}=e.data;const re=new RegExp(pattern,flags);if(mode==="replace"){self.postMessage({result:text.replace(re,replacement)});return}const matches=[];for(const m of text.matchAll(re)){matches.push("Index "+m.index+": "+JSON.stringify(m[0]));if(matches.length>=1000)break}self.postMessage({result:matches.length?matches.join("\\n"):"No matches."})}catch(error){self.postMessage({error:String(error.message||error)})}}';const url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));let worker:Worker;try{worker=new Worker(url)}catch{URL.revokeObjectURL(url);reject(Error('Regex processing is not supported by this browser.'));return}const finish=()=>{clearTimeout(timeout);worker.terminate();URL.revokeObjectURL(url)};const timeout=setTimeout(()=>{finish();reject(Error('Regular expression exceeded the time limit. Simplify the search pattern.'))},1500);worker.onmessage=event=>{finish();if(event.data.error)reject(Error(event.data.error));else resolve(String(event.data.result))};worker.onerror=()=>{finish();reject(Error('Regex processing failed.'))};worker.postMessage({mode,text,pattern,flags,replacement})})}
 
+
+const listNums=(s:string)=>{const a=s.trim().split(/[\s,]+/).filter(Boolean).map(num);if(!a.length||a.length>10000)throw Error('Enter 1–10,000 numbers.');return a};
+function gcd(a:number,b:number){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a}
+const isIP=(s:string)=>{const a=s.split('.');return a.length===4&&a.every(x=>/^(0|[1-9]\d{0,2})$/.test(x)&&Number(x)<=255)};
+const ipOut=(n:number)=>[24,16,8,0].map(i=>Math.floor(n/2**i)%256).join('.');
+
 export async function runUtility(slug:string,v:string[]):Promise<string>{switch(slug){
 case "length-converter":{const factors:Record<string,number>={"m":1,"cm":0.01,"mm":0.001,"km":1000,"in":0.0254,"ft":0.3048,"yd":0.9144,"mi":1609.344};return fmt(num(v[0])*factors[v[1]]/factors[v[2]])+' '+v[2]}
 case "weight-converter":{const factors:Record<string,number>={"kg":1,"g":0.001,"mg":0.000001,"lb":0.45359237,"oz":0.028349523125,"tonne":1000};return fmt(num(v[0])*factors[v[1]]/factors[v[2]])+' '+v[2]}
@@ -103,4 +109,41 @@ case "csv-viewer":{const rows=parseCSV(v[0]);if(!rows.length)throw Error('Enter 
 case "user-agent-parser":{const ua=v[0],b=ua.match(/(?:Edg|OPR|Firefox|Chrome|Version)\/[\d.]+/),os=ua.match(/Windows NT [\d.]+|Android [\d.]+|iPhone OS [\d_]+|Mac OS X [\d_]+|Linux/i);return 'Browser token: '+(b?.[0]||'Unknown')+'\nOS token: '+(os?.[0]||'Unknown')+'\nMobile hint: '+(/Mobile|Android|iPhone/i.test(ua)?'Yes':'No')+'\nUser-agent strings can be spoofed and do not identify a person.'}
 case "age-timeline":{const a=Date.parse(v[0]+'T00:00:00Z'),b=Date.parse(v[1]+'T00:00:00Z');if(!Number.isFinite(a)||!Number.isFinite(b)||b<a)throw Error('Choose valid dates in order.');const days=Math.round((b-a)/864e5);return 'Elapsed weeks: '+Math.floor(days/7)+'\nAdditional days: '+days%7+'\nElapsed days: '+days}
 case "meeting-planner":{if(!/(Z|[+-]\d\d:\d\d)$/i.test(v[0]))throw Error('Include timezone offset or Z.');const d=new Date(v[0]);if(!Number.isFinite(d.getTime()))throw Error('Invalid date.');return lines(v[1]).map(z=>z+': '+new Intl.DateTimeFormat('en-GB',{timeZone:z,dateStyle:'full',timeStyle:'short'}).format(d)).join('\n')}
+case "concrete-calculator":{const x=positive(v[0])*positive(v[1])*positive(v[2])/100;return fmt(x*(1+nonnegative(v[3])/100))+' m³ including allowance';}
+case "brick-calculator":{const j=nonnegative(v[3]);return Math.ceil(positive(v[0])*10000/((positive(v[1])+j)*(positive(v[2])+j))*(1+nonnegative(v[4])/100))+' bricks';}
+case "paint-calculator":{return fmt(nonnegative(v[0])*integer(v[1],1,20)/positive(v[2])*(1+nonnegative(v[3])/100))+' L';}
+case "tile-calculator":{return Math.ceil(positive(v[0])*10000/(positive(v[1])*positive(v[2]))*(1+nonnegative(v[3])/100))+' tiles';}
+case "steel-weight-calculator":{return fmt(Math.PI*(positive(v[0])/2000)**2*positive(v[1])*integer(v[2],1,1000000)*7850)+' kg (approx.)';}
+case "flooring-calculator":{return Math.ceil(positive(v[0])*(1+nonnegative(v[2])/100)/positive(v[1]))+' packs';}
+case "sand-volume-calculator":{const x=positive(v[0])*positive(v[1])*positive(v[2])/100;return fmt(x)+' m³\n'+fmt(x*positive(v[3]))+' kg';}
+case "construction-cost-calculator":{const base=nonnegative(v[0])*nonnegative(v[1]);return 'Base: '+money(base)+'\nWith contingency: '+money(base*(1+nonnegative(v[2])/100));}
+case "wallpaper-calculator":{const h=positive(v[1]),r=nonnegative(v[4]),cut=r?Math.ceil(h/r)*r:h;const per=Math.floor(positive(v[3])/cut);if(!per)throw Error('A roll must fit at least one drop.');return Math.ceil(Math.ceil(positive(v[0])/positive(v[2]))/per)+' rolls';}
+case "seller-profit-calculator":{const p=positive(v[0]),x=p-nonnegative(v[1])-nonnegative(v[2])-p*nonnegative(v[3])/100-nonnegative(v[4]);return 'Profit: '+money(x)+'\nMargin: '+fmt(x/p*100)+'%';}
+case "selling-price-calculator":{const q=(nonnegative(v[1])+nonnegative(v[2]))/100;if(q>=1)throw Error('Fee plus margin must be below 100%.');return money(nonnegative(v[0])/(1-q));}
+case "break-even-calculator":{const c=positive(v[1])-nonnegative(v[2]);if(c<=0)throw Error('Sale price must exceed variable cost.');return Math.ceil(nonnegative(v[0])/c)+' units';}
+case "roas-calculator":{const r=nonnegative(v[0])/positive(v[1]);return fmt(r)+'×\n'+fmt(r*100)+'%';}
+case "shipping-dimensional-weight-calculator":{const dim=positive(v[0])*positive(v[1])*positive(v[2])/positive(v[4]);return 'Dimensional: '+fmt(dim)+' kg\nChargeable before carrier rounding: '+fmt(Math.max(dim,nonnegative(v[3])))+' kg';}
+case "product-markup-calculator":{const c=positive(v[0]),p=c*(1+nonnegative(v[1])/100);return 'Price: '+money(p)+'\nGross margin: '+fmt((p-c)/p*100)+'%';}
+case "conversion-rate-calculator":{const a=integer(v[0],1,1e12),b=integer(v[1],0,a);return fmt(b/a*100)+'%';}
+case "customer-acquisition-cost-calculator":{return money(nonnegative(v[0])/integer(v[1],1,1e12))+' per customer';}
+case "weighted-grade-calculator":{const a=lines(v[0]).map(l=>l.split(',').map(s=>num(s)));if(!a.length||a.some(r=>r.length!==2||r[0]<0||r[0]>100||r[1]<0))throw Error('Enter score,weight pairs; scores 0–100 and nonnegative weights.');const w=a.reduce((s,r)=>s+r[1],0);if(!w)throw Error('Total weight must be positive.');return fmt(a.reduce((s,r)=>s+r[0]*r[1],0)/w)+'%';}
+case "gpa-calculator":{const max=positive(v[1]),a=lines(v[0]).map(l=>l.split(',').map(s=>num(s)));if(!a.length||a.some(r=>r.length!==2||r[0]<0||r[0]>max||r[1]<=0))throw Error('Enter grade-point,credit pairs within your scale.');return fmt(a.reduce((s,r)=>s+r[0]*r[1],0)/a.reduce((s,r)=>s+r[1],0));}
+case "median-calculator":{const a=listNums(v[0]).sort((a,b)=>a-b),i=Math.floor(a.length/2);return fmt(a.length%2?a[i]:(a[i-1]+a[i])/2);}
+case "standard-deviation-calculator":{const a=listNums(v[0]),m=a.reduce((s,x)=>s+x,0)/a.length,d=a.length-(v[1]==='Sample'?1:0);if(d<1)throw Error('Sample mode requires at least two numbers.');return fmt(Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/d));}
+case "fraction-simplifier":{let a=integer(v[0],-1e12,1e12),b=integer(v[1],-1e12,1e12);if(!b)throw Error('Denominator must not be zero.');const g=gcd(a,b);if(b<0){a=-a;b=-b}return (a/g)+'/'+(b/g);}
+case "gcd-lcm-calculator":{const a=integer(v[0],1,1e8),b=integer(v[1],1,1e8),g=gcd(a,b);return 'GCD: '+g+'\nLCM: '+(BigInt(a/g)*BigInt(b)).toString();}
+case "quadratic-equation-solver":{const a=num(v[0]),b=num(v[1]),c=num(v[2]);if(!a)throw Error('a must not be zero.');const d=b*b-4*a*c;if(!Number.isFinite(d))throw Error('Values are too large.');if(d<0)return fmt(-b/(2*a))+' ± '+fmt(Math.sqrt(-d)/Math.abs(2*a))+'i';if(d===0)return 'Repeated root: '+fmt(-b/(2*a));const q=-0.5*(b+(b>=0?1:-1)*Math.sqrt(d));return 'Roots: '+fmt(q/a)+', '+fmt(c/q);}
+case "pythagorean-calculator":{return fmt(Math.hypot(positive(v[0]),positive(v[1])));}
+case "percentage-change-calculator":{return fmt((num(v[1])-positive(v[0]))/positive(v[0])*100)+'%';}
+case "ipv4-validator":{return isIP(v[0].trim())?'Valid IPv4 address':'Invalid IPv4 address';}
+case "ipv4-subnet-calculator":{const [s,p,...rest]=v[0].trim().split('/');if(rest.length||!isIP(s)||p===undefined||!/^\d{1,2}$/.test(p))throw Error('Enter IPv4/prefix, such as 192.168.1.35/24.');const n=integer(p,0,32),i=s.split('.').reduce((x,y)=>x*256+Number(y),0),size=2**(32-n),net=Math.floor(i/size)*size;return 'Network: '+ipOut(net)+'\nMask: '+ipOut(4294967296-size)+'\nLast address: '+ipOut(net+size-1)+'\nTotal addresses: '+size+'\nConventional usable hosts: '+(n<=30?size-2:'Depends on /31 or /32 use');}
+case "download-time-calculator":{const x=nonnegative(v[0])*8/positive(v[1]);return fmt(x)+' seconds\n'+fmt(x/60)+' minutes';}
+case "bandwidth-calculator":{return fmt(nonnegative(v[0])*8/positive(v[1]))+' Mbps';}
+case "url-parser":{const u=new URL(url(v[0]));return 'Origin: '+u.origin+'\nPath: '+u.pathname+'\nParameters: '+JSON.stringify([...u.searchParams.entries()],null,2)+'\nFragment: '+u.hash;}
+case "color-contrast-checker":{const l=(s:string)=>hex(s).map(x=>x/255).map(x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[0.2126,0.7152,0.0722][i],0);const a=l(v[0]),b=l(v[1]),r=(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);return 'Contrast: '+r.toFixed(2)+':1\nAA normal text: '+(r>=4.5?'Pass':'Fail')+'\nAA large text: '+(r>=3?'Pass':'Fail')+'\nAAA normal text: '+(r>=7?'Pass':'Fail');}
+case "aspect-ratio-calculator":{const w=integer(v[0],1,1e8),h=integer(v[1],1,1e8),g=gcd(w,h);return 'Aspect ratio: '+w/g+':'+h/g+'\nNew height: '+fmt(positive(v[2])*h/w)+' px';}
+case "unit-price-calculator":{const a=nonnegative(v[0])/positive(v[1]),b=nonnegative(v[2])/positive(v[3]);return 'A: '+fmt(a)+' per unit\nB: '+fmt(b)+' per unit\n'+(Math.abs(a-b)<1e-12?'Equal unit price':a<b?'A costs less per unit':'B costs less per unit');}
+case "average-speed-calculator":{const x=nonnegative(v[0])/positive(v[1]);return fmt(x)+' km/h\n'+fmt(x/3.6)+' m/s';}
+case "whatsapp-link-generator":{const p=v[0].replace(/[\s()+-]/g,'');if(!/^[1-9]\d{6,14}$/.test(p))throw Error('Enter the international number with country code, 7–15 digits.');return 'https://wa.me/'+p+(v[1]?'?text='+encodeURIComponent(v[1]):'');}
+case "hashtag-formatter":{const tags=[...new Set(lines(v[0]).map(x=>'#'+x.replace(/[^\p{L}\p{N}_]/gu,'').toLowerCase()).filter(x=>x.length>1))];return tags.join(' ')+'\n\nCount: '+tags.length;}
 default:throw Error('Unknown utility.')}}

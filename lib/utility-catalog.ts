@@ -1799,6 +1799,793 @@ export const utilityDefinitions:UtilityDefinition[]=[
     ]
   }
 ];
+utilityDefinitions.push(...[
+  {
+    "category": "Construction",
+    "slug": "concrete-calculator",
+    "name": "Concrete Volume Calculator",
+    "description": "Estimate cubic metres of concrete for a rectangular slab, including a waste allowance.",
+    "fields": [
+      {
+        "label": "Length (m)",
+        "value": "5",
+        "type": "number"
+      },
+      {
+        "label": "Width (m)",
+        "value": "4",
+        "type": "number"
+      },
+      {
+        "label": "Depth (cm)",
+        "value": "10",
+        "type": "number"
+      },
+      {
+        "label": "Extra allowance (%)",
+        "value": "10",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Construction",
+    "slug": "brick-calculator",
+    "name": "Brick Quantity Calculator",
+    "description": "Estimate brick count using wall area, brick face dimensions and mortar joint width.",
+    "fields": [
+      {
+        "label": "Net wall area (m²)",
+        "value": "10",
+        "type": "number"
+      },
+      {
+        "label": "Brick length (cm)",
+        "value": "20",
+        "type": "number"
+      },
+      {
+        "label": "Brick height (cm)",
+        "value": "6",
+        "type": "number"
+      },
+      {
+        "label": "Joint thickness (cm)",
+        "value": "1",
+        "type": "number"
+      },
+      {
+        "label": "Waste (%)",
+        "value": "5",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Construction",
+    "slug": "paint-calculator",
+    "name": "Paint Coverage Calculator",
+    "description": "Estimate paint litres from net surface area, number of coats, coverage and extra allowance.",
+    "fields": [
+      {
+        "label": "Net surface area (m²)",
+        "value": "40",
+        "type": "number"
+      },
+      {
+        "label": "Coats",
+        "value": "2",
+        "type": "number"
+      },
+      {
+        "label": "Coverage (m² per litre)",
+        "value": "10",
+        "type": "number"
+      },
+      {
+        "label": "Allowance (%)",
+        "value": "10",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Construction",
+    "slug": "tile-calculator",
+    "name": "Tile Quantity Calculator",
+    "description": "Estimate tile quantity from surface area, tile dimensions and cutting allowance.",
+    "fields": [
+      {
+        "label": "Area (m²)",
+        "value": "12",
+        "type": "number"
+      },
+      {
+        "label": "Tile length (cm)",
+        "value": "60",
+        "type": "number"
+      },
+      {
+        "label": "Tile width (cm)",
+        "value": "60",
+        "type": "number"
+      },
+      {
+        "label": "Waste (%)",
+        "value": "10",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Construction",
+    "slug": "steel-weight-calculator",
+    "name": "Steel Round Bar Weight Calculator",
+    "description": "Estimate the mass of solid round steel bars from diameter, length and count using 7850 kg/m³ density.",
+    "fields": [
+      {
+        "label": "Diameter (mm)",
+        "value": "12",
+        "type": "number"
+      },
+      {
+        "label": "Length per bar (m)",
+        "value": "6",
+        "type": "number"
+      },
+      {
+        "label": "Bar count",
+        "value": "10",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Construction",
+    "slug": "flooring-calculator",
+    "name": "Flooring Box Calculator",
+    "description": "Calculate how many flooring packages to buy using room area, pack coverage and waste percentage.",
+    "fields": [
+      {
+        "label": "Area (m²)",
+        "value": "20",
+        "type": "number"
+      },
+      {
+        "label": "Pack coverage (m²)",
+        "value": "2.2",
+        "type": "number"
+      },
+      {
+        "label": "Waste (%)",
+        "value": "10",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Construction",
+    "slug": "sand-volume-calculator",
+    "name": "Sand Volume Calculator",
+    "description": "Estimate loose sand volume and mass using dimensions and a bulk density you supply.",
+    "fields": [
+      {
+        "label": "Length (m)",
+        "value": "4",
+        "type": "number"
+      },
+      {
+        "label": "Width (m)",
+        "value": "3",
+        "type": "number"
+      },
+      {
+        "label": "Depth (cm)",
+        "value": "5",
+        "type": "number"
+      },
+      {
+        "label": "Bulk density (kg/m³)",
+        "value": "1600",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Construction",
+    "slug": "construction-cost-calculator",
+    "name": "Construction Cost Estimator",
+    "description": "Estimate a project budget from floor area, cost per square metre and contingency.",
+    "fields": [
+      {
+        "label": "Floor area (m²)",
+        "value": "100",
+        "type": "number"
+      },
+      {
+        "label": "Cost per m² (your currency)",
+        "value": "500",
+        "type": "number"
+      },
+      {
+        "label": "Contingency (%)",
+        "value": "10",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Construction",
+    "slug": "wallpaper-calculator",
+    "name": "Wallpaper Roll Calculator",
+    "description": "Estimate wallpaper roll count from wall width, height, roll size and pattern repeat.",
+    "fields": [
+      {
+        "label": "Total wall width (m)",
+        "value": "10",
+        "type": "number"
+      },
+      {
+        "label": "Wall height (m)",
+        "value": "2.5",
+        "type": "number"
+      },
+      {
+        "label": "Roll width (m)",
+        "value": "0.53",
+        "type": "number"
+      },
+      {
+        "label": "Roll length (m)",
+        "value": "10",
+        "type": "number"
+      },
+      {
+        "label": "Pattern repeat (m; 0 for none)",
+        "value": "0",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Ecommerce",
+    "slug": "seller-profit-calculator",
+    "name": "Seller Profit Calculator",
+    "description": "Calculate net profit per order after product, shipping, variable fees and other expenses.",
+    "fields": [
+      {
+        "label": "Sale price",
+        "value": "50",
+        "type": "number"
+      },
+      {
+        "label": "Product cost",
+        "value": "20",
+        "type": "number"
+      },
+      {
+        "label": "Shipping cost",
+        "value": "5",
+        "type": "number"
+      },
+      {
+        "label": "Fee (%)",
+        "value": "10",
+        "type": "number"
+      },
+      {
+        "label": "Other cost",
+        "value": "2",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Ecommerce",
+    "slug": "selling-price-calculator",
+    "name": "Target Margin Selling Price Calculator",
+    "description": "Calculate the sale price required to reach a specified margin after percentage selling fees.",
+    "fields": [
+      {
+        "label": "Total fixed cost per sale",
+        "value": "30",
+        "type": "number"
+      },
+      {
+        "label": "Fee (% of sale price)",
+        "value": "10",
+        "type": "number"
+      },
+      {
+        "label": "Target margin (%)",
+        "value": "20",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Ecommerce",
+    "slug": "break-even-calculator",
+    "name": "Break-Even Units Calculator",
+    "description": "Calculate how many units must be sold to cover fixed costs at a given contribution per unit.",
+    "fields": [
+      {
+        "label": "Fixed costs",
+        "value": "1000",
+        "type": "number"
+      },
+      {
+        "label": "Sale price per unit",
+        "value": "25",
+        "type": "number"
+      },
+      {
+        "label": "Variable cost per unit",
+        "value": "15",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Ecommerce",
+    "slug": "roas-calculator",
+    "name": "ROAS Calculator",
+    "description": "Calculate return on ad spend as a ratio and percentage using ad-attributed revenue.",
+    "fields": [
+      {
+        "label": "Revenue from ads",
+        "value": "500",
+        "type": "number"
+      },
+      {
+        "label": "Ad spend",
+        "value": "100",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Ecommerce",
+    "slug": "shipping-dimensional-weight-calculator",
+    "name": "Dimensional Shipping Weight Calculator",
+    "description": "Compare actual parcel weight with dimensional weight using a carrier divisor you enter.",
+    "fields": [
+      {
+        "label": "Length (cm)",
+        "value": "40",
+        "type": "number"
+      },
+      {
+        "label": "Width (cm)",
+        "value": "30",
+        "type": "number"
+      },
+      {
+        "label": "Height (cm)",
+        "value": "20",
+        "type": "number"
+      },
+      {
+        "label": "Actual weight (kg)",
+        "value": "3",
+        "type": "number"
+      },
+      {
+        "label": "Divisor (cm³/kg)",
+        "value": "5000",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Ecommerce",
+    "slug": "product-markup-calculator",
+    "name": "Product Markup Calculator",
+    "description": "Calculate selling price and gross margin from cost and a chosen markup percentage.",
+    "fields": [
+      {
+        "label": "Unit cost",
+        "value": "40",
+        "type": "number"
+      },
+      {
+        "label": "Markup (%)",
+        "value": "25",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Ecommerce",
+    "slug": "conversion-rate-calculator",
+    "name": "Store Conversion Rate Calculator",
+    "description": "Find the percentage of visits that converted into orders or another defined event.",
+    "fields": [
+      {
+        "label": "Visits",
+        "value": "1200",
+        "type": "number"
+      },
+      {
+        "label": "Conversions",
+        "value": "36",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Ecommerce",
+    "slug": "customer-acquisition-cost-calculator",
+    "name": "Customer Acquisition Cost Calculator",
+    "description": "Calculate average marketing and sales spend per newly acquired customer.",
+    "fields": [
+      {
+        "label": "Total acquisition spend",
+        "value": "1200",
+        "type": "number"
+      },
+      {
+        "label": "New customers",
+        "value": "40",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "weighted-grade-calculator",
+    "name": "Weighted Grade Calculator",
+    "description": "Calculate a weighted academic grade from assessment marks and relative weights.",
+    "fields": [
+      {
+        "label": "Scores and weights (one pair per line)",
+        "value": "80,40\n90,60",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "gpa-calculator",
+    "name": "Credit Weighted GPA Calculator",
+    "description": "Calculate GPA from numeric grade points and course credits, using the scale you enter.",
+    "fields": [
+      {
+        "label": "Grade points, credits (one course per line)",
+        "value": "4,3\n3,3\n3.5,2",
+        "type": "textarea"
+      },
+      {
+        "label": "Maximum grade point",
+        "value": "4",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "median-calculator",
+    "name": "Median Calculator",
+    "description": "Find the middle value of a sorted numeric dataset, averaging the middle pair for even counts.",
+    "fields": [
+      {
+        "label": "Numbers",
+        "value": "2, 8, 3, 5",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "standard-deviation-calculator",
+    "name": "Standard Deviation Calculator",
+    "description": "Calculate population or sample standard deviation from a list of numbers.",
+    "fields": [
+      {
+        "label": "Numbers",
+        "value": "2,4,4,4,5,5,7,9",
+        "type": "textarea"
+      },
+      {
+        "label": "Mode",
+        "value": "Population",
+        "type": "select",
+        "options": [
+          "Population",
+          "Sample"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "fraction-simplifier",
+    "name": "Fraction Simplifier",
+    "description": "Reduce an integer fraction to lowest terms and normalize its denominator sign.",
+    "fields": [
+      {
+        "label": "Numerator",
+        "value": "18",
+        "type": "number"
+      },
+      {
+        "label": "Denominator",
+        "value": "24",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "gcd-lcm-calculator",
+    "name": "GCD and LCM Calculator",
+    "description": "Find the greatest common divisor and least common multiple of two positive integers.",
+    "fields": [
+      {
+        "label": "First integer",
+        "value": "12",
+        "type": "number"
+      },
+      {
+        "label": "Second integer",
+        "value": "18",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "quadratic-equation-solver",
+    "name": "Quadratic Equation Solver",
+    "description": "Solve ax² + bx + c = 0 and show real or complex roots.",
+    "fields": [
+      {
+        "label": "a",
+        "value": "1",
+        "type": "number"
+      },
+      {
+        "label": "b",
+        "value": "-5",
+        "type": "number"
+      },
+      {
+        "label": "c",
+        "value": "6",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "pythagorean-calculator",
+    "name": "Right Triangle Hypotenuse Calculator",
+    "description": "Calculate the hypotenuse of a right triangle from its two perpendicular sides.",
+    "fields": [
+      {
+        "label": "Leg A",
+        "value": "3",
+        "type": "number"
+      },
+      {
+        "label": "Leg B",
+        "value": "4",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "percentage-change-calculator",
+    "name": "Percentage Change Calculator",
+    "description": "Calculate percent increase or decrease from an original value to a new value.",
+    "fields": [
+      {
+        "label": "Original value",
+        "value": "80",
+        "type": "number"
+      },
+      {
+        "label": "New value",
+        "value": "100",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Network",
+    "slug": "ipv4-validator",
+    "name": "IPv4 Address Validator",
+    "description": "Check whether an IPv4 address uses four valid decimal octets.",
+    "fields": [
+      {
+        "label": "IPv4 address",
+        "value": "192.168.1.10",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "category": "Network",
+    "slug": "ipv4-subnet-calculator",
+    "name": "IPv4 Subnet Calculator",
+    "description": "Calculate a network address, subnet mask, broadcast address and address count from IPv4 CIDR.",
+    "fields": [
+      {
+        "label": "IPv4 CIDR",
+        "value": "192.168.1.35/24",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "category": "Network",
+    "slug": "download-time-calculator",
+    "name": "Download Time Calculator",
+    "description": "Estimate transfer time from file size in MB and connection speed in Mbps.",
+    "fields": [
+      {
+        "label": "File size (decimal MB)",
+        "value": "1000",
+        "type": "number"
+      },
+      {
+        "label": "Connection speed (Mbps)",
+        "value": "100",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Network",
+    "slug": "bandwidth-calculator",
+    "name": "Required Bandwidth Calculator",
+    "description": "Calculate ideal transfer bandwidth in Mbps for a file size and target transfer duration.",
+    "fields": [
+      {
+        "label": "File size (decimal MB)",
+        "value": "500",
+        "type": "number"
+      },
+      {
+        "label": "Time (seconds)",
+        "value": "60",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Network",
+    "slug": "url-parser",
+    "name": "URL Parser",
+    "description": "Break an absolute HTTP or HTTPS URL into its origin, path, query parameters and fragment.",
+    "fields": [
+      {
+        "label": "URL",
+        "value": "https://example.com/products?sort=price#top",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "category": "Design",
+    "slug": "color-contrast-checker",
+    "name": "WCAG Color Contrast Checker",
+    "description": "Calculate WCAG contrast ratio for two opaque six-digit HEX colors and check common AA/AAA text thresholds.",
+    "fields": [
+      {
+        "label": "Foreground",
+        "value": "#222222",
+        "type": "text"
+      },
+      {
+        "label": "Background",
+        "value": "#ffffff",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "category": "Design",
+    "slug": "aspect-ratio-calculator",
+    "name": "Aspect Ratio Calculator",
+    "description": "Simplify image or video dimensions and calculate proportional height for a new width.",
+    "fields": [
+      {
+        "label": "Original width (px)",
+        "value": "1920",
+        "type": "number"
+      },
+      {
+        "label": "Original height (px)",
+        "value": "1080",
+        "type": "number"
+      },
+      {
+        "label": "New width (px)",
+        "value": "1280",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Calculator",
+    "slug": "unit-price-calculator",
+    "name": "Unit Price Calculator",
+    "description": "Compare the cost per single unit for two package options.",
+    "fields": [
+      {
+        "label": "Package A price",
+        "value": "6",
+        "type": "number"
+      },
+      {
+        "label": "Package A quantity",
+        "value": "12",
+        "type": "number"
+      },
+      {
+        "label": "Package B price",
+        "value": "10",
+        "type": "number"
+      },
+      {
+        "label": "Package B quantity",
+        "value": "24",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Calculator",
+    "slug": "average-speed-calculator",
+    "name": "Average Speed Calculator",
+    "description": "Calculate average travel speed in kilometres per hour and metres per second.",
+    "fields": [
+      {
+        "label": "Distance (km)",
+        "value": "150",
+        "type": "number"
+      },
+      {
+        "label": "Elapsed time (hours)",
+        "value": "2.5",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Social",
+    "slug": "whatsapp-link-generator",
+    "name": "WhatsApp Click to Chat Link Generator",
+    "description": "Create a WhatsApp click-to-chat URL with an international phone number and optional prefilled message.",
+    "fields": [
+      {
+        "label": "International phone number (digits)",
+        "value": "923001234567",
+        "type": "text"
+      },
+      {
+        "label": "Message",
+        "value": "Hello, I have a question.",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Social",
+    "slug": "hashtag-formatter",
+    "name": "Hashtag Formatter",
+    "description": "Turn a list of phrases into deduplicated hashtags and count the final tags.",
+    "fields": [
+      {
+        "label": "Phrases, one per line",
+        "value": "web design\nSEO tips\nweb design",
+        "type": "textarea"
+      }
+    ]
+  }
+]);
 export const imageDefinitions:UtilityDefinition[]=[
   {
     "slug": "image-blur",

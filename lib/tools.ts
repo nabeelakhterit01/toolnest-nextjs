@@ -72,4 +72,4 @@ export const tools:Tool[]=[
 {"slug":"calendar","category":"Productivity","name":"Calendar","description":"Browse a monthly calendar with weekday labels.","icon":"tool"},
 ...newUtilityTools,
 ];
-export const categories=['All','Image','Text','Developer','Security','Calculator','PDF','AI','SEO','Converter','Design','Web','Productivity','Office','Audio','Video'];
+export const categories=['All','Image','Text','Developer','Security','Calculator','PDF','AI','SEO','Converter','Design','Web','Productivity','Office','Audio','Video','Construction','Ecommerce','Education','Network','Social'];

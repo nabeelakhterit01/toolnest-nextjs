@@ -26,3 +26,821 @@ export const toolSeo:Record<string,ToolSeo>={
 };
 
 for(const p of aiPrompts){toolSeo[p.slug]={primary:p.name,secondary:[],intro:p.description+' This free template-based tool creates editable instructions locally, without calling a model or requiring an account.',steps:['Describe your goal using the first field.','Add the relevant context, formatting and constraints.','Build the prompt, review and edit it, then copy it into your chosen AI service.'],example:p.example,limitations:'This is a local prompt template builder, not an AI model. It does not generate images, videos, summaries or final answers. Results from external AI services must be checked for accuracy and their own privacy and usage rules apply.',faq:[p.faq,{question:'Is an API key required?',answer:'No. Prompt text is assembled in your browser without a third-party API.'},{question:'Can I edit the result?',answer:'Yes. Edit the generated prompt before copying or downloading the text file.'}]};}
+
+// Tool-specific instructions and examples for the specialized utility collection.
+Object.assign(toolSeo,{
+  "concrete-calculator": {
+    "primary": "Concrete Volume Calculator online",
+    "secondary": [],
+    "intro": "Estimate cubic metres of concrete for a rectangular slab, including a waste allowance. A 5 m by 4 m slab at 10 cm depth requires 2 m³; adding 10% gives 2.2 m³.",
+    "steps": [
+      "Enter length (m), width (m), depth (cm), extra allowance (%).",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "A 5 m by 4 m slab at 10 cm depth requires 2 m³; adding 10% gives 2.2 m³.",
+    "limitations": "For rectangular volume estimates only; site conditions and structural requirements are not evaluated.",
+    "faq": [
+      {
+        "question": "What inputs does the concrete volume calculator require?",
+        "answer": "Use length (m), width (m), depth (cm), extra allowance (%). The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "For rectangular volume estimates only; site conditions and structural requirements are not evaluated."
+      }
+    ]
+  },
+  "brick-calculator": {
+    "primary": "Brick Quantity Calculator online",
+    "secondary": [],
+    "intro": "Estimate brick count using wall area, brick face dimensions and mortar joint width. Subtract door and window openings from wall area before calculating bricks.",
+    "steps": [
+      "Enter net wall area (m²), brick length (cm), brick height (cm), joint thickness (cm), waste (%).",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "Subtract door and window openings from wall area before calculating bricks.",
+    "limitations": "Single face layer only. Bond pattern, wall thickness and local brick sizes can change counts.",
+    "faq": [
+      {
+        "question": "What inputs does the brick quantity calculator require?",
+        "answer": "Use net wall area (m²), brick length (cm), brick height (cm), joint thickness (cm), waste (%). The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Single face layer only. Bond pattern, wall thickness and local brick sizes can change counts."
+      }
+    ]
+  },
+  "paint-calculator": {
+    "primary": "Paint Coverage Calculator online",
+    "secondary": [],
+    "intro": "Estimate paint litres from net surface area, number of coats, coverage and extra allowance. Painting 40 m² twice at 10 m²/L needs 8 L before waste.",
+    "steps": [
+      "Enter net surface area (m²), coats, coverage (m² per litre), allowance (%).",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "Painting 40 m² twice at 10 m²/L needs 8 L before waste.",
+    "limitations": "Use the coverage quoted by the paint manufacturer; rough or porous surfaces may need more.",
+    "faq": [
+      {
+        "question": "What inputs does the paint coverage calculator require?",
+        "answer": "Use net surface area (m²), coats, coverage (m² per litre), allowance (%). The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Use the coverage quoted by the paint manufacturer; rough or porous surfaces may need more."
+      }
+    ]
+  },
+  "tile-calculator": {
+    "primary": "Tile Quantity Calculator online",
+    "secondary": [],
+    "intro": "Estimate tile quantity from surface area, tile dimensions and cutting allowance. Twelve square metres of 60 cm square tiles with 10% waste rounds up to 37 tiles.",
+    "steps": [
+      "Enter area (m²), tile length (cm), tile width (cm), waste (%).",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "Twelve square metres of 60 cm square tiles with 10% waste rounds up to 37 tiles.",
+    "limitations": "Layout, grout spacing and packaging are not included; order full boxes if required.",
+    "faq": [
+      {
+        "question": "What inputs does the tile quantity calculator require?",
+        "answer": "Use area (m²), tile length (cm), tile width (cm), waste (%). The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Layout, grout spacing and packaging are not included; order full boxes if required."
+      }
+    ]
+  },
+  "steel-weight-calculator": {
+    "primary": "Steel Round Bar Weight Calculator online",
+    "secondary": [],
+    "intro": "Estimate the mass of solid round steel bars from diameter, length and count using 7850 kg/m³ density. Ten six-metre 12 mm bars weigh about 53.3 kg.",
+    "steps": [
+      "Enter diameter (mm), length per bar (m), bar count.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "Ten six-metre 12 mm bars weigh about 53.3 kg.",
+    "limitations": "Assumes solid round bars and nominal steel density; not intended for engineering approval.",
+    "faq": [
+      {
+        "question": "What inputs does the steel round bar weight calculator require?",
+        "answer": "Use diameter (mm), length per bar (m), bar count. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Assumes solid round bars and nominal steel density; not intended for engineering approval."
+      }
+    ]
+  },
+  "flooring-calculator": {
+    "primary": "Flooring Box Calculator online",
+    "secondary": [],
+    "intro": "Calculate how many flooring packages to buy using room area, pack coverage and waste percentage. Twenty square metres with 10% waste and 2.2 m² packs requires 10 packs.",
+    "steps": [
+      "Enter area (m²), pack coverage (m²), waste (%).",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "Twenty square metres with 10% waste and 2.2 m² packs requires 10 packs.",
+    "limitations": "Pattern cuts may require a higher allowance; check manufacturer fitting instructions.",
+    "faq": [
+      {
+        "question": "What inputs does the flooring box calculator require?",
+        "answer": "Use area (m²), pack coverage (m²), waste (%). The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Pattern cuts may require a higher allowance; check manufacturer fitting instructions."
+      }
+    ]
+  },
+  "sand-volume-calculator": {
+    "primary": "Sand Volume Calculator online",
+    "secondary": [],
+    "intro": "Estimate loose sand volume and mass using dimensions and a bulk density you supply. A 4 × 3 m bed at 5 cm depth has a volume of 0.6 m³.",
+    "steps": [
+      "Enter length (m), width (m), depth (cm), bulk density (kg/m³).",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "A 4 × 3 m bed at 5 cm depth has a volume of 0.6 m³.",
+    "limitations": "Moisture and compaction affect density; confirm the delivered material with your supplier.",
+    "faq": [
+      {
+        "question": "What inputs does the sand volume calculator require?",
+        "answer": "Use length (m), width (m), depth (cm), bulk density (kg/m³). The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Moisture and compaction affect density; confirm the delivered material with your supplier."
+      }
+    ]
+  },
+  "construction-cost-calculator": {
+    "primary": "Construction Cost Estimator online",
+    "secondary": [],
+    "intro": "Estimate a project budget from floor area, cost per square metre and contingency. 100 m² at 500 per m² plus 10% contingency gives 55,000.",
+    "steps": [
+      "Enter floor area (m²), cost per m² (your currency), contingency (%).",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "100 m² at 500 per m² plus 10% contingency gives 55,000.",
+    "limitations": "A planning estimate, not a quote; land, approvals, tax and complex labor can be additional.",
+    "faq": [
+      {
+        "question": "What inputs does the construction cost estimator require?",
+        "answer": "Use floor area (m²), cost per m² (your currency), contingency (%). The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "A planning estimate, not a quote; land, approvals, tax and complex labor can be additional."
+      }
+    ]
+  },
+  "wallpaper-calculator": {
+    "primary": "Wallpaper Roll Calculator online",
+    "secondary": [],
+    "intro": "Estimate wallpaper roll count from wall width, height, roll size and pattern repeat. Estimate full wall-height drops; enter zero pattern repeat for plain wallpaper.",
+    "steps": [
+      "Enter total wall width (m), wall height (m), roll width (m), roll length (m), pattern repeat (m; 0 for none).",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "Estimate full wall-height drops; enter zero pattern repeat for plain wallpaper.",
+    "limitations": "Does not optimize openings, trimming or staggered patterns; allow extra where needed.",
+    "faq": [
+      {
+        "question": "What inputs does the wallpaper roll calculator require?",
+        "answer": "Use total wall width (m), wall height (m), roll width (m), roll length (m), pattern repeat (m; 0 for none). The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Does not optimize openings, trimming or staggered patterns; allow extra where needed."
+      }
+    ]
+  },
+  "seller-profit-calculator": {
+    "primary": "Seller Profit Calculator online",
+    "secondary": [],
+    "intro": "Calculate net profit per order after product, shipping, variable fees and other expenses. A 50 sale with 20 product cost, 5 shipping, 10% fee and 2 other costs yields 18 profit.",
+    "steps": [
+      "Enter sale price, product cost, shipping cost, fee (%), other cost.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "A 50 sale with 20 product cost, 5 shipping, 10% fee and 2 other costs yields 18 profit.",
+    "limitations": "Use your actual fees, taxes and currency; platform fee schedules are not supplied.",
+    "faq": [
+      {
+        "question": "What inputs does the seller profit calculator require?",
+        "answer": "Use sale price, product cost, shipping cost, fee (%), other cost. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Use your actual fees, taxes and currency; platform fee schedules are not supplied."
+      }
+    ]
+  },
+  "selling-price-calculator": {
+    "primary": "Target Margin Selling Price Calculator online",
+    "secondary": [],
+    "intro": "Calculate the sale price required to reach a specified margin after percentage selling fees. A 30 cost, 10% fee and 20% target margin needs a price of about 42.86.",
+    "steps": [
+      "Enter total fixed cost per sale, fee (% of sale price), target margin (%).",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "A 30 cost, 10% fee and 20% target margin needs a price of about 42.86.",
+    "limitations": "Assumes fees are proportional to selling price and excludes additional taxes or rounding effects.",
+    "faq": [
+      {
+        "question": "What inputs does the target margin selling price calculator require?",
+        "answer": "Use total fixed cost per sale, fee (% of sale price), target margin (%). The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Assumes fees are proportional to selling price and excludes additional taxes or rounding effects."
+      }
+    ]
+  },
+  "break-even-calculator": {
+    "primary": "Break-Even Units Calculator online",
+    "secondary": [],
+    "intro": "Calculate how many units must be sold to cover fixed costs at a given contribution per unit. With 1,000 fixed costs and 10 contribution per unit, 100 sales are needed.",
+    "steps": [
+      "Enter fixed costs, sale price per unit, variable cost per unit.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "With 1,000 fixed costs and 10 contribution per unit, 100 sales are needed.",
+    "limitations": "Assumes constant selling price and variable costs.",
+    "faq": [
+      {
+        "question": "What inputs does the break-even units calculator require?",
+        "answer": "Use fixed costs, sale price per unit, variable cost per unit. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Assumes constant selling price and variable costs."
+      }
+    ]
+  },
+  "roas-calculator": {
+    "primary": "ROAS Calculator online",
+    "secondary": [],
+    "intro": "Calculate return on ad spend as a ratio and percentage using ad-attributed revenue. 500 revenue from 100 ad spend means 5× ROAS.",
+    "steps": [
+      "Enter revenue from ads, ad spend.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "500 revenue from 100 ad spend means 5× ROAS.",
+    "limitations": "ROAS measures revenue, not profit; attribution and refund handling affect results.",
+    "faq": [
+      {
+        "question": "What inputs does the roas calculator require?",
+        "answer": "Use revenue from ads, ad spend. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "ROAS measures revenue, not profit; attribution and refund handling affect results."
+      }
+    ]
+  },
+  "shipping-dimensional-weight-calculator": {
+    "primary": "Dimensional Shipping Weight Calculator online",
+    "secondary": [],
+    "intro": "Compare actual parcel weight with dimensional weight using a carrier divisor you enter. A 40 × 30 × 20 cm parcel at divisor 5000 has dimensional weight 4.8 kg.",
+    "steps": [
+      "Enter length (cm), width (cm), height (cm), actual weight (kg), divisor (cm³/kg).",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "A 40 × 30 × 20 cm parcel at divisor 5000 has dimensional weight 4.8 kg.",
+    "limitations": "Carrier-specific divisors and rounding rules vary; use the actual carrier policy.",
+    "faq": [
+      {
+        "question": "What inputs does the dimensional shipping weight calculator require?",
+        "answer": "Use length (cm), width (cm), height (cm), actual weight (kg), divisor (cm³/kg). The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Carrier-specific divisors and rounding rules vary; use the actual carrier policy."
+      }
+    ]
+  },
+  "product-markup-calculator": {
+    "primary": "Product Markup Calculator online",
+    "secondary": [],
+    "intro": "Calculate selling price and gross margin from cost and a chosen markup percentage. A 25% markup on 40 gives price 50 and margin 20%.",
+    "steps": [
+      "Enter unit cost, markup (%).",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "A 25% markup on 40 gives price 50 and margin 20%.",
+    "limitations": "Does not automatically include shipping, fees or taxes; include those costs separately.",
+    "faq": [
+      {
+        "question": "What inputs does the product markup calculator require?",
+        "answer": "Use unit cost, markup (%). The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Does not automatically include shipping, fees or taxes; include those costs separately."
+      }
+    ]
+  },
+  "conversion-rate-calculator": {
+    "primary": "Store Conversion Rate Calculator online",
+    "secondary": [],
+    "intro": "Find the percentage of visits that converted into orders or another defined event. 36 orders from 1,200 visits equals 3%.",
+    "steps": [
+      "Enter visits, conversions.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "36 orders from 1,200 visits equals 3%.",
+    "limitations": "Use consistent time periods and decide whether visits mean sessions or unique users.",
+    "faq": [
+      {
+        "question": "What inputs does the store conversion rate calculator require?",
+        "answer": "Use visits, conversions. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Use consistent time periods and decide whether visits mean sessions or unique users."
+      }
+    ]
+  },
+  "customer-acquisition-cost-calculator": {
+    "primary": "Customer Acquisition Cost Calculator online",
+    "secondary": [],
+    "intro": "Calculate average marketing and sales spend per newly acquired customer. A 1,200 campaign acquiring 40 new customers costs 30 per customer.",
+    "steps": [
+      "Enter total acquisition spend, new customers.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "A 1,200 campaign acquiring 40 new customers costs 30 per customer.",
+    "limitations": "Include relevant acquisition costs and use a consistent attribution period.",
+    "faq": [
+      {
+        "question": "What inputs does the customer acquisition cost calculator require?",
+        "answer": "Use total acquisition spend, new customers. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Include relevant acquisition costs and use a consistent attribution period."
+      }
+    ]
+  },
+  "weighted-grade-calculator": {
+    "primary": "Weighted Grade Calculator online",
+    "secondary": [],
+    "intro": "Calculate a weighted academic grade from assessment marks and relative weights. An 80 mark weighted 40 and a 90 mark weighted 60 gives 86%.",
+    "steps": [
+      "Enter scores and weights (one pair per line).",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "An 80 mark weighted 40 and a 90 mark weighted 60 gives 86%.",
+    "limitations": "Weights are normalized; check whether your institution uses additional grade rules.",
+    "faq": [
+      {
+        "question": "What inputs does the weighted grade calculator require?",
+        "answer": "Use scores and weights (one pair per line). The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Weights are normalized; check whether your institution uses additional grade rules."
+      }
+    ]
+  },
+  "gpa-calculator": {
+    "primary": "Credit Weighted GPA Calculator online",
+    "secondary": [],
+    "intro": "Calculate GPA from numeric grade points and course credits, using the scale you enter. Courses with 4.0 and 3.0 each worth 3 credits plus 3.5 worth 2 credits average 3.5.",
+    "steps": [
+      "Enter grade points, credits (one course per line), maximum grade point.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "Courses with 4.0 and 3.0 each worth 3 credits plus 3.5 worth 2 credits average 3.5.",
+    "limitations": "Use your institution’s official grade points; the calculator does not convert letter grades.",
+    "faq": [
+      {
+        "question": "What inputs does the credit weighted gpa calculator require?",
+        "answer": "Use grade points, credits (one course per line), maximum grade point. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Use your institution’s official grade points; the calculator does not convert letter grades."
+      }
+    ]
+  },
+  "median-calculator": {
+    "primary": "Median Calculator online",
+    "secondary": [],
+    "intro": "Find the middle value of a sorted numeric dataset, averaging the middle pair for even counts. The median of 2, 8, 3 and 5 is 4.",
+    "steps": [
+      "Enter numbers.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "The median of 2, 8, 3 and 5 is 4.",
+    "limitations": "Median describes the middle value, not average or spread.",
+    "faq": [
+      {
+        "question": "What inputs does the median calculator require?",
+        "answer": "Use numbers. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Median describes the middle value, not average or spread."
+      }
+    ]
+  },
+  "standard-deviation-calculator": {
+    "primary": "Standard Deviation Calculator online",
+    "secondary": [],
+    "intro": "Calculate population or sample standard deviation from a list of numbers. The population standard deviation of 2,4,4,4,5,5,7,9 is 2.",
+    "steps": [
+      "Enter numbers, mode.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "The population standard deviation of 2,4,4,4,5,5,7,9 is 2.",
+    "limitations": "Choose sample mode when estimating variability from a sample; rounding may occur.",
+    "faq": [
+      {
+        "question": "What inputs does the standard deviation calculator require?",
+        "answer": "Use numbers, mode. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Choose sample mode when estimating variability from a sample; rounding may occur."
+      }
+    ]
+  },
+  "fraction-simplifier": {
+    "primary": "Fraction Simplifier online",
+    "secondary": [],
+    "intro": "Reduce an integer fraction to lowest terms and normalize its denominator sign. 18/24 reduces to 3/4.",
+    "steps": [
+      "Enter numerator, denominator.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "18/24 reduces to 3/4.",
+    "limitations": "Supports integer numerators and denominators only.",
+    "faq": [
+      {
+        "question": "What inputs does the fraction simplifier require?",
+        "answer": "Use numerator, denominator. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Supports integer numerators and denominators only."
+      }
+    ]
+  },
+  "gcd-lcm-calculator": {
+    "primary": "GCD and LCM Calculator online",
+    "secondary": [],
+    "intro": "Find the greatest common divisor and least common multiple of two positive integers. 12 and 18 share GCD 6 and LCM 36.",
+    "steps": [
+      "Enter first integer, second integer.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "12 and 18 share GCD 6 and LCM 36.",
+    "limitations": "Inputs must be positive whole numbers.",
+    "faq": [
+      {
+        "question": "What inputs does the gcd and lcm calculator require?",
+        "answer": "Use first integer, second integer. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Inputs must be positive whole numbers."
+      }
+    ]
+  },
+  "quadratic-equation-solver": {
+    "primary": "Quadratic Equation Solver online",
+    "secondary": [],
+    "intro": "Solve ax² + bx + c = 0 and show real or complex roots. x² − 5x + 6 = 0 has roots 2 and 3.",
+    "steps": [
+      "Enter a, b, c.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "x² − 5x + 6 = 0 has roots 2 and 3.",
+    "limitations": "Floating-point results are approximate for very large or ill-conditioned values.",
+    "faq": [
+      {
+        "question": "What inputs does the quadratic equation solver require?",
+        "answer": "Use a, b, c. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Floating-point results are approximate for very large or ill-conditioned values."
+      }
+    ]
+  },
+  "pythagorean-calculator": {
+    "primary": "Right Triangle Hypotenuse Calculator online",
+    "secondary": [],
+    "intro": "Calculate the hypotenuse of a right triangle from its two perpendicular sides. A right triangle with legs 3 and 4 has hypotenuse 5.",
+    "steps": [
+      "Enter leg a, leg b.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "A right triangle with legs 3 and 4 has hypotenuse 5.",
+    "limitations": "Both legs must use the same unit; assumes a 90-degree included angle.",
+    "faq": [
+      {
+        "question": "What inputs does the right triangle hypotenuse calculator require?",
+        "answer": "Use leg a, leg b. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Both legs must use the same unit; assumes a 90-degree included angle."
+      }
+    ]
+  },
+  "percentage-change-calculator": {
+    "primary": "Percentage Change Calculator online",
+    "secondary": [],
+    "intro": "Calculate percent increase or decrease from an original value to a new value. An increase from 80 to 100 is 25%.",
+    "steps": [
+      "Enter original value, new value.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "An increase from 80 to 100 is 25%.",
+    "limitations": "Original value must be positive; zero baselines cannot yield a conventional percentage change.",
+    "faq": [
+      {
+        "question": "What inputs does the percentage change calculator require?",
+        "answer": "Use original value, new value. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Original value must be positive; zero baselines cannot yield a conventional percentage change."
+      }
+    ]
+  },
+  "ipv4-validator": {
+    "primary": "IPv4 Address Validator online",
+    "secondary": [],
+    "intro": "Check whether an IPv4 address uses four valid decimal octets. 192.168.1.10 is valid; 192.168.1.999 is not.",
+    "steps": [
+      "Enter ipv4 address.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "192.168.1.10 is valid; 192.168.1.999 is not.",
+    "limitations": "Syntax validation does not confirm reachability or ownership.",
+    "faq": [
+      {
+        "question": "What inputs does the ipv4 address validator require?",
+        "answer": "Use ipv4 address. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Syntax validation does not confirm reachability or ownership."
+      }
+    ]
+  },
+  "ipv4-subnet-calculator": {
+    "primary": "IPv4 Subnet Calculator online",
+    "secondary": [],
+    "intro": "Calculate a network address, subnet mask, broadcast address and address count from IPv4 CIDR. A /24 block contains 256 addresses, normally 254 usable hosts.",
+    "steps": [
+      "Enter ipv4 cidr.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "A /24 block contains 256 addresses, normally 254 usable hosts.",
+    "limitations": "For /31 point-to-point and /32 host routes, host interpretation depends on network configuration.",
+    "faq": [
+      {
+        "question": "What inputs does the ipv4 subnet calculator require?",
+        "answer": "Use ipv4 cidr. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "For /31 point-to-point and /32 host routes, host interpretation depends on network configuration."
+      }
+    ]
+  },
+  "download-time-calculator": {
+    "primary": "Download Time Calculator online",
+    "secondary": [],
+    "intro": "Estimate transfer time from file size in MB and connection speed in Mbps. A 1000 MB file at 100 Mbps takes about 80 seconds at ideal throughput.",
+    "steps": [
+      "Enter file size (decimal mb), connection speed (mbps).",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "A 1000 MB file at 100 Mbps takes about 80 seconds at ideal throughput.",
+    "limitations": "Network overhead, throttling and server performance can increase real download time.",
+    "faq": [
+      {
+        "question": "What inputs does the download time calculator require?",
+        "answer": "Use file size (decimal mb), connection speed (mbps). The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Network overhead, throttling and server performance can increase real download time."
+      }
+    ]
+  },
+  "bandwidth-calculator": {
+    "primary": "Required Bandwidth Calculator online",
+    "secondary": [],
+    "intro": "Calculate ideal transfer bandwidth in Mbps for a file size and target transfer duration. Transferring 500 MB in 60 seconds requires about 66.7 Mbps under ideal conditions.",
+    "steps": [
+      "Enter file size (decimal mb), time (seconds).",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "Transferring 500 MB in 60 seconds requires about 66.7 Mbps under ideal conditions.",
+    "limitations": "Real throughput may require extra bandwidth to account for overhead.",
+    "faq": [
+      {
+        "question": "What inputs does the required bandwidth calculator require?",
+        "answer": "Use file size (decimal mb), time (seconds). The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Real throughput may require extra bandwidth to account for overhead."
+      }
+    ]
+  },
+  "url-parser": {
+    "primary": "URL Parser online",
+    "secondary": [],
+    "intro": "Break an absolute HTTP or HTTPS URL into its origin, path, query parameters and fragment. Inspect the sort parameter and fragment separately in a product page link.",
+    "steps": [
+      "Enter url.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "Inspect the sort parameter and fragment separately in a product page link.",
+    "limitations": "Parses locally; does not fetch the URL or verify that it is safe.",
+    "faq": [
+      {
+        "question": "What inputs does the url parser require?",
+        "answer": "Use url. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Parses locally; does not fetch the URL or verify that it is safe."
+      }
+    ]
+  },
+  "color-contrast-checker": {
+    "primary": "WCAG Color Contrast Checker online",
+    "secondary": [],
+    "intro": "Calculate WCAG contrast ratio for two opaque six-digit HEX colors and check common AA/AAA text thresholds. Dark #222222 text on white has ratio about 15.91:1.",
+    "steps": [
+      "Enter foreground, background.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "Dark #222222 text on white has ratio about 15.91:1.",
+    "limitations": "Contrast alone does not establish WCAG compliance; transparency and backgrounds affect actual contrast.",
+    "faq": [
+      {
+        "question": "What inputs does the wcag color contrast checker require?",
+        "answer": "Use foreground, background. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Contrast alone does not establish WCAG compliance; transparency and backgrounds affect actual contrast."
+      }
+    ]
+  },
+  "aspect-ratio-calculator": {
+    "primary": "Aspect Ratio Calculator online",
+    "secondary": [],
+    "intro": "Simplify image or video dimensions and calculate proportional height for a new width. 1920×1080 simplifies to 16:9; resizing to width 1280 gives height 720.",
+    "steps": [
+      "Enter original width (px), original height (px), new width (px).",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "1920×1080 simplifies to 16:9; resizing to width 1280 gives height 720.",
+    "limitations": "Fractional pixel values must be rounded to fit an actual image grid.",
+    "faq": [
+      {
+        "question": "What inputs does the aspect ratio calculator require?",
+        "answer": "Use original width (px), original height (px), new width (px). The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Fractional pixel values must be rounded to fit an actual image grid."
+      }
+    ]
+  },
+  "unit-price-calculator": {
+    "primary": "Unit Price Calculator online",
+    "secondary": [],
+    "intro": "Compare the cost per single unit for two package options. 12 units at 6 costs 0.50 per unit; 24 units at 10 costs about 0.417.",
+    "steps": [
+      "Enter package a price, package a quantity, package b price, package b quantity.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "12 units at 6 costs 0.50 per unit; 24 units at 10 costs about 0.417.",
+    "limitations": "Both quantities must use identical units; convenience and product quality are not evaluated.",
+    "faq": [
+      {
+        "question": "What inputs does the unit price calculator require?",
+        "answer": "Use package a price, package a quantity, package b price, package b quantity. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Both quantities must use identical units; convenience and product quality are not evaluated."
+      }
+    ]
+  },
+  "average-speed-calculator": {
+    "primary": "Average Speed Calculator online",
+    "secondary": [],
+    "intro": "Calculate average travel speed in kilometres per hour and metres per second. 150 km in 2.5 hours gives an average of 60 km/h.",
+    "steps": [
+      "Enter distance (km), elapsed time (hours).",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "150 km in 2.5 hours gives an average of 60 km/h.",
+    "limitations": "Average speed does not reveal peak speed or road conditions.",
+    "faq": [
+      {
+        "question": "What inputs does the average speed calculator require?",
+        "answer": "Use distance (km), elapsed time (hours). The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Average speed does not reveal peak speed or road conditions."
+      }
+    ]
+  },
+  "whatsapp-link-generator": {
+    "primary": "WhatsApp Click to Chat Link Generator online",
+    "secondary": [],
+    "intro": "Create a WhatsApp click-to-chat URL with an international phone number and optional prefilled message. A country code followed by the recipient number creates a shareable click-to-chat link.",
+    "steps": [
+      "Enter international phone number (digits), message.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "A country code followed by the recipient number creates a shareable click-to-chat link.",
+    "limitations": "Does not verify that the number has WhatsApp or send a message.",
+    "faq": [
+      {
+        "question": "What inputs does the whatsapp click to chat link generator require?",
+        "answer": "Use international phone number (digits), message. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Does not verify that the number has WhatsApp or send a message."
+      }
+    ]
+  },
+  "hashtag-formatter": {
+    "primary": "Hashtag Formatter online",
+    "secondary": [],
+    "intro": "Turn a list of phrases into deduplicated hashtags and count the final tags. web design and SEO tips become #webdesign and #seotips.",
+    "steps": [
+      "Enter phrases, one per line.",
+      "Run the tool to calculate or generate the result.",
+      "Review the output against the example and stated limitations before copying or downloading it."
+    ],
+    "example": "web design and SEO tips become #webdesign and #seotips.",
+    "limitations": "Formatting only; does not predict popularity or retrieve trending hashtags.",
+    "faq": [
+      {
+        "question": "What inputs does the hashtag formatter require?",
+        "answer": "Use phrases, one per line. The prefilled values can be edited to match your task."
+      },
+      {
+        "question": "What should I check before using the output?",
+        "answer": "Formatting only; does not predict popularity or retrieve trending hashtags."
+      }
+    ]
+  }
+});
