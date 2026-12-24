@@ -200,4 +200,336 @@ export const aiPrompts:PromptDefinition[] = [
     }
   }
 ];
+aiPrompts.push(...[
+  {
+    "slug": "ai-product-description-prompt-generator",
+    "name": "AI Product Description Prompt Generator",
+    "description": "Build a prompt for drafting fact-based product descriptions.",
+    "fields": [
+      {
+        "key": "product",
+        "label": "Product and verified features",
+        "placeholder": "Cotton tote bag, 15 L capacity"
+      },
+      {
+        "key": "audience",
+        "label": "Audience",
+        "placeholder": "Everyday commuters"
+      },
+      {
+        "key": "tone",
+        "label": "Tone and length",
+        "placeholder": "Friendly, 100 words"
+      },
+      {
+        "key": "requirements",
+        "label": "Constraints",
+        "placeholder": "Do not invent material claims"
+      }
+    ],
+    "instructions": "Write a product description using only the supplied verified facts. Organize benefits clearly, avoid exaggerated claims and flag missing information.",
+    "example": "Describe a tote bag using confirmed dimensions and material rather than invented sustainability credentials.",
+    "faq": {
+      "question": "Does it write the final description?",
+      "answer": "It creates instructions to use in an AI assistant; review the generated text separately."
+    }
+  },
+  {
+    "slug": "ai-email-prompt-generator",
+    "name": "AI Email Prompt Generator",
+    "description": "Prepare an email drafting prompt with recipient, goal and tone.",
+    "fields": [
+      {
+        "key": "goal",
+        "label": "Purpose",
+        "placeholder": "Follow up on an invoice"
+      },
+      {
+        "key": "recipient",
+        "label": "Recipient and relationship",
+        "placeholder": "Existing client"
+      },
+      {
+        "key": "details",
+        "label": "Relevant details",
+        "placeholder": "Invoice number and due date"
+      },
+      {
+        "key": "tone",
+        "label": "Tone and output",
+        "placeholder": "Polite, short"
+      }
+    ],
+    "instructions": "Draft an email using the facts and tone below. Include an appropriate subject and concise call to action; do not invent commitments.",
+    "example": "Provide invoice details and the intended recipient for a concise follow-up.",
+    "faq": {
+      "question": "Does it send email?",
+      "answer": "No, it only builds a prompt."
+    }
+  },
+  {
+    "slug": "ai-resume-prompt-generator",
+    "name": "AI Resume Prompt Generator",
+    "description": "Create a prompt for tailoring resume bullets to a role using verified experience.",
+    "fields": [
+      {
+        "key": "role",
+        "label": "Target role",
+        "placeholder": "Frontend developer"
+      },
+      {
+        "key": "experience",
+        "label": "Verified experience",
+        "placeholder": "Built accessible React components"
+      },
+      {
+        "key": "requirements",
+        "label": "Job requirements",
+        "placeholder": "TypeScript and testing"
+      },
+      {
+        "key": "format",
+        "label": "Output format",
+        "placeholder": "Five concise bullets"
+      }
+    ],
+    "instructions": "Suggest resume bullets grounded in the supplied experience. Never invent employers, qualifications, metrics or work history. Mark missing facts.",
+    "example": "Provide actual project details and job requirements for relevant bullets.",
+    "faq": {
+      "question": "Does this guarantee interviews?",
+      "answer": "No, it only produces a drafting prompt."
+    }
+  },
+  {
+    "slug": "ai-social-caption-prompt-generator",
+    "name": "AI Social Caption Prompt Generator",
+    "description": "Build a brief for AI-assisted social media captions.",
+    "fields": [
+      {
+        "key": "topic",
+        "label": "Post subject",
+        "placeholder": "Bakery launch"
+      },
+      {
+        "key": "audience",
+        "label": "Platform and audience",
+        "placeholder": "Instagram, local customers"
+      },
+      {
+        "key": "facts",
+        "label": "Verified details",
+        "placeholder": "Opening Saturday at 9 AM"
+      },
+      {
+        "key": "tone",
+        "label": "Style and length",
+        "placeholder": "Warm, short"
+      }
+    ],
+    "instructions": "Draft captions based on the given facts and platform. Avoid false urgency and unsupported claims; make any hashtags relevant.",
+    "example": "Create captions around a verified opening time and location.",
+    "faq": {
+      "question": "Does it retrieve trending hashtags?",
+      "answer": "No; it prepares instructions without live platform data."
+    }
+  },
+  {
+    "slug": "ai-faq-prompt-generator",
+    "name": "AI FAQ Prompt Generator",
+    "description": "Create a prompt for drafting factual FAQ answers.",
+    "fields": [
+      {
+        "key": "subject",
+        "label": "Subject",
+        "placeholder": "Image compressor"
+      },
+      {
+        "key": "questions",
+        "label": "Customer questions",
+        "placeholder": "Which formats are supported?"
+      },
+      {
+        "key": "facts",
+        "label": "Verified information",
+        "placeholder": "JPG, PNG, WebP"
+      },
+      {
+        "key": "style",
+        "label": "Style",
+        "placeholder": "Short direct answers"
+      }
+    ],
+    "instructions": "Answer the supplied questions using only verified information. State uncertainty or ask for missing facts rather than inventing features.",
+    "example": "Supply a feature list and known limitations before generating FAQs.",
+    "faq": {
+      "question": "Does it generate schema markup?",
+      "answer": "No, it builds text instructions; use a separate schema tool after verifying answers."
+    }
+  },
+  {
+    "slug": "ai-lesson-plan-prompt-generator",
+    "name": "AI Lesson Plan Prompt Generator",
+    "description": "Structure a prompt for a lesson plan with audience, objectives and assessment.",
+    "fields": [
+      {
+        "key": "topic",
+        "label": "Lesson topic",
+        "placeholder": "Equivalent fractions"
+      },
+      {
+        "key": "level",
+        "label": "Learner level",
+        "placeholder": "Grade 5"
+      },
+      {
+        "key": "objective",
+        "label": "Learning objectives",
+        "placeholder": "Recognize equivalent fractions"
+      },
+      {
+        "key": "time",
+        "label": "Duration and resources",
+        "placeholder": "30 minutes, paper"
+      }
+    ],
+    "instructions": "Create an age-appropriate lesson plan with clear objectives, an explanation, practice and a short assessment. Respect the supplied time and materials.",
+    "example": "Describe the class level and available time before requesting activities.",
+    "faq": {
+      "question": "Does it teach directly?",
+      "answer": "It creates a lesson-planning prompt, not live instruction."
+    }
+  },
+  {
+    "slug": "ai-meeting-summary-prompt-generator",
+    "name": "AI Meeting Summary Prompt Generator",
+    "description": "Build a prompt for summarizing authorized meeting notes into decisions and actions.",
+    "fields": [
+      {
+        "key": "notes",
+        "label": "Meeting notes or context",
+        "placeholder": "Project kickoff notes"
+      },
+      {
+        "key": "focus",
+        "label": "Focus areas",
+        "placeholder": "Decisions and action items"
+      },
+      {
+        "key": "format",
+        "label": "Output",
+        "placeholder": "Table with owners and dates"
+      },
+      {
+        "key": "privacy",
+        "label": "Privacy requirements",
+        "placeholder": "Flag uncertain assignments"
+      }
+    ],
+    "instructions": "Summarize only the notes supplied to the AI assistant. Distinguish decisions from proposals, and mark missing owners or dates as unspecified.",
+    "example": "Use authorized notes and request an action-item table.",
+    "faq": {
+      "question": "Does it record meetings?",
+      "answer": "No; it only builds a text prompt."
+    }
+  },
+  {
+    "slug": "ai-code-review-prompt-generator",
+    "name": "AI Code Review Prompt Generator",
+    "description": "Build a prompt asking an AI assistant to review authorized code.",
+    "fields": [
+      {
+        "key": "language",
+        "label": "Language and context",
+        "placeholder": "TypeScript React component"
+      },
+      {
+        "key": "goal",
+        "label": "Review goal",
+        "placeholder": "Find defects and edge cases"
+      },
+      {
+        "key": "constraints",
+        "label": "Constraints",
+        "placeholder": "No new dependencies"
+      },
+      {
+        "key": "format",
+        "label": "Output",
+        "placeholder": "Issues with suggested fixes"
+      }
+    ],
+    "instructions": "Review only the code supplied by the user. Explain concrete issues, prioritize reproducible defects, suggest focused fixes and avoid inventing test results.",
+    "example": "Request a review of a React component for input validation and accessibility.",
+    "faq": {
+      "question": "Does it execute code?",
+      "answer": "No, it creates a review prompt."
+    }
+  },
+  {
+    "slug": "ai-translation-prompt-generator",
+    "name": "AI Translation Prompt Generator",
+    "description": "Prepare a translation prompt with source and target language, audience and terminology.",
+    "fields": [
+      {
+        "key": "source",
+        "label": "Source language and text context",
+        "placeholder": "English customer FAQ"
+      },
+      {
+        "key": "target",
+        "label": "Target language",
+        "placeholder": "Urdu"
+      },
+      {
+        "key": "audience",
+        "label": "Audience and tone",
+        "placeholder": "General customers"
+      },
+      {
+        "key": "terms",
+        "label": "Terminology and requirements",
+        "placeholder": "Keep product names unchanged"
+      }
+    ],
+    "instructions": "Translate the text supplied in the AI assistant accurately. Preserve names, numbers and formatting; flag ambiguity rather than guessing.",
+    "example": "Specify Urdu as target and preserve brand names.",
+    "faq": {
+      "question": "Does it translate directly?",
+      "answer": "No, copy the prompt to a translation-capable AI assistant."
+    }
+  },
+  {
+    "slug": "ai-research-outline-prompt-generator",
+    "name": "AI Research Outline Prompt Generator",
+    "description": "Prepare a research prompt covering scope, evidence and uncertainty.",
+    "fields": [
+      {
+        "key": "question",
+        "label": "Research question",
+        "placeholder": "How image compression affects load times"
+      },
+      {
+        "key": "scope",
+        "label": "Scope",
+        "placeholder": "Modern websites"
+      },
+      {
+        "key": "sources",
+        "label": "Evidence requirements",
+        "placeholder": "Primary documentation and measurements"
+      },
+      {
+        "key": "format",
+        "label": "Output",
+        "placeholder": "Claims with source links"
+      }
+    ],
+    "instructions": "Create a research plan or answer using verified sources where available. Separate evidence from interpretation, state data gaps and do not invent citations.",
+    "example": "Request documentation links for browser image format behavior.",
+    "faq": {
+      "question": "Does it search the web?",
+      "answer": "No, it builds research instructions; the chosen assistant must provide actual evidence."
+    }
+  }
+]);
 export function buildPrompt(def:PromptDefinition, values:Record<string,string>):string { const first=def.fields[0]; if(!values[first.key]?.trim()) throw new Error('Please provide '+first.label.toLowerCase()+'.'); const sections=def.fields.filter(f=>values[f.key]?.trim()).map(f=>f.label+': '+values[f.key].trim()); return [def.instructions,...sections].join('\n\n'); }

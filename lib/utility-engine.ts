@@ -203,4 +203,43 @@ case "cpm-calculator":{return money(nonnegative(v[0])*1000/integer(v[1],1,1e12))
 case "ctr-calculator":{const i=integer(v[0],1,1e12),c=integer(v[1],0,i);return fmt(c/i*100)+'%';}
 case "cost-savings-calculator":{const a=positive(v[0]),b=nonnegative(v[1]);return 'Savings: '+money(a-b)+'\nSavings rate: '+fmt((a-b)/a*100)+'%';}
 case "price-percentage-increase-calculator":{const a=nonnegative(v[0]),b=a*nonnegative(v[1])/100;return 'New price: '+money(a+b)+'\nIncrease: '+money(b);}
+case "average-order-value-calculator":{return money(nonnegative(v[0])/integer(v[1],1,1e12));}
+case "return-rate-calculator":{const n=integer(v[0],1,1e12);return fmt(integer(v[1],0,n)/n*100)+'%';}
+case "inventory-turnover-calculator":{const a=(nonnegative(v[1])+nonnegative(v[2]))/2;if(a<=0)throw Error('Average inventory must be positive.');return fmt(nonnegative(v[0])/a)+' times';}
+case "gross-profit-calculator":{const s=positive(v[0]),c=nonnegative(v[1]);return 'Gross profit: '+money(s-c)+'\nGross margin: '+fmt((s-c)/s*100)+'%\nCost ratio: '+fmt(c/s*100)+'%';}
+case "reorder-point-calculator":{return Math.ceil(nonnegative(v[0])*nonnegative(v[1])+nonnegative(v[2]))+' units';}
+case "marketplace-fee-calculator":{const a=positive(v[0]),f=a*(nonnegative(v[1])+nonnegative(v[2]))/100+nonnegative(v[3]);return 'Total fees: '+money(f)+'\nRemaining before other costs: '+money(a-f);}
+case "ratio-calculator":{const a=integer(v[0],1,1e12),b=integer(v[1],1,1e12),g=gcd(a,b);return a/g+':'+b/g;}
+case "percent-of-number-calculator":{return fmt(num(v[0])*num(v[1])/100);}
+case "reverse-percentage-calculator":{const p=nonnegative(v[1])/100,f=v[2]==='Decrease'?1-p:1+p;if(f<=0)throw Error('Decrease must be below 100%.');return fmt(nonnegative(v[0])/f);}
+case "fuel-trip-cost-calculator":{const l=nonnegative(v[0])*positive(v[1])/100;return 'Fuel: '+fmt(l)+' L\nCost: '+money(l*nonnegative(v[2]));}
+case "electricity-cost-calculator":{const h=nonnegative(v[1]);if(h>24)throw Error('Daily hours must not exceed 24.');const k=nonnegative(v[0])/1000*h*nonnegative(v[2]);return 'Energy: '+fmt(k)+' kWh\nCost: '+money(k*nonnegative(v[3]));}
+case "cost-per-hour-calculator":{return money(nonnegative(v[0])/positive(v[1]))+' per hour';}
+case "cylinder-calculator":{const r=positive(v[0]),h=positive(v[1]);return 'Volume: '+fmt(Math.PI*r*r*h)+' cubic units\nSurface area: '+fmt(2*Math.PI*r*(r+h))+' square units';}
+case "rectangle-calculator":{const a=positive(v[0]),b=positive(v[1]);return 'Area: '+fmt(a*b)+'\nPerimeter: '+fmt(2*(a+b))+'\nDiagonal: '+fmt(Math.hypot(a,b));}
+case "fraction-operations-calculator":{const a=integer(v[0],-1e6,1e6),b=integer(v[1],-1e6,1e6),c=integer(v[3],-1e6,1e6),d=integer(v[4],-1e6,1e6);if(!b||!d||v[2]==='Divide'&&!c)throw Error('Denominator or divisor must not be zero.');let n=0,m=1;if(v[2]==='Add'||v[2]==='Subtract'){n=a*d+(v[2]==='Add'?1:-1)*c*b;m=b*d}else if(v[2]==='Multiply'){n=a*c;m=b*d}else{n=a*d;m=b*c}const g=gcd(n,m);if(m<0){n=-n;m=-m}return n/g+'/'+m/g;}
+case "decimal-to-fraction-calculator":{const s=v[0].trim();if(!/^-?\d{1,6}(?:\.\d{1,9})?$/.test(s))throw Error('Enter up to 6 whole digits and 9 decimal digits.');const k=(s.split('.')[1]||'').length,m=10**k,n=Number(s.replace('.','')),g=gcd(n,m);return n/g+'/'+m/g;}
+case "linear-equation-solver":{const a=num(v[0]),b=num(v[1]),c=num(v[2]);if(!a)return b===c?'Infinitely many solutions':'No solution';return 'x = '+fmt((c-b)/a);}
+case "simple-probability-calculator":{const b=integer(v[1],1,1e12),a=integer(v[0],0,b),g=gcd(a,b);return a/g+'/'+b/g+'\n'+fmt(a/b*100)+'%';}
+case "http-status-code-lookup":{const code=integer(v[0],100,599),m:Record<number,string>={100:'Continue',101:'Switching Protocols',200:'OK',201:'Created',202:'Accepted',204:'No Content',206:'Partial Content',301:'Moved Permanently',302:'Found',303:'See Other',304:'Not Modified',307:'Temporary Redirect',308:'Permanent Redirect',400:'Bad Request',401:'Unauthorized',403:'Forbidden',404:'Not Found',405:'Method Not Allowed',408:'Request Timeout',409:'Conflict',410:'Gone',413:'Content Too Large',415:'Unsupported Media Type',422:'Unprocessable Content',429:'Too Many Requests',500:'Internal Server Error',501:'Not Implemented',502:'Bad Gateway',503:'Service Unavailable',504:'Gateway Timeout'};return code+' '+(m[code]||'Not in this common-code reference');}
+case "html-link-generator":{return '<a href="'+esc(url(v[0]))+'"'+(v[2]==='Yes'?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(v[1])+'</a>';}
+case "html-image-tag-generator":{const w=integer(v[2],0,100000),h=integer(v[3],0,100000);return '<img src="'+esc(url(v[0]))+'" alt="'+esc(v[1])+'"'+(w?' width="'+w+'"':'')+(h?' height="'+h+'"':'')+'>';}
+case "json-object-merger":{const a=JSON.parse(v[0]),b=JSON.parse(v[1]);if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)||Array.isArray(b))throw Error('Both inputs must be JSON objects.');return JSON.stringify({...a,...b},null,2);}
+case "json-array-deduplicator":{const a=JSON.parse(v[0]);if(!Array.isArray(a)||a.some(x=>x!==null&&typeof x==='object'))throw Error('Enter an array of primitives (string, number, boolean or null).');return JSON.stringify([...new Set(a)],null,2);}
+case "json-type-inspector":{const a=JSON.parse(v[0]);return a===null?'Type: null':Array.isArray(a)?'Type: array\nLength: '+a.length:typeof a==='object'?'Type: object\nKeys: '+Object.keys(a).length:'Type: '+typeof a+(typeof a==='string'?'\nCode points: '+[...a].length:'');}
+case "percent-encode-path-segments":{return v[0].split('/').map(s=>encodeURIComponent(s)).join('/');}
+case "line-length-checker":{const n=integer(v[1],1,100000);const a=v[0].split(/\r?\n/).map((l,i)=>({i:i+1,n:[...l].length})).filter(x=>x.n>n);return a.map(x=>'Line '+x.i+': '+x.n+' characters').join('\n')||'No lines exceed the limit.';}
+case "sentence-counter":{return String(v[0].trim()?v[0].split(/[.!?]+/u).filter(x=>x.trim()).length:0)+' sentences (estimate)';}
+case "paragraph-counter":{return String(v[0].trim()?v[0].trim().split(/\r?\n\s*\r?\n/).filter(x=>x.trim()).length:0)+' paragraphs';}
+case "word-wrap-text":{const n=integer(v[1],1,10000);return v[0].split(/\r?\n/).map(l=>{const a=l.trim().split(/\s+/u).filter(Boolean),out:string[]=[];let line='';for(const w of a){if(line&&[...line+' '+w].length>n){out.push(line);line=w}else line+=(line?' ':'')+w}if(line)out.push(line);return out.join('\n')}).join('\n');}
+case "unique-word-counter":{const a=tokenize(v[0]);return 'Total: '+a.length+'\nUnique: '+new Set(a).size;}
+case "camel-case-converter":{const a=v[0].toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];return a.map((w,i)=>i?w.charAt(0).toUpperCase()+w.slice(1):w).join('');}
+case "snake-case-converter":{return (v[0].toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]).join('_');}
+case "kebab-case-converter":{return (v[0].toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]).join('-');}
+case "hex-color-inverter":{return '#'+hex(v[0]).map(n=>(255-n).toString(16).padStart(2,'0')).join('');}
+case "color-blend-calculator":{const a=hex(v[0]),b=hex(v[1]),p=nonnegative(v[2])/100;if(p>1)throw Error('Percentage must be at most 100.');return '#'+a.map((x,i)=>Math.round(x+(b[i]-x)*p).toString(16).padStart(2,'0')).join('');}
+case "css-flexbox-generator":{if(!['row','row-reverse','column','column-reverse'].includes(v[0])||!['start','end','center','space-between','space-around','space-evenly'].includes(v[1])||!['start','end','center','stretch','baseline'].includes(v[2])||!['wrap','nowrap','wrap-reverse'].includes(v[3]))throw Error('Unsupported setting.');return 'display: flex;\nflex-direction: '+v[0]+';\njustify-content: '+v[1]+';\nalign-items: '+v[2]+';\nflex-wrap: '+v[3]+';\ngap: '+nonnegative(v[4])+'px;';}
+case "css-grid-generator":{return 'display: grid;\ngrid-template-columns: repeat('+integer(v[0],1,100)+', minmax(0, 1fr));\ngap: '+nonnegative(v[1])+'px;';}
+case "hours-minutes-calculator":{let total=0;for(const l of lines(v[0])){const m=l.match(/^(\d{1,6}):([0-5]\d)$/);if(!m)throw Error('Use hours:minutes on each line.');total+=Number(m[1])*60+Number(m[2])}return Math.floor(total/60)+' hours '+total%60+' minutes';}
+case "seconds-to-clock-format":{const s=integer(v[0],0,1e12);return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');}
 default:throw Error('Unknown utility.')}}

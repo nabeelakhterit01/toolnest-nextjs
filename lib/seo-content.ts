@@ -1970,3 +1970,1216 @@ Object.assign(toolSeo,{
     ]
   }
 });
+
+Object.assign(toolSeo,{
+  "average-order-value-calculator": {
+    "primary": "Average Order Value Calculator online",
+    "secondary": [],
+    "intro": "Calculate average revenue per order for a reporting period. 2,400 revenue across 80 orders gives 30 per order.",
+    "steps": [
+      "Enter total revenue, orders.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "2,400 revenue across 80 orders gives 30 per order.",
+    "limitations": "Use revenue and orders from the same period; refunds and tax depend on reporting definition.",
+    "faq": [
+      {
+        "question": "What does average order value calculator do?",
+        "answer": "Calculate average revenue per order for a reporting period."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Use revenue and orders from the same period; refunds and tax depend on reporting definition."
+      }
+    ]
+  },
+  "return-rate-calculator": {
+    "primary": "Order Return Rate Calculator online",
+    "secondary": [],
+    "intro": "Calculate the percentage of fulfilled orders returned during a defined cohort. 25 of 500 orders returned equals 5%.",
+    "steps": [
+      "Enter fulfilled orders, returned orders.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "25 of 500 orders returned equals 5%.",
+    "limitations": "Use the same order cohort rather than comparing unrelated periods.",
+    "faq": [
+      {
+        "question": "What does order return rate calculator do?",
+        "answer": "Calculate the percentage of fulfilled orders returned during a defined cohort."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Use the same order cohort rather than comparing unrelated periods."
+      }
+    ]
+  },
+  "inventory-turnover-calculator": {
+    "primary": "Inventory Turnover Calculator online",
+    "secondary": [],
+    "intro": "Estimate inventory turnover using cost of goods sold and average inventory value. 60,000 cost of goods sold divided by 12,000 average inventory gives five turns.",
+    "steps": [
+      "Enter cost of goods sold, opening inventory, closing inventory.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "60,000 cost of goods sold divided by 12,000 average inventory gives five turns.",
+    "limitations": "Use consistent accounting valuation and periods.",
+    "faq": [
+      {
+        "question": "What does inventory turnover calculator do?",
+        "answer": "Estimate inventory turnover using cost of goods sold and average inventory value."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Use consistent accounting valuation and periods."
+      }
+    ]
+  },
+  "gross-profit-calculator": {
+    "primary": "Gross Profit and Margin Calculator online",
+    "secondary": [],
+    "intro": "Calculate gross profit, gross margin and cost ratio using net sales and cost of goods sold. Sales 1,000 and costs 650 result in gross profit 350 and margin 35%.",
+    "steps": [
+      "Enter net sales, cost of goods sold.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "Sales 1,000 and costs 650 result in gross profit 350 and margin 35%.",
+    "limitations": "Gross profit excludes operating expenses unless included in cost of goods sold.",
+    "faq": [
+      {
+        "question": "What does gross profit and margin calculator do?",
+        "answer": "Calculate gross profit, gross margin and cost ratio using net sales and cost of goods sold."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Gross profit excludes operating expenses unless included in cost of goods sold."
+      }
+    ]
+  },
+  "reorder-point-calculator": {
+    "primary": "Inventory Reorder Point Calculator online",
+    "secondary": [],
+    "intro": "Calculate a simple reorder threshold from daily demand, lead time and safety stock. 12 units per day, seven days of lead time, and 20 safety units give 104 units.",
+    "steps": [
+      "Enter average daily units sold, lead time (days), safety stock (units).",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "12 units per day, seven days of lead time, and 20 safety units give 104 units.",
+    "limitations": "Assumes stable demand and lead time; does not calculate safety stock statistically.",
+    "faq": [
+      {
+        "question": "What does inventory reorder point calculator do?",
+        "answer": "Calculate a simple reorder threshold from daily demand, lead time and safety stock."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Assumes stable demand and lead time; does not calculate safety stock statistically."
+      }
+    ]
+  },
+  "marketplace-fee-calculator": {
+    "primary": "Marketplace Fee Calculator online",
+    "secondary": [],
+    "intro": "Estimate total seller fees with a custom percentage, fixed charge and payment fee. On 100, 12% plus 3% plus 0.30 equals 15.30 in fees.",
+    "steps": [
+      "Enter sale amount, marketplace fee (%), payment fee (%), fixed charge.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "On 100, 12% plus 3% plus 0.30 equals 15.30 in fees.",
+    "limitations": "No platform-specific fees are assumed; use verified current rates.",
+    "faq": [
+      {
+        "question": "What does marketplace fee calculator do?",
+        "answer": "Estimate total seller fees with a custom percentage, fixed charge and payment fee."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "No platform-specific fees are assumed; use verified current rates."
+      }
+    ]
+  },
+  "ratio-calculator": {
+    "primary": "Ratio Simplifier online",
+    "secondary": [],
+    "intro": "Reduce two positive whole numbers to their simplest ratio. 24:36 simplifies to 2:3.",
+    "steps": [
+      "Enter first quantity, second quantity.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "24:36 simplifies to 2:3.",
+    "limitations": "Both quantities must use compatible units.",
+    "faq": [
+      {
+        "question": "What does ratio simplifier do?",
+        "answer": "Reduce two positive whole numbers to their simplest ratio."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Both quantities must use compatible units."
+      }
+    ]
+  },
+  "percent-of-number-calculator": {
+    "primary": "Percent of a Number Calculator online",
+    "secondary": [],
+    "intro": "Find a specified percentage of a number. 15% of 200 is 30.",
+    "steps": [
+      "Enter percentage, number.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "15% of 200 is 30.",
+    "limitations": "Negative values are mathematical inputs, not a business recommendation.",
+    "faq": [
+      {
+        "question": "What does percent of a number calculator do?",
+        "answer": "Find a specified percentage of a number."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Negative values are mathematical inputs, not a business recommendation."
+      }
+    ]
+  },
+  "reverse-percentage-calculator": {
+    "primary": "Reverse Percentage Calculator online",
+    "secondary": [],
+    "intro": "Recover an original positive value from its adjusted value after a percentage increase or decrease. A final price of 80 after a 20% decrease came from 100.",
+    "steps": [
+      "Enter final value, change (%), direction.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "A final price of 80 after a 20% decrease came from 100.",
+    "limitations": "Assumes one percentage adjustment.",
+    "faq": [
+      {
+        "question": "What does reverse percentage calculator do?",
+        "answer": "Recover an original positive value from its adjusted value after a percentage increase or decrease."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Assumes one percentage adjustment."
+      }
+    ]
+  },
+  "fuel-trip-cost-calculator": {
+    "primary": "Fuel Trip Cost Calculator online",
+    "secondary": [],
+    "intro": "Estimate fuel consumption and trip cost using distance, vehicle consumption and fuel price. A 250 km trip at 8 L/100 km uses 20 litres.",
+    "steps": [
+      "Enter trip distance (km), fuel consumption (l/100 km), fuel price per litre.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "A 250 km trip at 8 L/100 km uses 20 litres.",
+    "limitations": "Traffic, weather and load can affect actual consumption.",
+    "faq": [
+      {
+        "question": "What does fuel trip cost calculator do?",
+        "answer": "Estimate fuel consumption and trip cost using distance, vehicle consumption and fuel price."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Traffic, weather and load can affect actual consumption."
+      }
+    ]
+  },
+  "electricity-cost-calculator": {
+    "primary": "Electricity Usage Cost Calculator online",
+    "secondary": [],
+    "intro": "Estimate appliance energy use and cost from wattage, daily hours, days and tariff. A 1,000 W device used two hours a day for 30 days consumes 60 kWh.",
+    "steps": [
+      "Enter power (w), hours per day, days, price per kwh.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "A 1,000 W device used two hours a day for 30 days consumes 60 kWh.",
+    "limitations": "Does not include tiered rates or fixed charges.",
+    "faq": [
+      {
+        "question": "What does electricity usage cost calculator do?",
+        "answer": "Estimate appliance energy use and cost from wattage, daily hours, days and tariff."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Does not include tiered rates or fixed charges."
+      }
+    ]
+  },
+  "cost-per-hour-calculator": {
+    "primary": "Cost Per Hour Calculator online",
+    "secondary": [],
+    "intro": "Allocate a total recurring cost across a supplied number of hours. A 120 cost over eight hours is 15 per hour.",
+    "steps": [
+      "Enter total cost, number of hours.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "A 120 cost over eight hours is 15 per hour.",
+    "limitations": "All costs must use the same currency and time period.",
+    "faq": [
+      {
+        "question": "What does cost per hour calculator do?",
+        "answer": "Allocate a total recurring cost across a supplied number of hours."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "All costs must use the same currency and time period."
+      }
+    ]
+  },
+  "cylinder-calculator": {
+    "primary": "Cylinder Volume and Surface Area Calculator online",
+    "secondary": [],
+    "intro": "Calculate the volume and total surface area of a closed right circular cylinder. A radius of 3 and height 10 gives volume about 282.74.",
+    "steps": [
+      "Enter radius, height.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "A radius of 3 and height 10 gives volume about 282.74.",
+    "limitations": "Assumes a solid closed cylinder and consistent units.",
+    "faq": [
+      {
+        "question": "What does cylinder volume and surface area calculator do?",
+        "answer": "Calculate the volume and total surface area of a closed right circular cylinder."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Assumes a solid closed cylinder and consistent units."
+      }
+    ]
+  },
+  "rectangle-calculator": {
+    "primary": "Rectangle Area and Perimeter Calculator online",
+    "secondary": [],
+    "intro": "Calculate rectangle area, perimeter and diagonal from length and width. An 8 by 6 rectangle has area 48, perimeter 28 and diagonal 10.",
+    "steps": [
+      "Enter length, width.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "An 8 by 6 rectangle has area 48, perimeter 28 and diagonal 10.",
+    "limitations": "Use matching length units.",
+    "faq": [
+      {
+        "question": "What does rectangle area and perimeter calculator do?",
+        "answer": "Calculate rectangle area, perimeter and diagonal from length and width."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Use matching length units."
+      }
+    ]
+  },
+  "fraction-operations-calculator": {
+    "primary": "Fraction Operations Calculator online",
+    "secondary": [],
+    "intro": "Add, subtract, multiply or divide two fractions and reduce the result. One third plus one sixth equals one half.",
+    "steps": [
+      "Enter first numerator, first denominator, operation, second numerator, second denominator.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "One third plus one sixth equals one half.",
+    "limitations": "Integer operands are capped at one million.",
+    "faq": [
+      {
+        "question": "What does fraction operations calculator do?",
+        "answer": "Add, subtract, multiply or divide two fractions and reduce the result."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Integer operands are capped at one million."
+      }
+    ]
+  },
+  "decimal-to-fraction-calculator": {
+    "primary": "Decimal to Fraction Calculator online",
+    "secondary": [],
+    "intro": "Convert a finite decimal with up to nine fractional digits to a reduced fraction. 0.375 is 3/8.",
+    "steps": [
+      "Enter decimal.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "0.375 is 3/8.",
+    "limitations": "Only finite decimal input is accepted; repeating decimals need a different approach.",
+    "faq": [
+      {
+        "question": "What does decimal to fraction calculator do?",
+        "answer": "Convert a finite decimal with up to nine fractional digits to a reduced fraction."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Only finite decimal input is accepted; repeating decimals need a different approach."
+      }
+    ]
+  },
+  "linear-equation-solver": {
+    "primary": "Linear Equation Solver online",
+    "secondary": [],
+    "intro": "Solve a single equation of the form ax + b = c. 3x + 4 = 19 gives x = 5.",
+    "steps": [
+      "Enter coefficient a, constant b, right-hand c.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "3x + 4 = 19 gives x = 5.",
+    "limitations": "Only first-degree equations in one variable are supported.",
+    "faq": [
+      {
+        "question": "What does linear equation solver do?",
+        "answer": "Solve a single equation of the form ax + b = c."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Only first-degree equations in one variable are supported."
+      }
+    ]
+  },
+  "simple-probability-calculator": {
+    "primary": "Simple Probability Calculator online",
+    "secondary": [],
+    "intro": "Calculate the probability of an event from equally likely favorable outcomes and total outcomes. Two favorable outcomes out of six yield one third.",
+    "steps": [
+      "Enter favorable outcomes, total outcomes.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "Two favorable outcomes out of six yield one third.",
+    "limitations": "Assumes equally likely outcomes; does not predict real-world risk.",
+    "faq": [
+      {
+        "question": "What does simple probability calculator do?",
+        "answer": "Calculate the probability of an event from equally likely favorable outcomes and total outcomes."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Assumes equally likely outcomes; does not predict real-world risk."
+      }
+    ]
+  },
+  "http-status-code-lookup": {
+    "primary": "HTTP Status Code Lookup online",
+    "secondary": [],
+    "intro": "Look up common HTTP response status meanings from a built-in reference. 404 means Not Found; 200 means OK.",
+    "steps": [
+      "Enter status code.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "404 means Not Found; 200 means OK.",
+    "limitations": "Not a live URL status checker; registration is not exhaustive.",
+    "faq": [
+      {
+        "question": "What does http status code lookup do?",
+        "answer": "Look up common HTTP response status meanings from a built-in reference."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Not a live URL status checker; registration is not exhaustive."
+      }
+    ]
+  },
+  "html-link-generator": {
+    "primary": "HTML Link Generator online",
+    "secondary": [],
+    "intro": "Generate a safe HTML anchor snippet from an absolute HTTP URL and link text. An example URL and label create a reusable anchor element.",
+    "steps": [
+      "Enter destination, link text, open in new tab.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "An example URL and label create a reusable anchor element.",
+    "limitations": "Review destination and accessibility before publishing; tool does not visit URLs.",
+    "faq": [
+      {
+        "question": "What does html link generator do?",
+        "answer": "Generate a safe HTML anchor snippet from an absolute HTTP URL and link text."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Review destination and accessibility before publishing; tool does not visit URLs."
+      }
+    ]
+  },
+  "html-image-tag-generator": {
+    "primary": "HTML Image Tag Generator online",
+    "secondary": [],
+    "intro": "Generate an HTML image tag from a source URL, alternative text and optional dimensions. Supply meaningful alt text that describes the image purpose.",
+    "steps": [
+      "Enter image url, alternative text, width (0 omit), height (0 omit).",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "Supply meaningful alt text that describes the image purpose.",
+    "limitations": "The URL and actual dimensions are not checked.",
+    "faq": [
+      {
+        "question": "What does html image tag generator do?",
+        "answer": "Generate an HTML image tag from a source URL, alternative text and optional dimensions."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "The URL and actual dimensions are not checked."
+      }
+    ]
+  },
+  "json-object-merger": {
+    "primary": "JSON Object Merger online",
+    "secondary": [],
+    "intro": "Shallow-merge two JSON objects with later keys replacing earlier keys. Merging a:1,b:2 with b:3,c:4 returns b:3.",
+    "steps": [
+      "Enter first object, second object.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "Merging a:1,b:2 with b:3,c:4 returns b:3.",
+    "limitations": "Shallow merge only; nested objects are replaced rather than recursively merged.",
+    "faq": [
+      {
+        "question": "What does json object merger do?",
+        "answer": "Shallow-merge two JSON objects with later keys replacing earlier keys."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Shallow merge only; nested objects are replaced rather than recursively merged."
+      }
+    ]
+  },
+  "json-array-deduplicator": {
+    "primary": "JSON Array Deduplicator online",
+    "secondary": [],
+    "intro": "Remove repeated JSON primitive values while preserving order. The second occurrence of 1 and a is removed.",
+    "steps": [
+      "Enter json array.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "The second occurrence of 1 and a is removed.",
+    "limitations": "Nested arrays and objects are not supported.",
+    "faq": [
+      {
+        "question": "What does json array deduplicator do?",
+        "answer": "Remove repeated JSON primitive values while preserving order."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Nested arrays and objects are not supported."
+      }
+    ]
+  },
+  "json-type-inspector": {
+    "primary": "JSON Type Inspector online",
+    "secondary": [],
+    "intro": "Show the top-level type and length or key count of parsed JSON. An object with name and active has two top-level keys.",
+    "steps": [
+      "Enter json.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "An object with name and active has two top-level keys.",
+    "limitations": "Does not validate a JSON schema or infer nested field types.",
+    "faq": [
+      {
+        "question": "What does json type inspector do?",
+        "answer": "Show the top-level type and length or key count of parsed JSON."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Does not validate a JSON schema or infer nested field types."
+      }
+    ]
+  },
+  "percent-encode-path-segments": {
+    "primary": "URL Path Segment Encoder online",
+    "secondary": [],
+    "intro": "Encode each slash-separated URL path segment without encoding the path separators. Spaces in folder names become %20 while slashes remain.",
+    "steps": [
+      "Enter path.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "Spaces in folder names become %20 while slashes remain.",
+    "limitations": "Use raw path text; already encoded percent escapes will be encoded again.",
+    "faq": [
+      {
+        "question": "What does url path segment encoder do?",
+        "answer": "Encode each slash-separated URL path segment without encoding the path separators."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Use raw path text; already encoded percent escapes will be encoded again."
+      }
+    ]
+  },
+  "line-length-checker": {
+    "primary": "Line Length Checker online",
+    "secondary": [],
+    "intro": "Identify text lines that exceed a specified Unicode code point limit. With a limit of five, longer line is flagged.",
+    "steps": [
+      "Enter text, maximum length.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "With a limit of five, longer line is flagged.",
+    "limitations": "Counts code points rather than visual width.",
+    "faq": [
+      {
+        "question": "What does line length checker do?",
+        "answer": "Identify text lines that exceed a specified Unicode code point limit."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Counts code points rather than visual width."
+      }
+    ]
+  },
+  "sentence-counter": {
+    "primary": "Sentence Counter online",
+    "secondary": [],
+    "intro": "Estimate sentence count from punctuation in a text passage. The sample has three sentences.",
+    "steps": [
+      "Enter text.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "The sample has three sentences.",
+    "limitations": "Abbreviations, decimal points and languages without these punctuation marks can affect counts.",
+    "faq": [
+      {
+        "question": "What does sentence counter do?",
+        "answer": "Estimate sentence count from punctuation in a text passage."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Abbreviations, decimal points and languages without these punctuation marks can affect counts."
+      }
+    ]
+  },
+  "paragraph-counter": {
+    "primary": "Paragraph Counter online",
+    "secondary": [],
+    "intro": "Count nonempty paragraphs separated by blank lines. Two text blocks separated by a blank line count as two paragraphs.",
+    "steps": [
+      "Enter text.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "Two text blocks separated by a blank line count as two paragraphs.",
+    "limitations": "Single line breaks within a paragraph are not treated as paragraph breaks.",
+    "faq": [
+      {
+        "question": "What does paragraph counter do?",
+        "answer": "Count nonempty paragraphs separated by blank lines."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Single line breaks within a paragraph are not treated as paragraph breaks."
+      }
+    ]
+  },
+  "word-wrap-text": {
+    "primary": "Word Wrap Text online",
+    "secondary": [],
+    "intro": "Wrap plain text at a maximum line width without breaking ordinary words. At width 10, one two stays on the first line.",
+    "steps": [
+      "Enter text, maximum width.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "At width 10, one two stays on the first line.",
+    "limitations": "Long words are kept intact even if they exceed width; repeated spaces are normalized.",
+    "faq": [
+      {
+        "question": "What does word wrap text do?",
+        "answer": "Wrap plain text at a maximum line width without breaking ordinary words."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Long words are kept intact even if they exceed width; repeated spaces are normalized."
+      }
+    ]
+  },
+  "unique-word-counter": {
+    "primary": "Unique Word Counter online",
+    "secondary": [],
+    "intro": "Count total and distinct case-insensitive words in text. The sample contains four words and three distinct words.",
+    "steps": [
+      "Enter text.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "The sample contains four words and three distinct words.",
+    "limitations": "Punctuation splits tokens; casing is ignored.",
+    "faq": [
+      {
+        "question": "What does unique word counter do?",
+        "answer": "Count total and distinct case-insensitive words in text."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Punctuation splits tokens; casing is ignored."
+      }
+    ]
+  },
+  "camel-case-converter": {
+    "primary": "Camel Case Converter online",
+    "secondary": [],
+    "intro": "Convert space-separated or punctuated text into lower camelCase. hello world example becomes helloWorldExample.",
+    "steps": [
+      "Enter text.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "hello world example becomes helloWorldExample.",
+    "limitations": "Does not guarantee a valid identifier in every programming language.",
+    "faq": [
+      {
+        "question": "What does camel case converter do?",
+        "answer": "Convert space-separated or punctuated text into lower camelCase."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Does not guarantee a valid identifier in every programming language."
+      }
+    ]
+  },
+  "snake-case-converter": {
+    "primary": "Snake Case Converter online",
+    "secondary": [],
+    "intro": "Convert separated words into lowercase snake_case. Hello world becomes hello_world.",
+    "steps": [
+      "Enter text.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "Hello world becomes hello_world.",
+    "limitations": "Existing camelCase boundaries are not inferred.",
+    "faq": [
+      {
+        "question": "What does snake case converter do?",
+        "answer": "Convert separated words into lowercase snake_case."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Existing camelCase boundaries are not inferred."
+      }
+    ]
+  },
+  "kebab-case-converter": {
+    "primary": "Kebab Case Converter online",
+    "secondary": [],
+    "intro": "Convert Unicode words into lowercase hyphen-separated kebab-case. Hello World Example becomes hello-world-example.",
+    "steps": [
+      "Enter text.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "Hello World Example becomes hello-world-example.",
+    "limitations": "Unicode is retained; this is not an ASCII URL slug generator.",
+    "faq": [
+      {
+        "question": "What does kebab case converter do?",
+        "answer": "Convert Unicode words into lowercase hyphen-separated kebab-case."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Unicode is retained; this is not an ASCII URL slug generator."
+      }
+    ]
+  },
+  "hex-color-inverter": {
+    "primary": "HEX Color Inverter online",
+    "secondary": [],
+    "intro": "Invert the RGB channels of a six-digit HEX color. The inverse of #123456 is #edcba9.",
+    "steps": [
+      "Enter hex color.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "The inverse of #123456 is #edcba9.",
+    "limitations": "This is RGB inversion, not a perceptual complementary color.",
+    "faq": [
+      {
+        "question": "What does hex color inverter do?",
+        "answer": "Invert the RGB channels of a six-digit HEX color."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "This is RGB inversion, not a perceptual complementary color."
+      }
+    ]
+  },
+  "color-blend-calculator": {
+    "primary": "HEX Color Blend Calculator online",
+    "secondary": [],
+    "intro": "Interpolate between two HEX colors by a chosen percentage in RGB space. A 50% RGB blend of black and white gives #808080.",
+    "steps": [
+      "Enter first color, second color, second color share (%).",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "A 50% RGB blend of black and white gives #808080.",
+    "limitations": "Not gamma-linear or perceptually uniform color mixing.",
+    "faq": [
+      {
+        "question": "What does hex color blend calculator do?",
+        "answer": "Interpolate between two HEX colors by a chosen percentage in RGB space."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Not gamma-linear or perceptually uniform color mixing."
+      }
+    ]
+  },
+  "css-flexbox-generator": {
+    "primary": "CSS Flexbox Generator online",
+    "secondary": [],
+    "intro": "Build a flex container declaration with alignment, direction, wrap and gap settings. A row with centering and 12px gap gives a simple flex layout.",
+    "steps": [
+      "Enter direction, justify content, align items, wrap, gap (px).",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "A row with centering and 12px gap gives a simple flex layout.",
+    "limitations": "Test with real content and viewport sizes.",
+    "faq": [
+      {
+        "question": "What does css flexbox generator do?",
+        "answer": "Build a flex container declaration with alignment, direction, wrap and gap settings."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Test with real content and viewport sizes."
+      }
+    ]
+  },
+  "css-grid-generator": {
+    "primary": "CSS Grid Columns Generator online",
+    "secondary": [],
+    "intro": "Generate an equal-width CSS grid with a chosen column count and gap. Three columns and 16px gap give equal-width tracks.",
+    "steps": [
+      "Enter columns, gap (px).",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "Three columns and 16px gap give equal-width tracks.",
+    "limitations": "Add responsive breakpoints as appropriate.",
+    "faq": [
+      {
+        "question": "What does css grid columns generator do?",
+        "answer": "Generate an equal-width CSS grid with a chosen column count and gap."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Add responsive breakpoints as appropriate."
+      }
+    ]
+  },
+  "hours-minutes-calculator": {
+    "primary": "Hours and Minutes Calculator online",
+    "secondary": [],
+    "intro": "Add a list of durations written as hours:minutes, allowing hours over 24. 1:30 plus 2:45 plus 0:15 equals 4 hours 30 minutes.",
+    "steps": [
+      "Enter durations, one per line.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "1:30 plus 2:45 plus 0:15 equals 4 hours 30 minutes.",
+    "limitations": "Durations are not time-of-day values.",
+    "faq": [
+      {
+        "question": "What does hours and minutes calculator do?",
+        "answer": "Add a list of durations written as hours:minutes, allowing hours over 24."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Durations are not time-of-day values."
+      }
+    ]
+  },
+  "seconds-to-clock-format": {
+    "primary": "Seconds to HH MM SS Converter online",
+    "secondary": [],
+    "intro": "Convert a nonnegative number of whole seconds to hours, minutes and seconds. 3661 seconds becomes 01:01:01.",
+    "steps": [
+      "Enter seconds.",
+      "Run the browser-based utility.",
+      "Check the result and copy or download it as needed."
+    ],
+    "example": "3661 seconds becomes 01:01:01.",
+    "limitations": "Hours can exceed 24; this is duration formatting.",
+    "faq": [
+      {
+        "question": "What does seconds to hh mm ss converter do?",
+        "answer": "Convert a nonnegative number of whole seconds to hours, minutes and seconds."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Hours can exceed 24; this is duration formatting."
+      }
+    ]
+  },
+  "image-invert": {
+    "primary": "Invert Image Colors online",
+    "secondary": [],
+    "intro": "Invert image RGB channels while keeping alpha transparency. 100% converts white to black and black to white.",
+    "steps": [
+      "Choose a supported image from your device.",
+      "Adjust invert amount (%).",
+      "Review the result and download it if an edited image is produced."
+    ],
+    "example": "100% converts white to black and black to white.",
+    "limitations": "Browser canvas filters are required; animated images use a single frame.",
+    "faq": [
+      {
+        "question": "What does invert image colors do?",
+        "answer": "Invert image RGB channels while keeping alpha transparency."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Browser canvas filters are required; animated images use a single frame."
+      }
+    ]
+  },
+  "image-saturation": {
+    "primary": "Image Saturation Adjuster online",
+    "secondary": [],
+    "intro": "Adjust color saturation of an image and export a PNG. 0% removes saturation, while 150% increases it.",
+    "steps": [
+      "Choose a supported image from your device.",
+      "Adjust saturation (%).",
+      "Review the result and download it if an edited image is produced."
+    ],
+    "example": "0% removes saturation, while 150% increases it.",
+    "limitations": "Canvas filter support varies; output is a still PNG.",
+    "faq": [
+      {
+        "question": "What does image saturation adjuster do?",
+        "answer": "Adjust color saturation of an image and export a PNG."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Canvas filter support varies; output is a still PNG."
+      }
+    ]
+  },
+  "image-hue-rotate": {
+    "primary": "Image Hue Rotator online",
+    "secondary": [],
+    "intro": "Rotate image hues by an angle using a canvas color filter. 90 degrees shifts hues around the color wheel.",
+    "steps": [
+      "Choose a supported image from your device.",
+      "Adjust hue rotation (degrees).",
+      "Review the result and download it if an edited image is produced."
+    ],
+    "example": "90 degrees shifts hues around the color wheel.",
+    "limitations": "Hue rotation is not selective recoloring.",
+    "faq": [
+      {
+        "question": "What does image hue rotator do?",
+        "answer": "Rotate image hues by an angle using a canvas color filter."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Hue rotation is not selective recoloring."
+      }
+    ]
+  },
+  "image-opacity": {
+    "primary": "Image Opacity Adjuster online",
+    "secondary": [],
+    "intro": "Apply an opacity percentage to image pixels and export transparent PNG. 50% makes opaque pixels half-transparent.",
+    "steps": [
+      "Choose a supported image from your device.",
+      "Adjust opacity (%).",
+      "Review the result and download it if an edited image is produced."
+    ],
+    "example": "50% makes opaque pixels half-transparent.",
+    "limitations": "JPEG does not support transparency; PNG output preserves alpha.",
+    "faq": [
+      {
+        "question": "What does image opacity adjuster do?",
+        "answer": "Apply an opacity percentage to image pixels and export transparent PNG."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "JPEG does not support transparency; PNG output preserves alpha."
+      }
+    ]
+  },
+  "image-pixelate": {
+    "primary": "Image Pixelation Tool online",
+    "secondary": [],
+    "intro": "Downsample and upscale an image without smoothing to create a blocky effect. A block size of 12 produces large visible pixels.",
+    "steps": [
+      "Choose a supported image from your device.",
+      "Adjust block size (px).",
+      "Review the result and download it if an edited image is produced."
+    ],
+    "example": "A block size of 12 produces large visible pixels.",
+    "limitations": "Pixelation is not secure redaction; do not rely on it for sensitive data.",
+    "faq": [
+      {
+        "question": "What does image pixelation tool do?",
+        "answer": "Downsample and upscale an image without smoothing to create a blocky effect."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Pixelation is not secure redaction; do not rely on it for sensitive data."
+      }
+    ]
+  },
+  "image-background-color": {
+    "primary": "Image Background Color Tool online",
+    "secondary": [],
+    "intro": "Place an uploaded image on a solid background color, flattening transparency. Choose white to fill transparent regions of a PNG.",
+    "steps": [
+      "Choose a supported image from your device.",
+      "Adjust background color.",
+      "Review the result and download it if an edited image is produced."
+    ],
+    "example": "Choose white to fill transparent regions of a PNG.",
+    "limitations": "Does not detect or remove a background from an opaque image.",
+    "faq": [
+      {
+        "question": "What does image background color tool do?",
+        "answer": "Place an uploaded image on a solid background color, flattening transparency."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Does not detect or remove a background from an opaque image."
+      }
+    ]
+  },
+  "image-threshold": {
+    "primary": "Black and White Threshold Tool online",
+    "secondary": [],
+    "intro": "Convert RGB pixels to black or white using a selected luminance threshold. Increasing the threshold makes more pixels black.",
+    "steps": [
+      "Choose a supported image from your device.",
+      "Adjust threshold (0–255).",
+      "Review the result and download it if an edited image is produced."
+    ],
+    "example": "Increasing the threshold makes more pixels black.",
+    "limitations": "Alpha is preserved; suitable for simple high-contrast graphics.",
+    "faq": [
+      {
+        "question": "What does black and white threshold tool do?",
+        "answer": "Convert RGB pixels to black or white using a selected luminance threshold."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Alpha is preserved; suitable for simple high-contrast graphics."
+      }
+    ]
+  },
+  "image-posterize": {
+    "primary": "Image Posterize Tool online",
+    "secondary": [],
+    "intro": "Reduce the number of tonal levels in each RGB channel. Four levels create a simplified poster-style effect.",
+    "steps": [
+      "Choose a supported image from your device.",
+      "Adjust levels per channel.",
+      "Review the result and download it if an edited image is produced."
+    ],
+    "example": "Four levels create a simplified poster-style effect.",
+    "limitations": "Does not quantify a global limited-color palette.",
+    "faq": [
+      {
+        "question": "What does image posterize tool do?",
+        "answer": "Reduce the number of tonal levels in each RGB channel."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Does not quantify a global limited-color palette."
+      }
+    ]
+  },
+  "image-dimensions-checker": {
+    "primary": "Image Dimensions Checker online",
+    "secondary": [],
+    "intro": "Read decoded pixel dimensions, aspect ratio and original file size. A 1920×1080 image has a 16:9 aspect ratio.",
+    "steps": [
+      "Choose a supported image from your device.",
+      "Run the tool to inspect the image.",
+      "Review the result and download it if an edited image is produced."
+    ],
+    "example": "A 1920×1080 image has a 16:9 aspect ratio.",
+    "limitations": "Reads decoded dimensions; does not inspect all metadata.",
+    "faq": [
+      {
+        "question": "What does image dimensions checker do?",
+        "answer": "Read decoded pixel dimensions, aspect ratio and original file size."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Reads decoded dimensions; does not inspect all metadata."
+      }
+    ]
+  },
+  "image-square-padding": {
+    "primary": "Square Image Padding Tool online",
+    "secondary": [],
+    "intro": "Center an image on a square canvas without cropping it. A 1200×800 photo becomes a centered 1200×1200 square.",
+    "steps": [
+      "Choose a supported image from your device.",
+      "Adjust padding color.",
+      "Review the result and download it if an edited image is produced."
+    ],
+    "example": "A 1200×800 photo becomes a centered 1200×1200 square.",
+    "limitations": "Adds a solid background, not generated content.",
+    "faq": [
+      {
+        "question": "What does square image padding tool do?",
+        "answer": "Center an image on a square canvas without cropping it."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Adds a solid background, not generated content."
+      }
+    ]
+  },
+  "pdf-reverse-pages": {
+    "primary": "Reverse PDF Page Order online",
+    "secondary": [],
+    "intro": "Reverse the order of every page in a PDF and download a new copy. Pages 1, 2, 3 become 3, 2, 1.",
+    "steps": [
+      "Select an unencrypted PDF from your device.",
+      "Choose the available settings if applicable and run the tool.",
+      "Check the result and retain the original document."
+    ],
+    "example": "Pages 1, 2, 3 become 3, 2, 1.",
+    "limitations": "Works with unencrypted PDFs; copied pages may not preserve all document-level features.",
+    "faq": [
+      {
+        "question": "What does reverse pdf page order do?",
+        "answer": "Reverse the order of every page in a PDF and download a new copy."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Works with unencrypted PDFs; copied pages may not preserve all document-level features."
+      }
+    ]
+  },
+  "pdf-duplicate-pages": {
+    "primary": "Duplicate PDF Pages online",
+    "secondary": [],
+    "intro": "Duplicate selected PDF pages immediately after their originals. Selecting page 2 of a three-page document creates pages 1, 2, 2, 3.",
+    "steps": [
+      "Select an unencrypted PDF from your device.",
+      "Choose the available settings if applicable and run the tool.",
+      "Check the result and retain the original document."
+    ],
+    "example": "Selecting page 2 of a three-page document creates pages 1, 2, 2, 3.",
+    "limitations": "Each chosen page is duplicated once; copied pages may not preserve all document-level features.",
+    "faq": [
+      {
+        "question": "What does duplicate pdf pages do?",
+        "answer": "Duplicate selected PDF pages immediately after their originals."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Each chosen page is duplicated once; copied pages may not preserve all document-level features."
+      }
+    ]
+  },
+  "pdf-odd-even-pages": {
+    "primary": "Extract Odd or Even PDF Pages online",
+    "secondary": [],
+    "intro": "Save just odd-numbered or even-numbered pages in a separate PDF file. Odd mode on a five-page document retains pages 1, 3 and 5.",
+    "steps": [
+      "Select an unencrypted PDF from your device.",
+      "Choose the available settings if applicable and run the tool.",
+      "Check the result and retain the original document."
+    ],
+    "example": "Odd mode on a five-page document retains pages 1, 3 and 5.",
+    "limitations": "Page numbering starts at one; encrypted PDFs are not supported.",
+    "faq": [
+      {
+        "question": "What does extract odd or even pdf pages do?",
+        "answer": "Save just odd-numbered or even-numbered pages in a separate PDF file."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Page numbering starts at one; encrypted PDFs are not supported."
+      }
+    ]
+  },
+  "pdf-insert-blank-page": {
+    "primary": "Insert Blank PDF Page online",
+    "secondary": [],
+    "intro": "Insert a blank page at a chosen position using the dimensions of an adjacent page. Position 2 inserts an empty page immediately before the original second page.",
+    "steps": [
+      "Select an unencrypted PDF from your device.",
+      "Choose the available settings if applicable and run the tool.",
+      "Check the result and retain the original document."
+    ],
+    "example": "Position 2 inserts an empty page immediately before the original second page.",
+    "limitations": "The blank page is inserted with matching page dimensions, not necessarily the same rotation.",
+    "faq": [
+      {
+        "question": "What does insert blank pdf page do?",
+        "answer": "Insert a blank page at a chosen position using the dimensions of an adjacent page."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "The blank page is inserted with matching page dimensions, not necessarily the same rotation."
+      }
+    ]
+  },
+  "pdf-optimize": {
+    "primary": "Optimize PDF Structure online",
+    "secondary": [],
+    "intro": "Rewrite an unencrypted PDF with object streams enabled and compare input and output sizes. A PDF with uncompressed object structure can sometimes become smaller after rewriting.",
+    "steps": [
+      "Select an unencrypted PDF from your device.",
+      "Choose the available settings if applicable and run the tool.",
+      "Check the result and retain the original document."
+    ],
+    "example": "A PDF with uncompressed object structure can sometimes become smaller after rewriting.",
+    "limitations": "This is structural rewriting, not image recompression. Output may be larger; signatures may be invalidated.",
+    "faq": [
+      {
+        "question": "What does optimize pdf structure do?",
+        "answer": "Rewrite an unencrypted PDF with object streams enabled and compare input and output sizes."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "This is structural rewriting, not image recompression. Output may be larger; signatures may be invalidated."
+      }
+    ]
+  },
+  "pdf-metadata-viewer": {
+    "primary": "PDF Metadata Viewer online",
+    "secondary": [],
+    "intro": "Inspect embedded document title, author, subject, keywords, creator, producer and page count. Check whether a shared PDF includes an embedded author or title.",
+    "steps": [
+      "Select an unencrypted PDF from your device.",
+      "Choose the available settings if applicable and run the tool.",
+      "Check the result and retain the original document."
+    ],
+    "example": "Check whether a shared PDF includes an embedded author or title.",
+    "limitations": "Metadata can be incomplete, inaccurate or absent; this is not a forensic inspection.",
+    "faq": [
+      {
+        "question": "What does pdf metadata viewer do?",
+        "answer": "Inspect embedded document title, author, subject, keywords, creator, producer and page count."
+      },
+      {
+        "question": "What should I check before using the result?",
+        "answer": "Metadata can be incomplete, inaccurate or absent; this is not a forensic inspection."
+      }
+    ]
+  }
+});

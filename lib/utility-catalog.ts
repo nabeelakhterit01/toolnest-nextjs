@@ -3530,6 +3530,775 @@ utilityDefinitions.push(...[
     ]
   }
 ]);
+utilityDefinitions.push(...[
+  {
+    "category": "Ecommerce",
+    "slug": "average-order-value-calculator",
+    "name": "Average Order Value Calculator",
+    "description": "Calculate average revenue per order for a reporting period.",
+    "fields": [
+      {
+        "label": "Total revenue",
+        "value": "2400",
+        "type": "number"
+      },
+      {
+        "label": "Orders",
+        "value": "80",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Ecommerce",
+    "slug": "return-rate-calculator",
+    "name": "Order Return Rate Calculator",
+    "description": "Calculate the percentage of fulfilled orders returned during a defined cohort.",
+    "fields": [
+      {
+        "label": "Fulfilled orders",
+        "value": "500",
+        "type": "number"
+      },
+      {
+        "label": "Returned orders",
+        "value": "25",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Ecommerce",
+    "slug": "inventory-turnover-calculator",
+    "name": "Inventory Turnover Calculator",
+    "description": "Estimate inventory turnover using cost of goods sold and average inventory value.",
+    "fields": [
+      {
+        "label": "Cost of goods sold",
+        "value": "60000",
+        "type": "number"
+      },
+      {
+        "label": "Opening inventory",
+        "value": "10000",
+        "type": "number"
+      },
+      {
+        "label": "Closing inventory",
+        "value": "14000",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Ecommerce",
+    "slug": "gross-profit-calculator",
+    "name": "Gross Profit and Margin Calculator",
+    "description": "Calculate gross profit, gross margin and cost ratio using net sales and cost of goods sold.",
+    "fields": [
+      {
+        "label": "Net sales",
+        "value": "1000",
+        "type": "number"
+      },
+      {
+        "label": "Cost of goods sold",
+        "value": "650",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Ecommerce",
+    "slug": "reorder-point-calculator",
+    "name": "Inventory Reorder Point Calculator",
+    "description": "Calculate a simple reorder threshold from daily demand, lead time and safety stock.",
+    "fields": [
+      {
+        "label": "Average daily units sold",
+        "value": "12",
+        "type": "number"
+      },
+      {
+        "label": "Lead time (days)",
+        "value": "7",
+        "type": "number"
+      },
+      {
+        "label": "Safety stock (units)",
+        "value": "20",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Ecommerce",
+    "slug": "marketplace-fee-calculator",
+    "name": "Marketplace Fee Calculator",
+    "description": "Estimate total seller fees with a custom percentage, fixed charge and payment fee.",
+    "fields": [
+      {
+        "label": "Sale amount",
+        "value": "100",
+        "type": "number"
+      },
+      {
+        "label": "Marketplace fee (%)",
+        "value": "12",
+        "type": "number"
+      },
+      {
+        "label": "Payment fee (%)",
+        "value": "3",
+        "type": "number"
+      },
+      {
+        "label": "Fixed charge",
+        "value": "0.3",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Calculator",
+    "slug": "ratio-calculator",
+    "name": "Ratio Simplifier",
+    "description": "Reduce two positive whole numbers to their simplest ratio.",
+    "fields": [
+      {
+        "label": "First quantity",
+        "value": "24",
+        "type": "number"
+      },
+      {
+        "label": "Second quantity",
+        "value": "36",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Calculator",
+    "slug": "percent-of-number-calculator",
+    "name": "Percent of a Number Calculator",
+    "description": "Find a specified percentage of a number.",
+    "fields": [
+      {
+        "label": "Percentage",
+        "value": "15",
+        "type": "number"
+      },
+      {
+        "label": "Number",
+        "value": "200",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Calculator",
+    "slug": "reverse-percentage-calculator",
+    "name": "Reverse Percentage Calculator",
+    "description": "Recover an original positive value from its adjusted value after a percentage increase or decrease.",
+    "fields": [
+      {
+        "label": "Final value",
+        "value": "80",
+        "type": "number"
+      },
+      {
+        "label": "Change (%)",
+        "value": "20",
+        "type": "number"
+      },
+      {
+        "label": "Direction",
+        "value": "Decrease",
+        "type": "select",
+        "options": [
+          "Decrease",
+          "Increase"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Calculator",
+    "slug": "fuel-trip-cost-calculator",
+    "name": "Fuel Trip Cost Calculator",
+    "description": "Estimate fuel consumption and trip cost using distance, vehicle consumption and fuel price.",
+    "fields": [
+      {
+        "label": "Trip distance (km)",
+        "value": "250",
+        "type": "number"
+      },
+      {
+        "label": "Fuel consumption (L/100 km)",
+        "value": "8",
+        "type": "number"
+      },
+      {
+        "label": "Fuel price per litre",
+        "value": "1.5",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Calculator",
+    "slug": "electricity-cost-calculator",
+    "name": "Electricity Usage Cost Calculator",
+    "description": "Estimate appliance energy use and cost from wattage, daily hours, days and tariff.",
+    "fields": [
+      {
+        "label": "Power (W)",
+        "value": "1000",
+        "type": "number"
+      },
+      {
+        "label": "Hours per day",
+        "value": "2",
+        "type": "number"
+      },
+      {
+        "label": "Days",
+        "value": "30",
+        "type": "number"
+      },
+      {
+        "label": "Price per kWh",
+        "value": "0.25",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Calculator",
+    "slug": "cost-per-hour-calculator",
+    "name": "Cost Per Hour Calculator",
+    "description": "Allocate a total recurring cost across a supplied number of hours.",
+    "fields": [
+      {
+        "label": "Total cost",
+        "value": "120",
+        "type": "number"
+      },
+      {
+        "label": "Number of hours",
+        "value": "8",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "cylinder-calculator",
+    "name": "Cylinder Volume and Surface Area Calculator",
+    "description": "Calculate the volume and total surface area of a closed right circular cylinder.",
+    "fields": [
+      {
+        "label": "Radius",
+        "value": "3",
+        "type": "number"
+      },
+      {
+        "label": "Height",
+        "value": "10",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "rectangle-calculator",
+    "name": "Rectangle Area and Perimeter Calculator",
+    "description": "Calculate rectangle area, perimeter and diagonal from length and width.",
+    "fields": [
+      {
+        "label": "Length",
+        "value": "8",
+        "type": "number"
+      },
+      {
+        "label": "Width",
+        "value": "6",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "fraction-operations-calculator",
+    "name": "Fraction Operations Calculator",
+    "description": "Add, subtract, multiply or divide two fractions and reduce the result.",
+    "fields": [
+      {
+        "label": "First numerator",
+        "value": "1",
+        "type": "number"
+      },
+      {
+        "label": "First denominator",
+        "value": "3",
+        "type": "number"
+      },
+      {
+        "label": "Operation",
+        "value": "Add",
+        "type": "select",
+        "options": [
+          "Add",
+          "Subtract",
+          "Multiply",
+          "Divide"
+        ]
+      },
+      {
+        "label": "Second numerator",
+        "value": "1",
+        "type": "number"
+      },
+      {
+        "label": "Second denominator",
+        "value": "6",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "decimal-to-fraction-calculator",
+    "name": "Decimal to Fraction Calculator",
+    "description": "Convert a finite decimal with up to nine fractional digits to a reduced fraction.",
+    "fields": [
+      {
+        "label": "Decimal",
+        "value": "0.375",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "linear-equation-solver",
+    "name": "Linear Equation Solver",
+    "description": "Solve a single equation of the form ax + b = c.",
+    "fields": [
+      {
+        "label": "Coefficient a",
+        "value": "3",
+        "type": "number"
+      },
+      {
+        "label": "Constant b",
+        "value": "4",
+        "type": "number"
+      },
+      {
+        "label": "Right-hand c",
+        "value": "19",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Education",
+    "slug": "simple-probability-calculator",
+    "name": "Simple Probability Calculator",
+    "description": "Calculate the probability of an event from equally likely favorable outcomes and total outcomes.",
+    "fields": [
+      {
+        "label": "Favorable outcomes",
+        "value": "2",
+        "type": "number"
+      },
+      {
+        "label": "Total outcomes",
+        "value": "6",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "http-status-code-lookup",
+    "name": "HTTP Status Code Lookup",
+    "description": "Look up common HTTP response status meanings from a built-in reference.",
+    "fields": [
+      {
+        "label": "Status code",
+        "value": "404",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "html-link-generator",
+    "name": "HTML Link Generator",
+    "description": "Generate a safe HTML anchor snippet from an absolute HTTP URL and link text.",
+    "fields": [
+      {
+        "label": "Destination",
+        "value": "https://example.com",
+        "type": "text"
+      },
+      {
+        "label": "Link text",
+        "value": "Example",
+        "type": "text"
+      },
+      {
+        "label": "Open in new tab",
+        "value": "No",
+        "type": "select",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "html-image-tag-generator",
+    "name": "HTML Image Tag Generator",
+    "description": "Generate an HTML image tag from a source URL, alternative text and optional dimensions.",
+    "fields": [
+      {
+        "label": "Image URL",
+        "value": "https://example.com/photo.png",
+        "type": "text"
+      },
+      {
+        "label": "Alternative text",
+        "value": "A mountain at sunset",
+        "type": "text"
+      },
+      {
+        "label": "Width (0 omit)",
+        "value": "640",
+        "type": "number"
+      },
+      {
+        "label": "Height (0 omit)",
+        "value": "480",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "json-object-merger",
+    "name": "JSON Object Merger",
+    "description": "Shallow-merge two JSON objects with later keys replacing earlier keys.",
+    "fields": [
+      {
+        "label": "First object",
+        "value": "{\"a\":1,\"b\":2}",
+        "type": "textarea"
+      },
+      {
+        "label": "Second object",
+        "value": "{\"b\":3,\"c\":4}",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "json-array-deduplicator",
+    "name": "JSON Array Deduplicator",
+    "description": "Remove repeated JSON primitive values while preserving order.",
+    "fields": [
+      {
+        "label": "JSON array",
+        "value": "[1,2,1,\"a\",\"a\",null]",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "json-type-inspector",
+    "name": "JSON Type Inspector",
+    "description": "Show the top-level type and length or key count of parsed JSON.",
+    "fields": [
+      {
+        "label": "JSON",
+        "value": "{\"name\":\"Ali\",\"active\":true}",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Developer",
+    "slug": "percent-encode-path-segments",
+    "name": "URL Path Segment Encoder",
+    "description": "Encode each slash-separated URL path segment without encoding the path separators.",
+    "fields": [
+      {
+        "label": "Path",
+        "value": "/my folder/file name.pdf",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "category": "Text",
+    "slug": "line-length-checker",
+    "name": "Line Length Checker",
+    "description": "Identify text lines that exceed a specified Unicode code point limit.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "short\nlonger line\nok",
+        "type": "textarea"
+      },
+      {
+        "label": "Maximum length",
+        "value": "5",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Text",
+    "slug": "sentence-counter",
+    "name": "Sentence Counter",
+    "description": "Estimate sentence count from punctuation in a text passage.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "Hello. How are you? Fine!",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Text",
+    "slug": "paragraph-counter",
+    "name": "Paragraph Counter",
+    "description": "Count nonempty paragraphs separated by blank lines.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "First paragraph.\n\nSecond paragraph.",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Text",
+    "slug": "word-wrap-text",
+    "name": "Word Wrap Text",
+    "description": "Wrap plain text at a maximum line width without breaking ordinary words.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "one two three four five",
+        "type": "textarea"
+      },
+      {
+        "label": "Maximum width",
+        "value": "10",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Text",
+    "slug": "unique-word-counter",
+    "name": "Unique Word Counter",
+    "description": "Count total and distinct case-insensitive words in text.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "red blue red green",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Text",
+    "slug": "camel-case-converter",
+    "name": "Camel Case Converter",
+    "description": "Convert space-separated or punctuated text into lower camelCase.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "hello world example",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Text",
+    "slug": "snake-case-converter",
+    "name": "Snake Case Converter",
+    "description": "Convert separated words into lowercase snake_case.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "Hello world example",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Text",
+    "slug": "kebab-case-converter",
+    "name": "Kebab Case Converter",
+    "description": "Convert Unicode words into lowercase hyphen-separated kebab-case.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "Hello World Example",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Design",
+    "slug": "hex-color-inverter",
+    "name": "HEX Color Inverter",
+    "description": "Invert the RGB channels of a six-digit HEX color.",
+    "fields": [
+      {
+        "label": "HEX color",
+        "value": "#123456",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "category": "Design",
+    "slug": "color-blend-calculator",
+    "name": "HEX Color Blend Calculator",
+    "description": "Interpolate between two HEX colors by a chosen percentage in RGB space.",
+    "fields": [
+      {
+        "label": "First color",
+        "value": "#000000",
+        "type": "text"
+      },
+      {
+        "label": "Second color",
+        "value": "#ffffff",
+        "type": "text"
+      },
+      {
+        "label": "Second color share (%)",
+        "value": "50",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Design",
+    "slug": "css-flexbox-generator",
+    "name": "CSS Flexbox Generator",
+    "description": "Build a flex container declaration with alignment, direction, wrap and gap settings.",
+    "fields": [
+      {
+        "label": "Direction",
+        "value": "row",
+        "type": "select",
+        "options": [
+          "row",
+          "row-reverse",
+          "column",
+          "column-reverse"
+        ]
+      },
+      {
+        "label": "Justify content",
+        "value": "center",
+        "type": "select",
+        "options": [
+          "start",
+          "end",
+          "center",
+          "space-between",
+          "space-around",
+          "space-evenly"
+        ]
+      },
+      {
+        "label": "Align items",
+        "value": "center",
+        "type": "select",
+        "options": [
+          "start",
+          "end",
+          "center",
+          "stretch",
+          "baseline"
+        ]
+      },
+      {
+        "label": "Wrap",
+        "value": "wrap",
+        "type": "select",
+        "options": [
+          "wrap",
+          "nowrap",
+          "wrap-reverse"
+        ]
+      },
+      {
+        "label": "Gap (px)",
+        "value": "12",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Design",
+    "slug": "css-grid-generator",
+    "name": "CSS Grid Columns Generator",
+    "description": "Generate an equal-width CSS grid with a chosen column count and gap.",
+    "fields": [
+      {
+        "label": "Columns",
+        "value": "3",
+        "type": "number"
+      },
+      {
+        "label": "Gap (px)",
+        "value": "16",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "category": "Productivity",
+    "slug": "hours-minutes-calculator",
+    "name": "Hours and Minutes Calculator",
+    "description": "Add a list of durations written as hours:minutes, allowing hours over 24.",
+    "fields": [
+      {
+        "label": "Durations, one per line",
+        "value": "1:30\n2:45\n0:15",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "category": "Productivity",
+    "slug": "seconds-to-clock-format",
+    "name": "Seconds to HH MM SS Converter",
+    "description": "Convert a nonnegative number of whole seconds to hours, minutes and seconds.",
+    "fields": [
+      {
+        "label": "Seconds",
+        "value": "3661",
+        "type": "number"
+      }
+    ]
+  }
+]);
 export const imageDefinitions:UtilityDefinition[]=[
   {
     "slug": "image-blur",
@@ -3741,4 +4510,140 @@ export const imageDefinitions:UtilityDefinition[]=[
     "category": "Image"
   }
 ];
+imageDefinitions.push(...[
+  {
+    "category": "Image",
+    "slug": "image-invert",
+    "name": "Invert Image Colors",
+    "description": "Invert image RGB channels while keeping alpha transparency.",
+    "fields": [
+      {
+        "label": "Invert amount (%)",
+        "value": "100",
+        "type": "number"
+      }
+    ],
+    "kind": "invert"
+  },
+  {
+    "category": "Image",
+    "slug": "image-saturation",
+    "name": "Image Saturation Adjuster",
+    "description": "Adjust color saturation of an image and export a PNG.",
+    "fields": [
+      {
+        "label": "Saturation (%)",
+        "value": "150",
+        "type": "number"
+      }
+    ],
+    "kind": "saturation"
+  },
+  {
+    "category": "Image",
+    "slug": "image-hue-rotate",
+    "name": "Image Hue Rotator",
+    "description": "Rotate image hues by an angle using a canvas color filter.",
+    "fields": [
+      {
+        "label": "Hue rotation (degrees)",
+        "value": "90",
+        "type": "number"
+      }
+    ],
+    "kind": "hue"
+  },
+  {
+    "category": "Image",
+    "slug": "image-opacity",
+    "name": "Image Opacity Adjuster",
+    "description": "Apply an opacity percentage to image pixels and export transparent PNG.",
+    "fields": [
+      {
+        "label": "Opacity (%)",
+        "value": "50",
+        "type": "number"
+      }
+    ],
+    "kind": "opacity"
+  },
+  {
+    "category": "Image",
+    "slug": "image-pixelate",
+    "name": "Image Pixelation Tool",
+    "description": "Downsample and upscale an image without smoothing to create a blocky effect.",
+    "fields": [
+      {
+        "label": "Block size (px)",
+        "value": "12",
+        "type": "number"
+      }
+    ],
+    "kind": "pixelate"
+  },
+  {
+    "category": "Image",
+    "slug": "image-background-color",
+    "name": "Image Background Color Tool",
+    "description": "Place an uploaded image on a solid background color, flattening transparency.",
+    "fields": [
+      {
+        "label": "Background color",
+        "value": "#ffffff",
+        "type": "text"
+      }
+    ],
+    "kind": "background"
+  },
+  {
+    "category": "Image",
+    "slug": "image-threshold",
+    "name": "Black and White Threshold Tool",
+    "description": "Convert RGB pixels to black or white using a selected luminance threshold.",
+    "fields": [
+      {
+        "label": "Threshold (0–255)",
+        "value": "128",
+        "type": "number"
+      }
+    ],
+    "kind": "threshold"
+  },
+  {
+    "category": "Image",
+    "slug": "image-posterize",
+    "name": "Image Posterize Tool",
+    "description": "Reduce the number of tonal levels in each RGB channel.",
+    "fields": [
+      {
+        "label": "Levels per channel",
+        "value": "4",
+        "type": "number"
+      }
+    ],
+    "kind": "posterize"
+  },
+  {
+    "category": "Image",
+    "slug": "image-dimensions-checker",
+    "name": "Image Dimensions Checker",
+    "description": "Read decoded pixel dimensions, aspect ratio and original file size.",
+    "fields": [],
+    "kind": "dimensions"
+  },
+  {
+    "category": "Image",
+    "slug": "image-square-padding",
+    "name": "Square Image Padding Tool",
+    "description": "Center an image on a square canvas without cropping it.",
+    "fields": [
+      {
+        "label": "Padding color",
+        "value": "#ffffff",
+        "type": "text"
+      }
+    ],
+    "kind": "square"
+  }
+]);
 export const newUtilityTools=[...utilityDefinitions,...imageDefinitions].map(({slug,name,description,category})=>({slug,name,description,category,icon:'tool'}));

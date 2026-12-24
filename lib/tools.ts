@@ -70,6 +70,12 @@ export const tools:Tool[]=[
 {"slug":"countdown-timer","category":"Productivity","name":"Countdown Timer","description":"Set a countdown to a chosen number of minutes and seconds.","icon":"tool"},
 {"slug":"pomodoro-timer","category":"Productivity","name":"Pomodoro Timer","description":"Switch between customizable work and break timers.","icon":"tool"},
 {"slug":"calendar","category":"Productivity","name":"Calendar","description":"Browse a monthly calendar with weekday labels.","icon":"tool"},
+{"slug":"pdf-reverse-pages","name":"Reverse PDF Page Order","description":"Reverse the order of every page in a PDF and download a new copy.","category":"PDF","icon":"file"},
+{"slug":"pdf-duplicate-pages","name":"Duplicate PDF Pages","description":"Duplicate selected PDF pages immediately after their originals.","category":"PDF","icon":"file"},
+{"slug":"pdf-odd-even-pages","name":"Extract Odd or Even PDF Pages","description":"Save just odd-numbered or even-numbered pages in a separate PDF file.","category":"PDF","icon":"file"},
+{"slug":"pdf-insert-blank-page","name":"Insert Blank PDF Page","description":"Insert a blank page at a chosen position using the dimensions of an adjacent page.","category":"PDF","icon":"file"},
+{"slug":"pdf-optimize","name":"Optimize PDF Structure","description":"Rewrite an unencrypted PDF with object streams enabled and compare input and output sizes.","category":"PDF","icon":"file"},
+{"slug":"pdf-metadata-viewer","name":"PDF Metadata Viewer","description":"Inspect embedded document title, author, subject, keywords, creator, producer and page count.","category":"PDF","icon":"file"},
 ...newUtilityTools,
 ];
 export const categories=['All','Image','Text','Developer','Security','Calculator','PDF','AI','SEO','Converter','Design','Web','Productivity','Office','Audio','Video','Construction','Ecommerce','Education','Network','Social'];

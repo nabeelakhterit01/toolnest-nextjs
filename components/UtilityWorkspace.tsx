@@ -23,14 +23,23 @@ function ImageUtility({def}:{def:UtilityDefinition}){
  const canvas=document.createElement('canvas');let ow=w,oh=h,sx=0,sy=0,border=0;
  if(def.kind==='border'){border=whole(values[0],0,200);ow=w+border*2;oh=h+border*2}
  if(def.kind==='crop'){sx=whole(values[0],0,w-1);sy=whole(values[1],0,h-1);ow=whole(values[2],1,w-sx);oh=whole(values[3],1,h-sy)}
+ if(def.kind==='square'){ow=oh=Math.max(w,h)}
+ if(def.kind==='dimensions'){let a=w,b=h;while(b){const t=a%b;a=b;b=t}setResult(w+' × '+h+' px\nAspect ratio: '+w/a+':'+h/a+'\nFile size: '+file.size+' bytes');return}
  if(ow*oh>20000000||ow>8192||oh>8192)throw Error('Output size is too large.');
  canvas.width=ow;canvas.height=oh;const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas is unavailable.');
- const filters:Record<string,string>={blur:'blur('+rangeIf(def.kind,'blur',values[0],0,30,0)+'px)',brightness:'brightness('+rangeIf(def.kind,'brightness',values[0],0,300,100)+'%)',contrast:'contrast('+rangeIf(def.kind,'contrast',values[0],0,300,100)+'%)',grayscale:'grayscale(100%)',sepia:'sepia('+rangeIf(def.kind,'sepia',values[0],0,100,100)+'%)'};
+ const filters:Record<string,string>={blur:'blur('+rangeIf(def.kind,'blur',values[0],0,30,0)+'px)',brightness:'brightness('+rangeIf(def.kind,'brightness',values[0],0,300,100)+'%)',contrast:'contrast('+rangeIf(def.kind,'contrast',values[0],0,300,100)+'%)',grayscale:'grayscale(100%)',sepia:'sepia('+rangeIf(def.kind,'sepia',values[0],0,100,100)+'%)',invert:'invert('+rangeIf(def.kind,'invert',values[0],0,100,100)+'%)',saturation:'saturate('+rangeIf(def.kind,'saturation',values[0],0,300,100)+'%)',hue:'hue-rotate('+rangeIf(def.kind,'hue',values[0],-360,360,0)+'deg)'};
  if(def.kind&&filters[def.kind]){if(!('filter' in ctx))throw Error('Image filters are not supported by this browser. Try a recent Chromium browser.');ctx.filter=filters[def.kind]}
  if(def.kind==='border'){ctx.fillStyle=color(values[1]);ctx.fillRect(0,0,ow,oh)}
  if(def.kind==='flip'){if(values[0]==='Horizontal'){ctx.translate(w,0);ctx.scale(-1,1)}else{ctx.translate(0,h);ctx.scale(1,-1)}}
  if(def.kind==='round'){const r=range(values[0],0,Math.min(w,h)/2);ctx.beginPath();ctx.roundRect(0,0,w,h,r);ctx.clip()}
- if(def.kind==='crop')ctx.drawImage(bitmap,sx,sy,ow,oh,0,0,ow,oh);else ctx.drawImage(bitmap,border,border,w,h);
+ if(def.kind==='background'||def.kind==='square'){ctx.fillStyle=color(values[0]);ctx.fillRect(0,0,ow,oh)}
+ if(def.kind==='opacity')ctx.globalAlpha=range(values[0],0,100)/100;
+ if(def.kind==='crop')ctx.drawImage(bitmap,sx,sy,ow,oh,0,0,ow,oh);
+ else if(def.kind==='square')ctx.drawImage(bitmap,(ow-w)/2,(oh-h)/2,w,h);
+ else if(def.kind==='pixelate'){const n=whole(values[0],1, Math.max(w,h)),small=document.createElement('canvas');small.width=Math.max(1,Math.ceil(w/n));small.height=Math.max(1,Math.ceil(h/n));const sc=small.getContext('2d');if(!sc)throw Error('Canvas unavailable.');sc.drawImage(bitmap,0,0,small.width,small.height);ctx.imageSmoothingEnabled=false;ctx.drawImage(small,0,0,w,h)}
+ else ctx.drawImage(bitmap,border,border,w,h);
+ ctx.globalAlpha=1;
+ if(def.kind==='threshold'||def.kind==='posterize'){if(w*h>8000000)throw Error('Use an image up to 8 megapixels.');const pixels=ctx.getImageData(0,0,w,h),d=pixels.data;if(def.kind==='threshold'){const t=whole(values[0],0,255);for(let j=0;j<d.length;j+=4){const c=(.2126*d[j]+.7152*d[j+1]+.0722*d[j+2])>=t?255:0;d[j]=d[j+1]=d[j+2]=c}}else{const levels=whole(values[0],2,64);for(let j=0;j<d.length;j+=4)for(let k=0;k<3;k++)d[j+k]=Math.round(Math.round(d[j+k]*(levels-1)/255)*255/(levels-1))}ctx.putImageData(pixels,0,0)}
  ctx.filter='none';
  if(def.kind==='watermark'){const size=range(values[1],8,300);ctx.globalAlpha=range(values[2],0,100)/100;ctx.font='bold '+size+'px sans-serif';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.strokeStyle='#111111';ctx.lineWidth=2;ctx.strokeText(values[0].slice(0,250),Math.max(0,w-10),Math.max(0,h-10),Math.max(1,w-20));ctx.fillStyle='#ffffff';ctx.fillText(values[0].slice(0,250),Math.max(0,w-10),Math.max(0,h-10),Math.max(1,w-20));ctx.globalAlpha=1}
  if(def.kind==='picker'){const x=whole(values[0],0,w-1),y=whole(values[1],0,h-1);const p=ctx.getImageData(x,y,1,1).data;setResult('HEX: #'+Array.from(p.slice(0,3)).map(n=>n.toString(16).padStart(2,'0')).join('')+'\nRGBA: '+Array.from(p).join(', '));return}
