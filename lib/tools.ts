@@ -1,3 +1,4 @@
+import {aiPrompts} from './ai-prompts';
 export type Tool={slug:string;name:string;category:string;description:string;icon:string};
 export const tools:Tool[]=[
 {slug:'jpg-to-png',name:'JPG to PNG',category:'Image',description:'Convert JPG images to PNG directly in your browser.',icon:'image'},
@@ -47,5 +48,6 @@ export const tools:Tool[]=[
 {slug:'pdf-extract-pages',name:'Extract PDF Pages',category:'PDF',description:'Extract specific PDF pages into a separate file.',icon:'file'},
 {slug:'pdf-page-counter',name:'PDF Page Counter',category:'PDF',description:'Check how many pages a PDF document contains.',icon:'file'},
 
+...aiPrompts.map(p=>({slug:p.slug,name:p.name,category:'AI',description:p.description,icon:'sparkles'})),
 ];
-export const categories=['All','Image','Text','Developer','Security','Calculator','PDF'];
+export const categories=['All','Image','Text','Developer','Security','Calculator','PDF','AI'];
