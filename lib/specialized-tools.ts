@@ -3544,6 +3544,13 @@ case "gsc-period-performance-comparison":{const x=v.map(Number);if(v.some(s=>!s.
 case "sitemap-url-host-audit":{const origin=new URL(v[0]).origin;if(!/^https?:/.test(origin))throw Error('Enter an HTTP(S) origin.');const seen=new Set<string>();let dup=0,other=0,invalid=0;const rows=tnLines(v[1]).map(s=>{try{const u=new URL(s);if(!/^https?:$/.test(u.protocol))throw Error('protocol');const flags=[];if(seen.has(u.href)){dup++;flags.push('duplicate')}seen.add(u.href);if(u.origin!==origin){other++;flags.push('unexpected origin')}return s+(flags.length?' | '+flags.join(', '):' | OK')}catch{invalid++;return s+' | invalid'}});return 'Duplicates: '+dup+'\nUnexpected origin: '+other+'\nInvalid URLs: '+invalid+'\n'+rows.join('\n');}
 case "keyword-page-overlap-audit":{const groups=new Map<string,Set<string>>();let bad=0;for(const line of tnLines(v[0])){const parts=line.split('\t');if(parts.length!==2||!parts[0].trim()||!parts[1].trim()){bad++;continue}const key=parts[0].trim().toLowerCase();const pages=groups.get(key)??new Set<string>();pages.add(parts[1].trim());groups.set(key,pages)}const hits=[...groups].filter(([,pages])=>pages.size>1);return 'Queries with multiple pages: '+hits.length+'\nSkipped rows: '+bad+'\n'+hits.map(([k,pages])=>k+' ('+pages.size+')\n'+[...pages].join('\n')).join('\n\n');}
 case "redirect-chain-list-audit":{const map=new Map<string,string>();for(const line of tnLines(v[0])){const parts=line.split('\t').map(x=>x.trim());if(parts.length!==2||!parts[0]||!parts[1])throw Error('Use source TAB destination per row.');if(map.has(parts[0])&&map.get(parts[0])!==parts[1])throw Error('Conflicting destinations: '+parts[0]);map.set(parts[0],parts[1])}return [...map.keys()].map(start=>{const chain=[start];const seen=new Set(chain);let cur=start,loop=false;while(map.has(cur)){cur=map.get(cur)!;chain.push(cur);if(seen.has(cur)){loop=true;break}seen.add(cur);if(chain.length>1000)throw Error('Chain exceeds 1000 hops.')}return chain.join(' → ')+' | '+(loop?'LOOP':(chain.length-1)+' hops')}).join('\n');}
+case "website-citation-formatter":{const [author,title,site,date,url,style]=v.map(s=>s.trim());if(!title||!site)throw Error('Enter title and website name.');const u=new URL(url);if(!/^https?:$/.test(u.protocol))throw Error('Use an HTTP(S) URL.');const iso=date.match(/^(\d{4})(?:-(\d{2})-(\d{2}))?$/);if(date&&!iso)throw Error('Enter YYYY or YYYY-MM-DD.');let long=date,short=date,apa=date;if(iso?.[2]){const dt=new Date(date+'T00:00:00Z');if(!Number.isFinite(dt.valueOf())||dt.toISOString().slice(0,10)!==date)throw Error('Invalid publication date.');long=dt.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});apa=iso[1]+', '+dt.toLocaleDateString('en-US',{month:'long',day:'numeric',timeZone:'UTC'});short=dt.toLocaleDateString('en-GB',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});}if(style==='APA')return (author?author+'. ':'')+(author?'('+(apa||'n.d.')+'). ':'')+title+'. '+(!author?'('+(apa||'n.d.')+'). ':'')+(site!==author?site+'. ':'')+u.href;if(style==='MLA')return (author?author+'. ':'')+'"'+title+'." '+site+', '+(short?short+', ':'')+u.href+'.';if(style==='Chicago')return (author?author+'. ':'')+(iso?.[1]??'n.d.')+'. "'+title+'." '+site+'. '+(long&&long!==iso?.[1]?long+'. ':'')+u.href+'.';throw Error('Choose a citation style.');}
+case "extractive-text-summarizer":{const s=v[0];if(s.length>100000)throw Error('Limit input to 100,000 characters.');const n=Number(v[1]);if(!Number.isInteger(n)||n<1||n>20)throw Error('Choose 1–20 sentences.');const sentences=(s.match(/[^.!?]+(?:[.!?]+|$)/g)||[]).map(x=>x.trim()).filter(Boolean);if(!sentences.length)throw Error('Enter a passage.');const stop=new Set('a an the is are was were be been and or but to of in on for with at by from that this it as can will would should'.split(' '));const terms=(t:string)=>tnWords(t).filter(w=>!stop.has(w));const counts=new Map<string,number>();for(const word of terms(s))counts.set(word,(counts.get(word)??0)+1);const scored=sentences.map((sentence,i)=>{const w=terms(sentence);return {sentence,i,score:w.reduce((sum,x)=>sum+(counts.get(x)??0),0)/Math.sqrt(Math.max(1,w.length))}});return scored.sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,n).sort((a,b)=>a.i-b.i).map(x=>x.sentence).join(' ');}
+case "invisible-unicode-inspector":{const chars=[...v[0]];if(chars.length>100000)throw Error('Limit input to 100,000 code points.');const names:Record<number,string>={160:'NO-BREAK SPACE',173:'SOFT HYPHEN',1564:'ARABIC LETTER MARK',6158:'MONGOLIAN VOWEL SEPARATOR',8203:'ZERO WIDTH SPACE',8204:'ZERO WIDTH NON-JOINER',8205:'ZERO WIDTH JOINER',8206:'LEFT-TO-RIGHT MARK',8207:'RIGHT-TO-LEFT MARK',8234:'LEFT-TO-RIGHT EMBEDDING',8235:'RIGHT-TO-LEFT EMBEDDING',8236:'POP DIRECTIONAL FORMATTING',8237:'LEFT-TO-RIGHT OVERRIDE',8238:'RIGHT-TO-LEFT OVERRIDE',8239:'NARROW NO-BREAK SPACE',8288:'WORD JOINER',8294:'LEFT-TO-RIGHT ISOLATE',8295:'RIGHT-TO-LEFT ISOLATE',8296:'FIRST STRONG ISOLATE',8297:'POP DIRECTIONAL ISOLATE',65279:'ZERO WIDTH NO-BREAK SPACE / BOM'};const hits=chars.flatMap((c,i)=>{const code=c.codePointAt(0)!;return names[code]?[String(i+1)+' | U+'+code.toString(16).toUpperCase().padStart(4,'0')+' | '+names[code]]:[]});return 'Matching characters: '+hits.length+'\n'+hits.slice(0,2000).join('\n')+(hits.length>2000?'\nFirst 2,000 shown':'');}
+case "small-unicode-text-generator":{const sup:Record<string,string>={a:'ᵃ',b:'ᵇ',c:'ᶜ',d:'ᵈ',e:'ᵉ',f:'ᶠ',g:'ᵍ',h:'ʰ',i:'ⁱ',j:'ʲ',k:'ᵏ',l:'ˡ',m:'ᵐ',n:'ⁿ',o:'ᵒ',p:'ᵖ',r:'ʳ',s:'ˢ',t:'ᵗ',u:'ᵘ',v:'ᵛ',w:'ʷ',x:'ˣ',y:'ʸ',z:'ᶻ'};const sub:Record<string,string>={a:'ₐ',e:'ₑ',h:'ₕ',i:'ᵢ',j:'ⱼ',k:'ₖ',l:'ₗ',m:'ₘ',n:'ₙ',o:'ₒ',p:'ₚ',r:'ᵣ',s:'ₛ',t:'ₜ',u:'ᵤ',v:'ᵥ',x:'ₓ'};const isSup=v[1]==='Superscript';const map=isSup?sup:sub;const digits=isSup?'⁰¹²³⁴⁵⁶⁷⁸⁹':'₀₁₂₃₄₅₆₇₈₉';return [...v[0]].map(c=>/^[0-9]$/.test(c)?digits[Number(c)]:map[c]??c).join('');}
+case "sentence-length-review":{const cap=Number(v[1]);if(!Number.isInteger(cap)||cap<1||cap>500)throw Error('Choose a limit from 1 to 500 words.');if(v[0].length>100000)throw Error('Limit input to 100,000 characters.');const sentences=(v[0].match(/[^.!?]+(?:[.!?]+|$)/g)||[]).map(x=>x.trim()).filter(Boolean);const rows=sentences.map((s,i)=>({s,i,n:tnWords(s).length}));const long=rows.filter(r=>r.n>cap);return 'Sentences: '+rows.length+'\nAbove limit: '+long.length+'\n'+long.map(r=>String(r.i+1)+' | '+r.n+' words | '+r.s).join('\n');}
+case "favicon-svg-code-generator":{const label=v[0].trim();if([...label].length<1||[...label].length>2)throw Error('Enter one or two characters.');const colors=v.slice(1,3);if(colors.some(c=>!/^#[0-9a-f]{6}$/i.test(c)))throw Error('Use six-digit HEX colors.');const radius=Number(v[3]);if(!Number.isFinite(radius)||radius<0||radius>32)throw Error('Radius must be 0–32.');const esc=(s:string)=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">\n  <rect width="64" height="64" rx="'+radius+'" fill="'+colors[0]+'"/>\n  <text x="32" y="32" dominant-baseline="central" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="'+([...label].length===1?36:26)+'" fill="'+colors[1]+'">'+esc(label)+'</text>\n</svg>';}
+case "text-to-svg-card-generator":{const [heading,sub,bg,fg]=v;if(!heading.trim()||[...heading].length>35||[...sub].length>65)throw Error('Enter heading up to 35 and subtitle up to 65 characters.');if(!/^#[0-9a-f]{6}$/i.test(bg)||!/^#[0-9a-f]{6}$/i.test(fg))throw Error('Use six-digit HEX colors.');const esc=(s:string)=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">\n<rect width="1200" height="630" fill="'+bg+'"/>\n<g fill="'+fg+'" font-family="sans-serif" text-anchor="middle"><text x="600" y="280" font-size="60" font-weight="bold">'+esc(heading)+'</text><text x="600" y="360" font-size="28">'+esc(sub)+'</text></g>\n</svg>';}
 default:return runExtended(slug,v)}}
 
 // Additional original browser utilities with documented inputs and examples.
@@ -4636,5 +4643,192 @@ specializedDefinitions.push(...[
     ],
     "example": "Old to new to final has two hops; a to b to a is a loop.",
     "limitations": "Exact URL string comparison only; does not fetch URLs, resolve relative paths, or check HTTP status codes."
+  }
+]);
+
+specializedDefinitions.push(...[
+  {
+    "slug": "website-citation-formatter",
+    "name": "Website Citation Formatter",
+    "category": "Text",
+    "description": "Format a website citation draft from author, title, publication date and URL.",
+    "fields": [
+      {
+        "label": "Author or organization",
+        "value": "Example Organization",
+        "type": "text"
+      },
+      {
+        "label": "Page title",
+        "value": "Guide to PDF files",
+        "type": "text"
+      },
+      {
+        "label": "Website name",
+        "value": "Example",
+        "type": "text"
+      },
+      {
+        "label": "Publication date (year or ISO date)",
+        "value": "2026-01-15",
+        "type": "text"
+      },
+      {
+        "label": "URL",
+        "value": "https://example.com/guide",
+        "type": "text"
+      },
+      {
+        "label": "Citation style",
+        "value": "APA",
+        "type": "select",
+        "options": [
+          "APA",
+          "MLA",
+          "Chicago"
+        ]
+      }
+    ],
+    "example": "Create a citation draft for a webpage in APA, MLA or Chicago author-date format.",
+    "limitations": "Draft only: does not retrieve or verify bibliographic metadata. Formatting of italics, dates, names and special cases needs manual review against the selected style guide."
+  },
+  {
+    "slug": "extractive-text-summarizer",
+    "name": "Extractive Text Summarizer",
+    "category": "Text",
+    "description": "Summarize a passage by selecting representative original sentences based on word frequency.",
+    "fields": [
+      {
+        "label": "Passage",
+        "value": "PDF files are useful for documents. A PDF can contain multiple pages. Split a PDF when only selected pages are needed. Keep a backup of the document.",
+        "type": "textarea"
+      },
+      {
+        "label": "Number of sentences",
+        "value": "2",
+        "type": "number"
+      }
+    ],
+    "example": "Select two representative sentences from a four-sentence passage.",
+    "limitations": "Heuristic extractive summary, not generative AI; may omit important context, and does not verify source claims."
+  },
+  {
+    "slug": "invisible-unicode-inspector",
+    "name": "Invisible Unicode Character Inspector",
+    "category": "Text",
+    "description": "Find zero-width characters, nonbreaking spaces and Unicode direction controls in copied text.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "A​B C",
+        "type": "textarea"
+      }
+    ],
+    "example": "The sample contains a zero-width space and a nonbreaking space.",
+    "limitations": "Reports selected invisible and formatting characters by code-point position; some are valid in multilingual writing and should not be removed indiscriminately."
+  },
+  {
+    "slug": "small-unicode-text-generator",
+    "name": "Small Unicode Text Generator",
+    "category": "Text",
+    "description": "Convert supported letters and digits to Unicode superscript or subscript characters.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "abc123",
+        "type": "textarea"
+      },
+      {
+        "label": "Style",
+        "value": "Superscript",
+        "type": "select",
+        "options": [
+          "Superscript",
+          "Subscript"
+        ]
+      }
+    ],
+    "example": "The number 123 becomes ¹²³ in superscript mode.",
+    "limitations": "Unicode does not have superscript and subscript versions of every letter; unsupported characters remain unchanged. Assistive technology may pronounce them differently."
+  },
+  {
+    "slug": "sentence-length-review",
+    "name": "Sentence Length Review Tool",
+    "category": "Text",
+    "description": "Find sentences longer than a chosen word limit in a writing draft.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "This is short. This is a much longer sentence for reviewing the readability of an article.",
+        "type": "textarea"
+      },
+      {
+        "label": "Maximum words",
+        "value": "8",
+        "type": "number"
+      }
+    ],
+    "example": "A sentence above eight words is listed for review.",
+    "limitations": "Uses punctuation-based sentence boundaries, which may misread abbreviations or decimal numbers. Long sentences are not inherently wrong."
+  },
+  {
+    "slug": "favicon-svg-code-generator",
+    "name": "SVG Favicon Code Generator",
+    "category": "Design",
+    "description": "Generate an SVG favicon from a short label and background and foreground colors.",
+    "fields": [
+      {
+        "label": "Label (1–2 characters)",
+        "value": "TN",
+        "type": "text"
+      },
+      {
+        "label": "Background HEX",
+        "value": "#5145CD",
+        "type": "text"
+      },
+      {
+        "label": "Text HEX",
+        "value": "#FFFFFF",
+        "type": "text"
+      },
+      {
+        "label": "Corner radius",
+        "value": "12",
+        "type": "number"
+      }
+    ],
+    "example": "Create a 64 by 64 SVG icon with TN on a purple background.",
+    "limitations": "Produces SVG markup, not an ICO or PNG file; save as favicon.svg and check legibility at small sizes. Font glyphs can vary between systems."
+  },
+  {
+    "slug": "text-to-svg-card-generator",
+    "name": "Text to SVG Card Generator",
+    "category": "Design",
+    "description": "Create an editable SVG text card from a short heading, subtitle and colors.",
+    "fields": [
+      {
+        "label": "Heading",
+        "value": "ToolNest",
+        "type": "text"
+      },
+      {
+        "label": "Subtitle",
+        "value": "Free online utilities",
+        "type": "text"
+      },
+      {
+        "label": "Background HEX",
+        "value": "#172554",
+        "type": "text"
+      },
+      {
+        "label": "Text HEX",
+        "value": "#FFFFFF",
+        "type": "text"
+      }
+    ],
+    "example": "Produce a 1200 by 630 SVG card with centered text.",
+    "limitations": "Returns SVG source rather than a rendered PNG or JPG; short text recommended. Does not wrap long lines automatically."
   }
 ]);
