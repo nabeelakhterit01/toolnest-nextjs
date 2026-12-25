@@ -9,7 +9,7 @@ const toolAliases=new Map<string,string>([
 ]);
 export const canonicalToolSlug=(slug:string)=>toolAliases.get(slug)??slug;
 export type Tool={slug:string;name:string;category:string;description:string;icon:string};
-export const tools:Tool[]=[
+const allTools:Tool[]=[
 {slug:'jpg-to-png',name:'JPG to PNG',category:'Image',description:'Convert JPG images to PNG directly in your browser.',icon:'image'},
 {slug:'png-to-jpg',name:'PNG to JPG',category:'Image',description:'Convert PNG images into compact JPEG files.',icon:'image'},
 {slug:'webp-to-jpg',name:'WebP to JPG',category:'Image',description:'Make WebP images compatible with JPEG workflows.',icon:'image'},
@@ -96,4 +96,5 @@ export const tools:Tool[]=[
 {"slug":"pdf-reset-crop-box","name":"Reset PDF Crop Box","description":"Reset each PDF page crop box to its full media box.","category":"PDF","icon":"file"},
 ...newUtilityTools,
 ];
+export const tools=allTools.filter(t=>canonicalToolSlug(t.slug)===t.slug);
 export const categories=['All','Image','Text','Developer','Security','Calculator','PDF','AI','SEO','Converter','Design','Web','Productivity','Office','Audio','Video','Construction','Ecommerce','Education','Network','Social'];
