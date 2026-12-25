@@ -3,21 +3,22 @@ import {useEffect,useState} from 'react';
 import Link from 'next/link';
 
 const KEY='toolnest-analytics-consent-v1';
-const CONTAINER='GTM-MJP3572R';
+const MEASUREMENT_ID='G-148KSMH621';
 type Choice='accepted'|'declined';
 type TagWindow=Window & {dataLayer?:unknown[];gtag?:(...args:unknown[])=>void};
 
 function startAnalytics(){
-  if(document.getElementById('toolnest-gtm'))return;
+  if(document.getElementById('toolnest-ga4'))return;
   const w=window as TagWindow;
   w.dataLayer=w.dataLayer||[];
   w.gtag=function(){w.dataLayer!.push(arguments);};
   w.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   w.gtag('js',new Date());
+  w.gtag('config',MEASUREMENT_ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
   const script=document.createElement('script');
-  script.id='toolnest-gtm';
+  script.id='toolnest-ga4';
   script.async=true;
-  script.src='https://www.googletagmanager.com/gtm.js?id='+CONTAINER;
+  script.src='https://www.googletagmanager.com/gtag/js?id='+MEASUREMENT_ID;
   document.head.appendChild(script);
 }
 
