@@ -1,6 +1,13 @@
 import {fileTools} from './file-tools';
 import {aiPrompts} from './ai-prompts';
 import {newUtilityTools} from './utility-catalog';
+// Preserve legacy duplicate URLs through the tool route while consolidating search intent.
+const toolAliases=new Map<string,string>([
+ ['inventory-shrinkage-rate-calculator','inventory-shrinkage-rate'],
+ ['email-unsubscribe-rate-calculator','email-unsubscribe-rate'],
+ ['email-delivery-rate-calculator','email-delivery-rate'],
+]);
+export const canonicalToolSlug=(slug:string)=>toolAliases.get(slug)??slug;
 export type Tool={slug:string;name:string;category:string;description:string;icon:string};
 export const tools:Tool[]=[
 {slug:'jpg-to-png',name:'JPG to PNG',category:'Image',description:'Convert JPG images to PNG directly in your browser.',icon:'image'},
