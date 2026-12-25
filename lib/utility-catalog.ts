@@ -893,7 +893,7 @@ export const utilityDefinitions:UtilityDefinition[]=[
     "fields": [
       {
         "label": "CSV",
-        "value": "name,city\\nAli,Karachi\\nSara,Lahore",
+        "value": "name,city\nAli,Karachi\nSara,Lahore",
         "type": "textarea"
       }
     ]
@@ -1098,7 +1098,7 @@ export const utilityDefinitions:UtilityDefinition[]=[
     "fields": [
       {
         "label": "One language code and URL per line",
-        "value": "en https://example.com/en/\\nfr https://example.com/fr/\\nx-default https://example.com/",
+        "value": "en https://example.com/en/\nfr https://example.com/fr/\nx-default https://example.com/",
         "type": "textarea"
       }
     ]
@@ -1139,7 +1139,7 @@ export const utilityDefinitions:UtilityDefinition[]=[
     "fields": [
       {
         "label": "One absolute URL per line",
-        "value": "https://example.com/\\nhttps://example.com/about",
+        "value": "https://example.com/\nhttps://example.com/about",
         "type": "textarea"
       }
     ]
@@ -1198,7 +1198,7 @@ export const utilityDefinitions:UtilityDefinition[]=[
     "fields": [
       {
         "label": "One label | URL per line",
-        "value": "Home | https://example.com/\\nTools | https://example.com/tools",
+        "value": "Home | https://example.com/\nTools | https://example.com/tools",
         "type": "textarea"
       }
     ]
@@ -1645,7 +1645,7 @@ export const utilityDefinitions:UtilityDefinition[]=[
     "fields": [
       {
         "label": "Pattern",
-        "value": "\\\\bword\\\\b",
+        "value": "\\bword\\b",
         "type": "text"
       },
       {
@@ -1707,12 +1707,12 @@ export const utilityDefinitions:UtilityDefinition[]=[
     "fields": [
       {
         "label": "First CSV",
-        "value": "name,city\\nAli,Karachi",
+        "value": "name,city\nAli,Karachi",
         "type": "textarea"
       },
       {
         "label": "Second CSV",
-        "value": "name,city\\nSara,Lahore",
+        "value": "name,city\nSara,Lahore",
         "type": "textarea"
       }
     ]
@@ -1725,7 +1725,7 @@ export const utilityDefinitions:UtilityDefinition[]=[
     "fields": [
       {
         "label": "CSV",
-        "value": "name,city\\nAli,Karachi\\nSara,Lahore",
+        "value": "name,city\nAli,Karachi\nSara,Lahore",
         "type": "textarea"
       },
       {
@@ -1748,7 +1748,7 @@ export const utilityDefinitions:UtilityDefinition[]=[
     "fields": [
       {
         "label": "CSV",
-        "value": "name,city\\nAli,Karachi\\nSara,Lahore",
+        "value": "name,city\nAli,Karachi\nSara,Lahore",
         "type": "textarea"
       }
     ]
@@ -1797,7 +1797,7 @@ export const utilityDefinitions:UtilityDefinition[]=[
       },
       {
         "label": "Time zones (one per line)",
-        "value": "Asia/Karachi\\nEurope/London\\nAmerica/New_York\\nAustralia/Sydney",
+        "value": "Asia/Karachi\nEurope/London\nAmerica/New_York\nAustralia/Sydney",
         "type": "textarea"
       }
     ]
