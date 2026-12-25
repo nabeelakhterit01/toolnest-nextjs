@@ -3524,6 +3524,26 @@ case "css-aspect-ratio-declaration-generator":{const a=int(v[0],1,1000000),b=int
 case "css-letter-spacing-em-converter":{return 'letter-spacing: '+fmt(num(v[0])/pos(v[1]))+'em;';}
 case "css-line-height-unitless-calculator":{return 'line-height: '+fmt(pos(v[1])/pos(v[0]))+';';}
 case "css-fluid-grid-minimum-width-calculator":{const w=pos(v[0]),c=int(v[1],1,1000),g=nonneg(v[2]),x=(w-(c-1)*g)/c;if(x<=0)throw Error('Gaps exceed available width.');return fmt(x)+' px per column';}
+case "meta-tags-analyzer":{const tags=tnTags(v[0]);const titles=tnBlocks(v[0],'title');const desc=tags.filter(t=>t.tag==='meta'&&t.attrs.name?.toLowerCase()==='description').map(t=>t.attrs.content??'');const robots=tags.filter(t=>t.tag==='meta'&&['robots','googlebot','bingbot'].includes(t.attrs.name?.toLowerCase())).map(t=>t.attrs.name+': '+(t.attrs.content??''));const canonical=tags.filter(t=>t.tag==='link'&&tnRel(t.attrs.rel,'canonical')).map(t=>t.attrs.href??'');return ([['Title',titles],['Description',desc],['Canonical',canonical],['Robots',robots]] as [string,string[]][]).map(([k,vals])=>k+' ('+vals.length+'): '+(vals.length?vals.join(' | '):'Not found')).join('\n');}
+case "open-graph-tags-checker":{const tags=tnTags(v[0]).filter(t=>t.tag==='meta');return ['og:title','og:type','og:url','og:image','og:description','og:site_name','og:locale'].map(k=>{const m=tags.filter(t=>(t.attrs.property??t.attrs.name)?.toLowerCase()===k);return k+': '+(m.length?m.map(t=>t.attrs.content||'(empty)').join(' | '):'Not found')+(m.length>1?' [multiple]':'')}).join('\n');}
+case "twitter-card-tags-checker":{const tags=tnTags(v[0]).filter(t=>t.tag==='meta');return ['twitter:card','twitter:title','twitter:description','twitter:image','twitter:site','twitter:creator','twitter:image:alt'].map(k=>{const matches=tags.filter(t=>(t.attrs.name??t.attrs.property)?.toLowerCase()===k);return k+': '+(matches.length?matches.map(t=>t.attrs.content||'(empty)').join(' | '):'Not found')}).join('\n');}
+case "html-heading-hierarchy-checker":{const h=Array.from(tnClean(v[0]).matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1\s*>/gi),m=>({level:Number(m[1]),label:tnPlain(m[2])}));if(!h.length)return 'No closed headings found.';return 'H1 count: '+h.filter(x=>x.level===1).length+'\n'+h.map((x,i)=>'H'+x.level+' '+x.label+(i>0&&x.level>h[i-1].level+1?' [review skipped level]':'')+(!x.label?' [empty]':'')).join('\n');}
+case "image-alt-text-audit":{const imgs=tnTags(v[0]).filter(t=>t.tag==='img');const missing=imgs.filter(t=>!('alt' in t.attrs));const empty=imgs.filter(t=>'alt' in t.attrs&&!t.attrs.alt.trim());return 'Images: '+imgs.length+'\nMissing alt: '+missing.length+'\nEmpty alt (review purpose): '+empty.length+'\nNonempty alt: '+(imgs.length-missing.length-empty.length)+'\n'+imgs.map(t=>(t.attrs.src??'(no src)')+' — '+(!('alt' in t.attrs)?'MISSING':t.attrs.alt.trim()||'EMPTY')).join('\n');}
+case "html-link-rel-audit":{const base=new URL(v[1]);if(!/^https?:$/.test(base.protocol))throw Error('Enter an HTTP(S) page URL.');const links=tnTags(v[0]).filter(t=>t.tag==='a'&&t.attrs.href!==undefined);let internal=0,external=0,other=0;const rows=links.map(t=>{let type='Other';try{const u=new URL(t.attrs.href,base);if(/^https?:$/.test(u.protocol))type=u.origin===base.origin?'Internal':'External'}catch{}if(type==='Internal')internal++;else if(type==='External')external++;else other++;return type+' | '+t.attrs.href+' | rel: '+(t.attrs.rel||'(none)')});return 'Internal: '+internal+'\nExternal: '+external+'\nOther: '+other+'\n'+rows.join('\n');}
+case "html-anchor-text-extractor":{const matches=Array.from(tnClean(v[0]).matchAll(/<a\b((?:"[^"]*"|'[^']*'|[^'"<>])*)>([\s\S]*?)<\/a\s*>/gi));return matches.length?matches.map(m=>{const attrs=tnAttrs(m[1]);const label=tnPlain(m[2])||tnTags(m[2]).filter(t=>t.tag==='img').map(t=>t.attrs.alt||'').filter(Boolean).join(' ');return (attrs.href??'(no href)')+' | '+(label||'(no text found)')}).join('\n'):'No closed anchor elements found.';}
+case "hreflang-tags-audit":{const rows=tnTags(v[0]).filter(t=>t.tag==='link'&&tnRel(t.attrs.rel,'alternate')&&'hreflang'in t.attrs);const seen=new Set<string>();return rows.length?rows.map(t=>{const lang=t.attrs.hreflang.toLowerCase().trim(),href=t.attrs.href??'',flags:string[]=[];if(!lang)flags.push('empty code');if(seen.has(lang))flags.push('duplicate code');seen.add(lang);try{if(!/^https?:$/.test(new URL(href).protocol))flags.push('non-HTTP URL')}catch{flags.push('missing or non-absolute URL')}return lang+' | '+href+(flags.length?' | '+flags.join(', '):'')}).join('\n'):'No hreflang links found.';}
+case "json-ld-source-extractor":{const matches=Array.from(v[0].matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)).filter(m=>tnAttrs(m[1]).type?.toLowerCase().trim()==='application/ld+json');return matches.length?matches.map((m,i)=>{try{const obj=JSON.parse(m[2]);return 'Block '+(i+1)+': valid JSON\n'+JSON.stringify(obj,null,2)}catch{return 'Block '+(i+1)+': invalid JSON'}}).join('\n\n'):'No JSON-LD blocks found.';}
+case "keyword-list-text-coverage":{const words=tnWords(v[0]),keys=tnLines(v[1]);if(!keys.length)throw Error('Enter at least one keyword.');return keys.map(k=>{const kw=tnWords(k);let c=0;if(kw.length)for(let i=0;i<=words.length-kw.length;i++)if(kw.every((w,j)=>words[i+j]===w))c++;return k+' | '+c+' | '+(c?'Present':'Missing')}).join('\n');}
+case "keyword-phrase-frequency":{const words=tnWords(v[0]),n=Number(v[1]),limit=Number(v[2]);if(![2,3,4].includes(n)||!Number.isInteger(limit)||limit<1||limit>100)throw Error('Choose phrase length 2–4 and results 1–100.');const counts=new Map<string,number>();for(let i=0;i<=words.length-n;i++){const k=words.slice(i,i+n).join(' ');counts.set(k,(counts.get(k)??0)+1)}return [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,limit).map(([k,c])=>k+' | '+c).join('\n')||'Not enough words.';}
+case "long-tail-keyword-idea-builder":{const seed=v[0].trim(),ctx=v[1].trim();if(!seed)throw Error('Enter a seed topic.');const suffix=ctx?' for '+ctx:'';return ['how to use '+seed+suffix,'best way to use '+seed+suffix,'free '+seed+suffix,'online '+seed+' without signup'+suffix,seed+' step by step'+suffix,seed+' troubleshooting'+suffix,seed+' alternatives'+suffix,'what to check before using '+seed+suffix].join('\n');}
+case "keyword-list-overlap-checker":{const norm=(s:string)=>s.toLowerCase().replace(/\s+/g,' ').trim();const A=new Set(tnLines(v[0]).map(norm)),B=new Set(tnLines(v[1]).map(norm));const both=[...A].filter(x=>B.has(x));return 'Shared: '+both.length+'\n'+both.join('\n')+'\n\nOnly A:\n'+[...A].filter(x=>!B.has(x)).join('\n')+'\n\nOnly B:\n'+[...B].filter(x=>!A.has(x)).join('\n');}
+case "search-intent-keyword-sorter":{return tnLines(v[0]).map(k=>{const s=k.toLowerCase();const type=/\b(buy|price|pricing|coupon|order|subscribe|download)\b/.test(s)?'Transactional cue':/\b(best|vs|versus|review|alternatives?|compare)\b/.test(s)?'Comparison cue':/^(how|what|why|when|where|can|does|is)\b/.test(s)||/\b(tutorial|guide|meaning)\b/.test(s)?'Informational cue':'Ambiguous — review SERP';return k+' | '+type}).join('\n');}
+case "text-phrase-similarity-checker":{const pairs=(s:string)=>{const w=tnWords(s);return new Set(w.slice(1).map((x,i)=>w[i]+' '+x))};const A=pairs(v[0]),B=pairs(v[1]);if(!A.size||!B.size)throw Error('Each passage needs at least two words.');const shared=[...A].filter(p=>B.has(p));const union=new Set([...A,...B]);return 'Bigram similarity: '+(100*shared.length/union.size).toFixed(2)+'%\nShared pairs: '+shared.length+' / '+union.size+'\n'+shared.slice(0,100).join('\n');}
+case "english-readability-estimator":{const words=tnWords(v[0]);if(!words.length)throw Error('Enter English prose.');const sentences=Math.max(1,v[0].split(/[.!?]+/).filter(s=>tnWords(s).length).length);const syllables=words.reduce((sum,w)=>{let t=w.replace(/[^a-z]/g,'');if(t.length<=3)return sum+1;t=t.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/,'').replace(/^y/,'');return sum+Math.max(1,(t.match(/[aeiouy]+/g)||[]).length)},0);const score=206.835-1.015*words.length/sentences-84.6*syllables/words.length;return 'Flesch reading ease estimate: '+score.toFixed(1)+'\nWords: '+words.length+'\nSentences: '+sentences+'\nEstimated syllables: '+syllables;}
+case "gsc-period-performance-comparison":{const x=v.map(Number);if(v.some(s=>!s.trim())||x.some(n=>!Number.isFinite(n)||n<0)||x[0]>x[1]||x[3]>x[4]||!x[1]||!x[4]||x[2]<1||x[5]<1)throw Error('Enter valid counts, nonzero impressions and positions of at least 1.');const a=x[0]/x[1]*100,b=x[3]/x[4]*100;return 'Clicks change: '+(x[3]-x[0])+'\nImpressions change: '+(x[4]-x[1])+'\nPrevious CTR: '+a.toFixed(2)+'%\nCurrent CTR: '+b.toFixed(2)+'%\nCTR change: '+(b-a).toFixed(2)+' percentage points\nPosition improvement: '+(x[2]-x[5]).toFixed(2);}
+case "sitemap-url-host-audit":{const origin=new URL(v[0]).origin;if(!/^https?:/.test(origin))throw Error('Enter an HTTP(S) origin.');const seen=new Set<string>();let dup=0,other=0,invalid=0;const rows=tnLines(v[1]).map(s=>{try{const u=new URL(s);if(!/^https?:$/.test(u.protocol))throw Error('protocol');const flags=[];if(seen.has(u.href)){dup++;flags.push('duplicate')}seen.add(u.href);if(u.origin!==origin){other++;flags.push('unexpected origin')}return s+(flags.length?' | '+flags.join(', '):' | OK')}catch{invalid++;return s+' | invalid'}});return 'Duplicates: '+dup+'\nUnexpected origin: '+other+'\nInvalid URLs: '+invalid+'\n'+rows.join('\n');}
+case "keyword-page-overlap-audit":{const groups=new Map<string,Set<string>>();let bad=0;for(const line of tnLines(v[0])){const parts=line.split('\t');if(parts.length!==2||!parts[0].trim()||!parts[1].trim()){bad++;continue}const key=parts[0].trim().toLowerCase();const pages=groups.get(key)??new Set<string>();pages.add(parts[1].trim());groups.set(key,pages)}const hits=[...groups].filter(([,pages])=>pages.size>1);return 'Queries with multiple pages: '+hits.length+'\nSkipped rows: '+bad+'\n'+hits.map(([k,pages])=>k+' ('+pages.size+')\n'+[...pages].join('\n')).join('\n\n');}
+case "redirect-chain-list-audit":{const map=new Map<string,string>();for(const line of tnLines(v[0])){const parts=line.split('\t').map(x=>x.trim());if(parts.length!==2||!parts[0]||!parts[1])throw Error('Use source TAB destination per row.');if(map.has(parts[0])&&map.get(parts[0])!==parts[1])throw Error('Conflicting destinations: '+parts[0]);map.set(parts[0],parts[1])}return [...map.keys()].map(start=>{const chain=[start];const seen=new Set(chain);let cur=start,loop=false;while(map.has(cur)){cur=map.get(cur)!;chain.push(cur);if(seen.has(cur)){loop=true;break}seen.add(cur);if(chain.length>1000)throw Error('Chain exceeds 1000 hops.')}return chain.join(' → ')+' | '+(loop?'LOOP':(chain.length-1)+' hops')}).join('\n');}
 default:return runExtended(slug,v)}}
 
 // Additional original browser utilities with documented inputs and examples.
@@ -4232,5 +4252,389 @@ specializedDefinitions.push(...[
     ],
     "example": "Three equal columns with 24px gaps fit at 384px each.",
     "limitations": "Assumes content width excluding padding."
+  }
+]);
+
+
+function tnClean(s:string){if(s.length>500000)throw Error('Limit input to 500,000 characters.');return s.replace(/<!--[\s\S]*?-->/g,'').replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'');}
+function tnDecode(s:string){return s.replace(/&(?:amp|quot|apos|lt|gt|nbsp|#\d+|#x[0-9a-f]+);/gi,m=>{const x=m.slice(1,-1).toLowerCase();const named:Record<string,string>={amp:'&',quot:'"',apos:"'",lt:'<',gt:'>',nbsp:' '};if(x in named)return named[x];const n=x.startsWith('#x')?parseInt(x.slice(2),16):Number(x.slice(1));return n>=0&&n<=0x10ffff&&!(n>=0xd800&&n<=0xdfff)?String.fromCodePoint(n):m;});}
+function tnAttrs(s:string){const a:Record<string,string>=Object.create(null);for(const m of s.matchAll(/([^\s=\/<>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>\x60]+)))?/g)){const k=m[1].toLowerCase();if(!(k in a))a[k]=tnDecode(m[2]??m[3]??m[4]??'');}return a;}
+function tnTags(s:string){return Array.from(tnClean(s).matchAll(/<([a-z][\w:-]*)\b((?:"[^"]*"|'[^']*'|[^'"<>])*)>/gi),m=>({tag:m[1].toLowerCase(),attrs:tnAttrs(m[2])}));}
+function tnRel(s:string|undefined,r:string){return (s??'').toLowerCase().split(/\s+/).includes(r);}
+function tnPlain(s:string){return tnDecode(s.replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim();}
+function tnBlocks(s:string,tag:string){const re=new RegExp('<'+tag+'\\b[^>]*>([\\s\\S]*?)<\\/'+tag+'\\s*>','gi');return Array.from(tnClean(s).matchAll(re),m=>tnPlain(m[1]));}
+function tnWords(s:string){if(s.length>200000)throw Error('Limit text to 200,000 characters.');return s.toLowerCase().match(/[\p{L}\p{N}]+/gu)??[];}
+function tnLines(s:string){if(s.length>200000)throw Error('Limit text to 200,000 characters.');const rows=s.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(rows.length>2000)throw Error('Limit input to 2,000 rows.');return rows;}
+
+specializedDefinitions.push(...[
+  {
+    "slug": "meta-tags-analyzer",
+    "name": "Meta Tags Analyzer",
+    "category": "SEO",
+    "description": "Check title, description, canonical and robots tags in pasted HTML source.",
+    "fields": [
+      {
+        "label": "HTML source",
+        "value": "<html lang=\"en\"><head><title>Free PDF Tools</title><meta name=\"description\" content=\"Organize PDF pages online.\"><link rel=\"canonical\" href=\"https://example.com/pdf\"><meta name=\"robots\" content=\"index,follow\"></head><body><h1>PDF tools</h1><h2>Split PDF</h2><img src=\"cover.png\" alt=\"PDF document\"><img src=\"icon.png\" alt=\"\"><a href=\"/split\">Split PDF</a><a href=\"https://other.example/\" rel=\"nofollow\">Reference</a></body></html>",
+        "type": "textarea"
+      }
+    ],
+    "example": "A page with one title, description, canonical and robots tag reports all four values.",
+    "limitations": "Analyzes pasted HTML source only; it does not fetch, render or crawl a website. Results are a starting point for manual review."
+  },
+  {
+    "slug": "open-graph-tags-checker",
+    "name": "Open Graph Tags Checker",
+    "category": "SEO",
+    "description": "Check Open Graph metadata in pasted HTML for social sharing previews.",
+    "fields": [
+      {
+        "label": "HTML source",
+        "value": "<meta property=\"og:title\" content=\"PDF tools\"><meta property=\"og:description\" content=\"Organize pages\"><meta property=\"og:url\" content=\"https://example.com/pdf\"><meta property=\"og:image\" content=\"https://example.com/cover.png\">",
+        "type": "textarea"
+      }
+    ],
+    "example": "Check whether og:title, og:type, og:url and og:image have values.",
+    "limitations": "Analyzes pasted HTML source only; it does not fetch, render or crawl a website. Results are a starting point for manual review. Does not validate image responses or predict platform previews."
+  },
+  {
+    "slug": "twitter-card-tags-checker",
+    "name": "X Twitter Card Tags Checker",
+    "category": "SEO",
+    "description": "Inspect Twitter Card metadata in pasted HTML for missing values.",
+    "fields": [
+      {
+        "label": "HTML source",
+        "value": "<meta name=\"twitter:card\" content=\"summary_large_image\"><meta name=\"twitter:title\" content=\"PDF tools\">",
+        "type": "textarea"
+      }
+    ],
+    "example": "Find the card type and whether a title and image are supplied.",
+    "limitations": "Analyzes pasted HTML source only; it does not fetch, render or crawl a website. Results are a starting point for manual review. Platforms may use Open Graph fallbacks."
+  },
+  {
+    "slug": "html-heading-hierarchy-checker",
+    "name": "HTML Heading Hierarchy Checker",
+    "category": "SEO",
+    "description": "Check H1 to H6 heading order and skipped levels in pasted HTML.",
+    "fields": [
+      {
+        "label": "HTML source",
+        "value": "<html lang=\"en\"><head><title>Free PDF Tools</title><meta name=\"description\" content=\"Organize PDF pages online.\"><link rel=\"canonical\" href=\"https://example.com/pdf\"><meta name=\"robots\" content=\"index,follow\"></head><body><h1>PDF tools</h1><h2>Split PDF</h2><img src=\"cover.png\" alt=\"PDF document\"><img src=\"icon.png\" alt=\"\"><a href=\"/split\">Split PDF</a><a href=\"https://other.example/\" rel=\"nofollow\">Reference</a></body></html>",
+        "type": "textarea"
+      }
+    ],
+    "example": "H1 followed by H3 is flagged as a possible skipped level.",
+    "limitations": "Analyzes pasted HTML source only; it does not fetch, render or crawl a website. Results are a starting point for manual review. Multiple H1 headings are reported for review, not treated as a ranking penalty."
+  },
+  {
+    "slug": "image-alt-text-audit",
+    "name": "Image Alt Text Audit",
+    "category": "SEO",
+    "description": "Check missing and empty image alt attributes in pasted HTML.",
+    "fields": [
+      {
+        "label": "HTML source",
+        "value": "<html lang=\"en\"><head><title>Free PDF Tools</title><meta name=\"description\" content=\"Organize PDF pages online.\"><link rel=\"canonical\" href=\"https://example.com/pdf\"><meta name=\"robots\" content=\"index,follow\"></head><body><h1>PDF tools</h1><h2>Split PDF</h2><img src=\"cover.png\" alt=\"PDF document\"><img src=\"icon.png\" alt=\"\"><a href=\"/split\">Split PDF</a><a href=\"https://other.example/\" rel=\"nofollow\">Reference</a></body></html>",
+        "type": "textarea"
+      }
+    ],
+    "example": "Distinguish missing alt attributes from explicit empty alt text for decorative images.",
+    "limitations": "Analyzes pasted HTML source only; it does not fetch, render or crawl a website. Results are a starting point for manual review. Cannot judge whether an alt description is meaningful or whether an image is decorative."
+  },
+  {
+    "slug": "html-link-rel-audit",
+    "name": "HTML Link Rel Audit",
+    "category": "SEO",
+    "description": "Check internal and external links with nofollow, sponsored and ugc attributes in HTML.",
+    "fields": [
+      {
+        "label": "HTML source",
+        "value": "<html lang=\"en\"><head><title>Free PDF Tools</title><meta name=\"description\" content=\"Organize PDF pages online.\"><link rel=\"canonical\" href=\"https://example.com/pdf\"><meta name=\"robots\" content=\"index,follow\"></head><body><h1>PDF tools</h1><h2>Split PDF</h2><img src=\"cover.png\" alt=\"PDF document\"><img src=\"icon.png\" alt=\"\"><a href=\"/split\">Split PDF</a><a href=\"https://other.example/\" rel=\"nofollow\">Reference</a></body></html>",
+        "type": "textarea"
+      },
+      {
+        "label": "Page URL",
+        "value": "https://example.com/pdf",
+        "type": "text"
+      }
+    ],
+    "example": "A relative /split link is internal; a link to other.example is external.",
+    "limitations": "Analyzes pasted HTML source only; it does not fetch, render or crawl a website. Results are a starting point for manual review. Classification uses exact origin and ignores non-HTTP links; it does not check destination availability."
+  },
+  {
+    "slug": "html-anchor-text-extractor",
+    "name": "HTML Anchor Text Extractor",
+    "category": "SEO",
+    "description": "Extract link destinations and visible anchor text from pasted HTML.",
+    "fields": [
+      {
+        "label": "HTML source",
+        "value": "<html lang=\"en\"><head><title>Free PDF Tools</title><meta name=\"description\" content=\"Organize PDF pages online.\"><link rel=\"canonical\" href=\"https://example.com/pdf\"><meta name=\"robots\" content=\"index,follow\"></head><body><h1>PDF tools</h1><h2>Split PDF</h2><img src=\"cover.png\" alt=\"PDF document\"><img src=\"icon.png\" alt=\"\"><a href=\"/split\">Split PDF</a><a href=\"https://other.example/\" rel=\"nofollow\">Reference</a></body></html>",
+        "type": "textarea"
+      }
+    ],
+    "example": "The link to /split has the anchor Split PDF.",
+    "limitations": "Analyzes pasted HTML source only; it does not fetch, render or crawl a website. Results are a starting point for manual review. Image-only link alt text is reported where present; JavaScript-generated links are not included."
+  },
+  {
+    "slug": "hreflang-tags-audit",
+    "name": "Hreflang Tags Audit",
+    "category": "SEO",
+    "description": "Check duplicate language codes and missing hreflang URLs in pasted HTML.",
+    "fields": [
+      {
+        "label": "HTML source",
+        "value": "<link rel=\"alternate\" hreflang=\"en\" href=\"https://example.com/en\"><link rel=\"alternate\" hreflang=\"en\" href=\"https://example.com/english\"><link rel=\"alternate\" hreflang=\"fr\" href=\"/fr\">",
+        "type": "textarea"
+      }
+    ],
+    "example": "Two en declarations are flagged for review; relative alternate URLs are identified.",
+    "limitations": "Analyzes pasted HTML source only; it does not fetch, render or crawl a website. Results are a starting point for manual review. Cannot confirm reciprocal links, indexability, or full language-region validity."
+  },
+  {
+    "slug": "json-ld-source-extractor",
+    "name": "JSON-LD Source Extractor",
+    "category": "SEO",
+    "description": "Extract and parse JSON-LD structured data scripts from pasted HTML.",
+    "fields": [
+      {
+        "label": "HTML source",
+        "value": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Example\"}</script>",
+        "type": "textarea"
+      }
+    ],
+    "example": "A valid WebSite JSON-LD block is formatted and its type reported.",
+    "limitations": "Checks JSON syntax only, not Schema.org vocabulary, rich-result eligibility or live markup."
+  },
+  {
+    "slug": "keyword-list-text-coverage",
+    "name": "Keyword List Text Coverage",
+    "category": "SEO",
+    "description": "Check which exact keyword phrases appear in a draft article.",
+    "fields": [
+      {
+        "label": "Article text",
+        "value": "Free PDF tools help split PDF files. Split PDF files safely.",
+        "type": "textarea"
+      },
+      {
+        "label": "Keywords, one per line",
+        "value": "split PDF files\nmerge PDF files\nfree PDF tools",
+        "type": "textarea"
+      }
+    ],
+    "example": "Two of three target phrases are present; merge PDF files is absent.",
+    "limitations": "Case-insensitive whole-token phrase matching only; no semantic analysis or recommended keyword density."
+  },
+  {
+    "slug": "keyword-phrase-frequency",
+    "name": "Keyword Phrase Frequency Checker",
+    "category": "SEO",
+    "description": "Find frequent two-word and three-word phrases in a text draft.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "free PDF tools free PDF tools split PDF files",
+        "type": "textarea"
+      },
+      {
+        "label": "Phrase length",
+        "value": "2",
+        "type": "select",
+        "options": [
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "label": "Maximum results",
+        "value": "10",
+        "type": "number"
+      }
+    ],
+    "example": "The phrase free pdf appears twice in the example.",
+    "limitations": "Counts overlapping exact word sequences, including common words; frequency is not search demand."
+  },
+  {
+    "slug": "long-tail-keyword-idea-builder",
+    "name": "Long-Tail Keyword Idea Builder",
+    "category": "SEO",
+    "description": "Generate task and question keyword ideas from a seed topic and optional audience.",
+    "fields": [
+      {
+        "label": "Seed topic",
+        "value": "PDF compressor",
+        "type": "text"
+      },
+      {
+        "label": "Audience or context",
+        "value": "email attachments",
+        "type": "text"
+      }
+    ],
+    "example": "Generate ideas such as how to use PDF compressor for email attachments.",
+    "limitations": "Template-based brainstorming only; not autocomplete, keyword volume, competition or ranking data."
+  },
+  {
+    "slug": "keyword-list-overlap-checker",
+    "name": "Keyword List Overlap Checker",
+    "category": "SEO",
+    "description": "Compare two keyword lists to find shared phrases and unique topic ideas.",
+    "fields": [
+      {
+        "label": "List A",
+        "value": "PDF tools\nsplit PDF\nmerge PDF",
+        "type": "textarea"
+      },
+      {
+        "label": "List B",
+        "value": "split PDF\nPDF compressor",
+        "type": "textarea"
+      }
+    ],
+    "example": "Split PDF is shared; merge PDF occurs only in A.",
+    "limitations": "Exact case-insensitive normalized phrase matching; not semantic clustering or proof of cannibalization."
+  },
+  {
+    "slug": "search-intent-keyword-sorter",
+    "name": "Search Intent Keyword Sorter",
+    "category": "SEO",
+    "description": "Sort keyword ideas by common informational, comparison and transaction intent cues.",
+    "fields": [
+      {
+        "label": "Keywords, one per line",
+        "value": "how to split PDF\nbest PDF compressor\nbuy PDF editor\nPDF tools",
+        "type": "textarea"
+      }
+    ],
+    "example": "How to split PDF is labeled informational; PDF tools is ambiguous.",
+    "limitations": "Rule-based cue matching is a planning aid; actual search intent requires reviewing the search results."
+  },
+  {
+    "slug": "text-phrase-similarity-checker",
+    "name": "Text Phrase Similarity Checker",
+    "category": "SEO",
+    "description": "Compare two text passages using shared adjacent word pairs.",
+    "fields": [
+      {
+        "label": "Text A",
+        "value": "split PDF files safely",
+        "type": "textarea"
+      },
+      {
+        "label": "Text B",
+        "value": "split PDF files quickly",
+        "type": "textarea"
+      }
+    ],
+    "example": "Two shared pairs out of four distinct pairs produce 50% similarity.",
+    "limitations": "Jaccard similarity over distinct word bigrams, not a web plagiarism scan or evidence of copying."
+  },
+  {
+    "slug": "english-readability-estimator",
+    "name": "English Readability Estimator",
+    "category": "SEO",
+    "description": "Estimate English text readability from sentence, word and syllable counts.",
+    "fields": [
+      {
+        "label": "English text",
+        "value": "This is a short sentence. You can read it with ease.",
+        "type": "textarea"
+      }
+    ],
+    "example": "Short simple sentences generally produce a higher Flesch reading ease estimate.",
+    "limitations": "Approximate English syllable heuristic and punctuation-based sentence counting; scores can exceed 0–100 and are not an SEO score."
+  },
+  {
+    "slug": "gsc-period-performance-comparison",
+    "name": "Search Console Period Comparison",
+    "category": "SEO",
+    "description": "Compare clicks, impressions, CTR and average position across two equal reporting periods.",
+    "fields": [
+      {
+        "label": "Previous clicks",
+        "value": "10",
+        "type": "number"
+      },
+      {
+        "label": "Previous impressions",
+        "value": "1000",
+        "type": "number"
+      },
+      {
+        "label": "Previous average position",
+        "value": "35",
+        "type": "number"
+      },
+      {
+        "label": "Current clicks",
+        "value": "15",
+        "type": "number"
+      },
+      {
+        "label": "Current impressions",
+        "value": "1200",
+        "type": "number"
+      },
+      {
+        "label": "Current average position",
+        "value": "30",
+        "type": "number"
+      }
+    ],
+    "example": "CTR rises from 1% to 1.25% and position improves by 5.",
+    "limitations": "Uses manually entered metrics only; match date duration, property, search type and filters. Not connected to Search Console."
+  },
+  {
+    "slug": "sitemap-url-host-audit",
+    "name": "Sitemap URL Host Audit",
+    "category": "SEO",
+    "description": "Check duplicate URLs and unexpected hosts in a pasted sitemap URL list.",
+    "fields": [
+      {
+        "label": "Expected origin",
+        "value": "https://example.com",
+        "type": "text"
+      },
+      {
+        "label": "One URL per line",
+        "value": "https://example.com/a\nhttps://example.com/a\nhttps://other.example/b",
+        "type": "textarea"
+      }
+    ],
+    "example": "One duplicate and one unexpected origin are flagged.",
+    "limitations": "Checks pasted URL lists, not live sitemap XML, HTTP response codes, or Google index status."
+  },
+  {
+    "slug": "keyword-page-overlap-audit",
+    "name": "Keyword Page Overlap Audit",
+    "category": "SEO",
+    "description": "Find exact search queries associated with multiple pages in pasted Search Console data.",
+    "fields": [
+      {
+        "label": "Query and URL separated by tab, one row per line",
+        "value": "split PDF\thttps://example.com/split\nsplit PDF\thttps://example.com/blog/split\nmerge PDF\thttps://example.com/merge",
+        "type": "textarea"
+      }
+    ],
+    "example": "Split PDF is associated with two URLs and is surfaced for review.",
+    "limitations": "Supply query-page rows from the same report; overlapping pages are not automatically cannibalization."
+  },
+  {
+    "slug": "redirect-chain-list-audit",
+    "name": "Redirect Chain List Audit",
+    "category": "SEO",
+    "description": "Detect chains and loops in a pasted list of redirect source and destination URLs.",
+    "fields": [
+      {
+        "label": "Source and destination separated by tab",
+        "value": "/old\t/new\n/new\t/final\n/a\t/b\n/b\t/a",
+        "type": "textarea"
+      }
+    ],
+    "example": "Old to new to final has two hops; a to b to a is a loop.",
+    "limitations": "Exact URL string comparison only; does not fetch URLs, resolve relative paths, or check HTTP status codes."
   }
 ]);
