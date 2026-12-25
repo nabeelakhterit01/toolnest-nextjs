@@ -3489,4 +3489,748 @@ case "join-lines-tool":{const a=v[0].split(/\r?\n/);if(a.length*v[1].length+v[0]
 case "split-text-delimiter":{if(!v[1])throw Error('Provide a delimiter.');return v[0].split(v[1]).join('\n');}
 case "extract-numbers-from-text":{return (v[0].match(/[+-]?(?:\d+(?:\.\d+)?|\.\d+)/g)||[]).join('\n')||'No numeric patterns found.';}
 case "text-uppercase-ratio":{const a=[...v[0]].filter(c=>c.toLowerCase()!==c.toUpperCase()),b=a.filter(c=>c===c.toUpperCase());return 'Uppercase letters: '+b.length+'\nCased letters: '+a.length+'\nRatio: '+(a.length?fmt(b.length/a.length*100)+'%':'N/A');}
+case "text-line-frequency-table":{const c=new Map<string,number>();for(const l of v[0].split(/\r?\n/))c.set(l,(c.get(l)||0)+1);return JSON.stringify([...c].map(([line,count])=>({line,count})),null,2);}
+case "text-lines-starting-with":{if(!v[1])throw Error('Enter a prefix.');return v[0].split(/\r?\n/).filter(x=>x.startsWith(v[1])).join('\n');}
+case "text-lines-ending-with":{if(!v[1])throw Error('Enter a suffix.');return v[0].split(/\r?\n/).filter(x=>x.endsWith(v[1])).join('\n');}
+case "text-remove-lines-containing":{if(!v[1])throw Error('Enter a phrase.');return v[0].split(/\r?\n/).filter(x=>!x.includes(v[1])).join('\n');}
+case "text-line-length-histogram":{const m=new Map<number,number>();for(const l of v[0].split(/\r?\n/)){const k=[...l].length;m.set(k,(m.get(k)||0)+1)}return [...m].sort((a,b)=>a[0]-b[0]).map(([l,c])=>l+': '+c).join('\n');}
+case "text-count-literal-substring":{if(!v[1])throw Error('Enter a phrase.');let count=0,at=0;while((at=v[0].indexOf(v[1],at))!==-1){count++;at+=v[1].length}return String(count);}
+case "text-replace-literal-substring":{if(!v[1])throw Error('Enter text to find.');const p=v[0].split(v[1]);if(p.reduce((s,x)=>s+x.length,0)+(p.length-1)*v[2].length>500000)throw Error('Output too large.');return p.join(v[2]);}
+case "text-swap-adjacent-lines":{const a=v[0].split(/\r?\n/);for(let i=0;i+1<a.length;i+=2)[a[i],a[i+1]]=[a[i+1],a[i]];return a.join('\n');}
+case "text-deduplicate-keep-last":{const a=v[0].split(/\r?\n/),s=new Set<string>(),out:string[]=[];for(let i=a.length-1;i>=0;i--)if(!s.has(a[i])){s.add(a[i]);out.push(a[i])}return out.reverse().join('\n');}
+case "text-pad-lines-to-width":{const a=v[0].split(/\r?\n/),w=int(v[1],0,1000);if(a.length*w+v[0].length>500000)throw Error('Output too large.');return a.map(x=>x+' '.repeat(Math.max(0,w-[...x].length))).join('\n');}
+case "json-array-property-average":{const a=JSON.parse(v[0]);if(!Array.isArray(a)||!a.length||a.some(x=>!x||typeof x!=='object'||Array.isArray(x)||!Object.prototype.hasOwnProperty.call(x,v[1])||typeof x[v[1]]!=='number'||!Number.isFinite(x[v[1]])))throw Error('Each item must have a finite numeric property.');return fmt(a.reduce((s,x)=>s+x[v[1]],0)/a.length);}
+case "json-array-property-min-max":{const a=JSON.parse(v[0]);if(!Array.isArray(a)||!a.length||a.some(x=>!x||typeof x!=='object'||Array.isArray(x)||!Object.prototype.hasOwnProperty.call(x,v[1])||typeof x[v[1]]!=='number'||!Number.isFinite(x[v[1]])))throw Error('Each item must have a finite numeric property.');let lo=Infinity,hi=-Infinity;for(const x of a){lo=Math.min(lo,x[v[1]]);hi=Math.max(hi,x[v[1]])}return 'Minimum: '+fmt(lo)+'\nMaximum: '+fmt(hi);}
+case "json-array-missing-property-count":{const a=JSON.parse(v[0]);if(!Array.isArray(a)||a.some(x=>!x||typeof x!=='object'||Array.isArray(x)))throw Error('Enter an array of objects.');return String(a.filter(x=>!Object.prototype.hasOwnProperty.call(x,v[1])).length);}
+case "json-array-unique-property-values":{const a=JSON.parse(v[0]);if(!Array.isArray(a)||a.some(x=>!x||typeof x!=='object'||Array.isArray(x)||!Object.prototype.hasOwnProperty.call(x,v[1])||(x[v[1]]!==null&&typeof x[v[1]]==='object')))throw Error('Use records with primitive property values.');return JSON.stringify([...new Set(a.map(x=>x[v[1]]))],null,2);}
+case "json-array-type-frequency":{const a=JSON.parse(v[0]);if(!Array.isArray(a))throw Error('Enter a JSON array.');const c:Record<string,number>={};for(const x of a){const k=x===null?'null':Array.isArray(x)?'array':typeof x;c[k]=(c[k]||0)+1}return JSON.stringify(c,null,2);}
+case "json-object-key-difference":{const a=JSON.parse(v[0]),b=JSON.parse(v[1]);if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)||Array.isArray(b))throw Error('Enter two JSON objects.');return JSON.stringify({onlyFirst:Object.keys(a).filter(k=>!Object.prototype.hasOwnProperty.call(b,k)),onlySecond:Object.keys(b).filter(k=>!Object.prototype.hasOwnProperty.call(a,k)),shared:Object.keys(a).filter(k=>Object.prototype.hasOwnProperty.call(b,k))},null,2);}
+case "json-pointer-token-encoder":{return v[0].replace(/~/g,'~0').replace(/\//g,'~1');}
+case "json-pointer-token-decoder":{if(/~(?:[^01]|$)/.test(v[0]))throw Error('Invalid JSON Pointer escape.');return v[0].replace(/~1/g,'/').replace(/~0/g,'~');}
+case "url-remove-tracking-parameters":{const u=new URL(v[0]);if(!['http:','https:'].includes(u.protocol))throw Error('Enter an HTTP(S) URL.');const k:string[]=[];u.searchParams.forEach((_,key)=>k.push(key));for(const x of k)if(/^utm_/i.test(x)||/^(gclid|fbclid|msclkid|dclid|ttclid|gbraid|wbraid)$/i.test(x))u.searchParams.delete(x);return u.href;}
+case "url-same-origin-checker":{const a=new URL(v[0]),b=new URL(v[1]);if(!['http:','https:'].includes(a.protocol)||!['http:','https:'].includes(b.protocol))throw Error('Enter two HTTP(S) URLs.');return (a.origin===b.origin?'Same origin':'Different origins')+'\n'+a.origin+'\n'+b.origin;}
+case "url-relative-path-resolver":{const b=new URL(v[0]),u=new URL(v[1],b);if(!['http:','https:'].includes(b.protocol)||!['http:','https:'].includes(u.protocol))throw Error('Use HTTP(S) URLs.');return u.href;}
+case "url-query-parameter-frequency":{const u=new URL(v[0]);if(!['http:','https:'].includes(u.protocol))throw Error('Use an HTTP(S) URL.');const c=new Map<string,number>();u.searchParams.forEach((_,k)=>c.set(k,(c.get(k)||0)+1));return JSON.stringify([...c].map(([parameter,count])=>({parameter,count})),null,2);}
+case "bulk-purchase-shipping-savings-calculator":{const q=int(v[0],1,100000000),a=q*nonneg(v[1])+nonneg(v[2]),b=q*nonneg(v[3])+nonneg(v[4]);return 'Regular total: '+money(a)+'\nBulk total: '+money(b)+'\nSavings: '+money(a-b)+'\nSavings rate: '+(a?fmt((a-b)/a*100)+'%':'N/A');}
+case "shipping-discount-break-even-quantity":{const a=nonneg(v[0]),b=nonneg(v[1]),extra=nonneg(v[3])-nonneg(v[2]);if(a<=b)throw Error('Bulk unit price must be lower.');return 'Minimum quantity: '+fmt(Math.max(1,Math.ceil(extra/(a-b)-1e-10)))+' units';}
+case "free-shipping-threshold-gap":{const g=Math.max(0,nonneg(v[1])-nonneg(v[0]));return g?'Amount remaining: '+money(g):'Threshold reached';}
+case "capped-coupon-discount-calculator":{const a=nonneg(v[0]),p=nonneg(v[1]);if(p>100)throw Error('Percent must be 0–100.');const d=Math.min(a*p/100,nonneg(v[2]));return 'Discount: '+money(d)+'\nFinal subtotal: '+money(a-d);}
+case "inventory-shrinkage-rate-calculator":{const a=int(v[0],1,100000000),b=int(v[1],0,100000000);return 'Unit discrepancy: '+fmt(a-b)+'\nShrinkage rate: '+fmt((a-b)/a*100)+'%';}
+case "email-unsubscribe-rate-calculator":{const a=int(v[0],1,1000000000),b=int(v[1],0,a);return fmt(b/a*100)+'%';}
+case "email-delivery-rate-calculator":{const a=int(v[0],1,1000000000),b=int(v[1],0,a);return fmt(b/a*100)+'%';}
+case "daily-ad-budget-pacing-calculator":{const a=nonneg(v[0]),b=nonneg(v[1]),d=int(v[2],1,3660);return 'Remaining budget: '+money(a-b)+'\nDaily remaining budget: '+money(Math.max(0,a-b)/d);}
+case "discounted-product-margin-calculator":{const a=nonneg(v[0]),c=nonneg(v[1]),p=nonneg(v[2]);if(p>100)throw Error('Percent must be 0–100.');const b=a*(1-p/100);return 'Selling price: '+money(b)+'\nGross profit: '+money(b-c)+'\nGross margin: '+(b?fmt((b-c)/b*100)+'%':'N/A');}
+case "css-aspect-ratio-declaration-generator":{const a=int(v[0],1,1000000),b=int(v[1],1,1000000);let x=a,y=b;while(y){const z=x%y;x=y;y=z}return 'aspect-ratio: '+a/x+' / '+b/x+';';}
+case "css-letter-spacing-em-converter":{return 'letter-spacing: '+fmt(num(v[0])/pos(v[1]))+'em;';}
+case "css-line-height-unitless-calculator":{return 'line-height: '+fmt(pos(v[1])/pos(v[0]))+';';}
+case "css-fluid-grid-minimum-width-calculator":{const w=pos(v[0]),c=int(v[1],1,1000),g=nonneg(v[2]),x=(w-(c-1)*g)/c;if(x<=0)throw Error('Gaps exceed available width.');return fmt(x)+' px per column';}
 default:return runExtended(slug,v)}}
+
+// Additional original browser utilities with documented inputs and examples.
+specializedDefinitions.push(...[
+  {
+    "slug": "text-line-frequency-table",
+    "name": "Text Line Frequency Table",
+    "category": "Text",
+    "description": "Count occurrences of each exact line in a text list.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "red\nblue\nred",
+        "type": "textarea"
+      }
+    ],
+    "example": "red occurs twice and blue once.",
+    "limitations": "Case and whitespace are significant; includes empty lines."
+  },
+  {
+    "slug": "text-lines-starting-with",
+    "name": "Find Lines Starting With Text",
+    "category": "Text",
+    "description": "Find text lines that start with a literal prefix.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "ID-12\nnote\nID-13",
+        "type": "textarea"
+      },
+      {
+        "label": "Prefix",
+        "value": "ID-",
+        "type": "text"
+      }
+    ],
+    "example": "Find ID-12 and ID-13.",
+    "limitations": "Case-sensitive; no regular expressions."
+  },
+  {
+    "slug": "text-lines-ending-with",
+    "name": "Find Lines Ending With Text",
+    "category": "Text",
+    "description": "Find text lines that end with a literal suffix.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "a.jpg\nb.pdf\nc.jpg",
+        "type": "textarea"
+      },
+      {
+        "label": "Suffix",
+        "value": ".jpg",
+        "type": "text"
+      }
+    ],
+    "example": "Find a.jpg and c.jpg.",
+    "limitations": "Case-sensitive; trailing spaces count."
+  },
+  {
+    "slug": "text-remove-lines-containing",
+    "name": "Remove Lines Containing Text",
+    "category": "Text",
+    "description": "Remove every line containing a specified literal phrase.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "keep\nTEST row\nkeep too",
+        "type": "textarea"
+      },
+      {
+        "label": "Phrase",
+        "value": "TEST",
+        "type": "text"
+      }
+    ],
+    "example": "Remove the TEST row.",
+    "limitations": "Case-sensitive; keep the source."
+  },
+  {
+    "slug": "text-line-length-histogram",
+    "name": "Line Length Histogram",
+    "category": "Text",
+    "description": "Count text lines grouped by Unicode code point length.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "abc\nxy\n123",
+        "type": "textarea"
+      }
+    ],
+    "example": "Length 3 occurs twice and length 2 once.",
+    "limitations": "Counts code points, not grapheme clusters."
+  },
+  {
+    "slug": "text-count-literal-substring",
+    "name": "Literal Substring Counter",
+    "category": "Text",
+    "description": "Count nonoverlapping occurrences of a literal phrase in text.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "banana banana",
+        "type": "textarea"
+      },
+      {
+        "label": "Phrase",
+        "value": "ana",
+        "type": "text"
+      }
+    ],
+    "example": "Find two occurrences.",
+    "limitations": "Case-sensitive and nonoverlapping."
+  },
+  {
+    "slug": "text-replace-literal-substring",
+    "name": "Literal Text Replacement",
+    "category": "Text",
+    "description": "Replace all exact literal occurrences without a regular expression.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "a.b and a.b",
+        "type": "textarea"
+      },
+      {
+        "label": "Find",
+        "value": "a.b",
+        "type": "text"
+      },
+      {
+        "label": "Replace with",
+        "value": "x",
+        "type": "text"
+      }
+    ],
+    "example": "Replace both a.b occurrences with x.",
+    "limitations": "Case-sensitive; capped output."
+  },
+  {
+    "slug": "text-swap-adjacent-lines",
+    "name": "Swap Adjacent Text Lines",
+    "category": "Text",
+    "description": "Swap each adjacent pair of text lines without modifying values.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "one\ntwo\nthree",
+        "type": "textarea"
+      }
+    ],
+    "example": "Return two, one, three.",
+    "limitations": "Unpaired final line stays unchanged."
+  },
+  {
+    "slug": "text-deduplicate-keep-last",
+    "name": "Remove Duplicate Lines Keep Last",
+    "category": "Text",
+    "description": "Remove repeated text lines while retaining their last occurrences.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "A\nB\nA\nC",
+        "type": "textarea"
+      }
+    ],
+    "example": "Return B, A, C.",
+    "limitations": "Case and whitespace are significant."
+  },
+  {
+    "slug": "text-pad-lines-to-width",
+    "name": "Pad Text Lines to Fixed Width",
+    "category": "Text",
+    "description": "Pad each short line to a selected character width using spaces.",
+    "fields": [
+      {
+        "label": "Text",
+        "value": "a\nabc",
+        "type": "textarea"
+      },
+      {
+        "label": "Width",
+        "value": "4",
+        "type": "number"
+      }
+    ],
+    "example": "Both lines reach four code points.",
+    "limitations": "Does not truncate or measure display width."
+  },
+  {
+    "slug": "json-array-property-average",
+    "name": "JSON Array Property Average",
+    "category": "Developer",
+    "description": "Calculate the mean of a numeric property across JSON objects.",
+    "fields": [
+      {
+        "label": "JSON array",
+        "value": "[{\"score\":10},{\"score\":20}]",
+        "type": "textarea"
+      },
+      {
+        "label": "Property",
+        "value": "score",
+        "type": "text"
+      }
+    ],
+    "example": "Average score equals 15.",
+    "limitations": "Requires a finite numeric property in every object."
+  },
+  {
+    "slug": "json-array-property-min-max",
+    "name": "JSON Array Property Min and Max",
+    "category": "Developer",
+    "description": "Find minimum and maximum numeric values of a JSON array property.",
+    "fields": [
+      {
+        "label": "JSON array",
+        "value": "[{\"score\":3},{\"score\":8}]",
+        "type": "textarea"
+      },
+      {
+        "label": "Property",
+        "value": "score",
+        "type": "text"
+      }
+    ],
+    "example": "Minimum 3, maximum 8.",
+    "limitations": "Every record needs the numeric property."
+  },
+  {
+    "slug": "json-array-missing-property-count",
+    "name": "JSON Missing Property Counter",
+    "category": "Developer",
+    "description": "Count JSON array objects missing a specified own property.",
+    "fields": [
+      {
+        "label": "JSON array",
+        "value": "[{\"id\":1},{\"name\":\"A\"},{\"id\":null}]",
+        "type": "textarea"
+      },
+      {
+        "label": "Property",
+        "value": "id",
+        "type": "text"
+      }
+    ],
+    "example": "One record lacks id; null is present.",
+    "limitations": "Top-level object properties only."
+  },
+  {
+    "slug": "json-array-unique-property-values",
+    "name": "JSON Unique Property Values",
+    "category": "Developer",
+    "description": "List distinct primitive values of a selected JSON array property.",
+    "fields": [
+      {
+        "label": "JSON array",
+        "value": "[{\"city\":\"A\"},{\"city\":\"B\"},{\"city\":\"A\"}]",
+        "type": "textarea"
+      },
+      {
+        "label": "Property",
+        "value": "city",
+        "type": "text"
+      }
+    ],
+    "example": "Return A and B in first-seen order.",
+    "limitations": "Requires primitive or null property values."
+  },
+  {
+    "slug": "json-array-type-frequency",
+    "name": "JSON Array Type Frequency",
+    "category": "Developer",
+    "description": "Count top-level JSON array items by their data type.",
+    "fields": [
+      {
+        "label": "JSON array",
+        "value": "[1,\"x\",null,[],{},true,2]",
+        "type": "textarea"
+      }
+    ],
+    "example": "Numbers occur twice.",
+    "limitations": "Only top-level array items are counted."
+  },
+  {
+    "slug": "json-object-key-difference",
+    "name": "JSON Object Key Difference",
+    "category": "Developer",
+    "description": "Compare the top-level key sets of two JSON objects.",
+    "fields": [
+      {
+        "label": "First object",
+        "value": "{\"a\":1,\"b\":2}",
+        "type": "textarea"
+      },
+      {
+        "label": "Second object",
+        "value": "{\"b\":3,\"c\":4}",
+        "type": "textarea"
+      }
+    ],
+    "example": "a is only first, c only second.",
+    "limitations": "Compares keys, not values."
+  },
+  {
+    "slug": "json-pointer-token-encoder",
+    "name": "JSON Pointer Token Encoder",
+    "category": "Developer",
+    "description": "Encode a single JSON Pointer path token by escaping tilde and slash.",
+    "fields": [
+      {
+        "label": "Property name",
+        "value": "a/b~c",
+        "type": "text"
+      }
+    ],
+    "example": "a/b~c becomes a~1b~0c.",
+    "limitations": "One token, not a complete path."
+  },
+  {
+    "slug": "json-pointer-token-decoder",
+    "name": "JSON Pointer Token Decoder",
+    "category": "Developer",
+    "description": "Decode escape sequences within one JSON Pointer token.",
+    "fields": [
+      {
+        "label": "Encoded token",
+        "value": "a~1b~0c",
+        "type": "text"
+      }
+    ],
+    "example": "a~1b~0c becomes a/b~c.",
+    "limitations": "Rejects malformed tilde escapes."
+  },
+  {
+    "slug": "url-remove-tracking-parameters",
+    "name": "URL Tracking Parameter Remover",
+    "category": "SEO",
+    "description": "Remove common campaign and advertising tracking parameters from an HTTP URL.",
+    "fields": [
+      {
+        "label": "URL",
+        "value": "https://example.com/page?utm_source=test&id=7&gclid=abc",
+        "type": "text"
+      }
+    ],
+    "example": "Keep id=7.",
+    "limitations": "Signed URLs may become invalid; only common tracking names are removed."
+  },
+  {
+    "slug": "url-same-origin-checker",
+    "name": "URL Same Origin Checker",
+    "category": "Developer",
+    "description": "Compare the scheme hostname and effective port of two web URLs.",
+    "fields": [
+      {
+        "label": "First URL",
+        "value": "https://example.com/a",
+        "type": "text"
+      },
+      {
+        "label": "Second URL",
+        "value": "https://example.com:443/b",
+        "type": "text"
+      }
+    ],
+    "example": "These URLs have the same origin.",
+    "limitations": "Does not establish trust or permission."
+  },
+  {
+    "slug": "url-relative-path-resolver",
+    "name": "Relative URL Resolver",
+    "category": "Developer",
+    "description": "Resolve a relative link against an absolute HTTP base URL.",
+    "fields": [
+      {
+        "label": "Base URL",
+        "value": "https://example.com/docs/start",
+        "type": "text"
+      },
+      {
+        "label": "Relative link",
+        "value": "../about",
+        "type": "text"
+      }
+    ],
+    "example": "../about resolves to https://example.com/about.",
+    "limitations": "Does not request or verify the resulting page."
+  },
+  {
+    "slug": "url-query-parameter-frequency",
+    "name": "URL Query Parameter Counter",
+    "category": "Developer",
+    "description": "Count occurrences of every query parameter name in a URL.",
+    "fields": [
+      {
+        "label": "URL",
+        "value": "https://example.com/?tag=a&tag=b&id=1",
+        "type": "text"
+      }
+    ],
+    "example": "tag appears twice.",
+    "limitations": "Names are URL decoded and case-sensitive."
+  },
+  {
+    "slug": "bulk-purchase-shipping-savings-calculator",
+    "name": "Bulk Purchase Shipping Savings Calculator",
+    "category": "Calculator",
+    "description": "Calculate savings between two equal-quantity offers including delivery charges.",
+    "fields": [
+      {
+        "label": "Quantity",
+        "value": "100",
+        "type": "number"
+      },
+      {
+        "label": "Regular unit price",
+        "value": "4.8",
+        "type": "number"
+      },
+      {
+        "label": "Regular shipping",
+        "value": "40",
+        "type": "number"
+      },
+      {
+        "label": "Bulk unit price",
+        "value": "4.2",
+        "type": "number"
+      },
+      {
+        "label": "Bulk shipping",
+        "value": "65",
+        "type": "number"
+      }
+    ],
+    "example": "100 units cost 520 versus 485, saving 35.",
+    "limitations": "Excludes tax, storage and other expenses."
+  },
+  {
+    "slug": "shipping-discount-break-even-quantity",
+    "name": "Shipping Discount Break-Even Quantity",
+    "category": "Calculator",
+    "description": "Calculate the minimum whole quantity needed to offset extra freight with lower unit prices.",
+    "fields": [
+      {
+        "label": "Regular unit price",
+        "value": "4.8",
+        "type": "number"
+      },
+      {
+        "label": "Bulk unit price",
+        "value": "4.2",
+        "type": "number"
+      },
+      {
+        "label": "Regular shipping",
+        "value": "40",
+        "type": "number"
+      },
+      {
+        "label": "Bulk shipping",
+        "value": "65",
+        "type": "number"
+      }
+    ],
+    "example": "0.60 unit discount offsets 25 at 42 units.",
+    "limitations": "Fixed freight, discount on all units; does not enforce supplier minimums."
+  },
+  {
+    "slug": "free-shipping-threshold-gap",
+    "name": "Free Shipping Threshold Gap",
+    "category": "Ecommerce",
+    "description": "Calculate how much qualifying cart value remains to reach free shipping.",
+    "fields": [
+      {
+        "label": "Qualifying subtotal",
+        "value": "38",
+        "type": "number"
+      },
+      {
+        "label": "Threshold",
+        "value": "50",
+        "type": "number"
+      }
+    ],
+    "example": "12 remains to reach 50.",
+    "limitations": "Excludes nonqualifying items unless already adjusted."
+  },
+  {
+    "slug": "capped-coupon-discount-calculator",
+    "name": "Capped Coupon Discount Calculator",
+    "category": "Calculator",
+    "description": "Calculate a percentage coupon discount with a maximum saving.",
+    "fields": [
+      {
+        "label": "Eligible subtotal",
+        "value": "120",
+        "type": "number"
+      },
+      {
+        "label": "Discount percent",
+        "value": "25",
+        "type": "number"
+      },
+      {
+        "label": "Maximum discount",
+        "value": "20",
+        "type": "number"
+      }
+    ],
+    "example": "25% of 120 is 30, but cap limits savings to 20.",
+    "limitations": "Use eligible subtotal only."
+  },
+  {
+    "slug": "inventory-shrinkage-rate-calculator",
+    "name": "Inventory Shrinkage Rate Calculator",
+    "category": "Ecommerce",
+    "description": "Calculate missing inventory units and shrinkage percentage against recorded stock.",
+    "fields": [
+      {
+        "label": "Recorded units",
+        "value": "200",
+        "type": "number"
+      },
+      {
+        "label": "Counted units",
+        "value": "193",
+        "type": "number"
+      }
+    ],
+    "example": "Seven units missing, or 3.5%.",
+    "limitations": "Use the same stock scope and cutoff."
+  },
+  {
+    "slug": "email-unsubscribe-rate-calculator",
+    "name": "Email Unsubscribe Rate Calculator",
+    "category": "Ecommerce",
+    "description": "Calculate unsubscribe rate from delivered messages and recorded unsubscribes.",
+    "fields": [
+      {
+        "label": "Delivered emails",
+        "value": "1000",
+        "type": "number"
+      },
+      {
+        "label": "Unsubscribes",
+        "value": "7",
+        "type": "number"
+      }
+    ],
+    "example": "Seven from 1,000 is 0.7%.",
+    "limitations": "Use the same campaign window."
+  },
+  {
+    "slug": "email-delivery-rate-calculator",
+    "name": "Email Delivery Rate Calculator",
+    "category": "Ecommerce",
+    "description": "Calculate delivery percentage from sent and delivered email counts.",
+    "fields": [
+      {
+        "label": "Sent",
+        "value": "1000",
+        "type": "number"
+      },
+      {
+        "label": "Delivered",
+        "value": "970",
+        "type": "number"
+      }
+    ],
+    "example": "970 out of 1,000 is 97%.",
+    "limitations": "Delivery is not guaranteed inbox placement."
+  },
+  {
+    "slug": "daily-ad-budget-pacing-calculator",
+    "name": "Daily Ad Budget Pacing Calculator",
+    "category": "Ecommerce",
+    "description": "Calculate average remaining daily advertising budget using spend and days left.",
+    "fields": [
+      {
+        "label": "Total budget",
+        "value": "600",
+        "type": "number"
+      },
+      {
+        "label": "Spend so far",
+        "value": "240",
+        "type": "number"
+      },
+      {
+        "label": "Days remaining",
+        "value": "12",
+        "type": "number"
+      }
+    ],
+    "example": "360 over 12 days equals 30 daily.",
+    "limitations": "Does not change campaign settings or predict results."
+  },
+  {
+    "slug": "discounted-product-margin-calculator",
+    "name": "Discounted Product Margin Calculator",
+    "category": "Ecommerce",
+    "description": "Calculate gross profit and margin after applying a percentage price discount.",
+    "fields": [
+      {
+        "label": "Original selling price",
+        "value": "100",
+        "type": "number"
+      },
+      {
+        "label": "Unit cost",
+        "value": "60",
+        "type": "number"
+      },
+      {
+        "label": "Discount percent",
+        "value": "20",
+        "type": "number"
+      }
+    ],
+    "example": "Price 80, profit 20, margin 25%.",
+    "limitations": "Excludes tax, fees and overhead."
+  },
+  {
+    "slug": "css-aspect-ratio-declaration-generator",
+    "name": "CSS Aspect Ratio Declaration Generator",
+    "category": "Design",
+    "description": "Generate a reduced CSS aspect-ratio declaration from integer dimensions.",
+    "fields": [
+      {
+        "label": "Width",
+        "value": "1920",
+        "type": "number"
+      },
+      {
+        "label": "Height",
+        "value": "1080",
+        "type": "number"
+      }
+    ],
+    "example": "1920 by 1080 becomes 16 / 9.",
+    "limitations": "Does not resize a file."
+  },
+  {
+    "slug": "css-letter-spacing-em-converter",
+    "name": "CSS Letter Spacing PX to EM",
+    "category": "Design",
+    "description": "Convert pixel letter spacing to em relative to font size.",
+    "fields": [
+      {
+        "label": "Letter spacing px",
+        "value": "2",
+        "type": "number"
+      },
+      {
+        "label": "Font size px",
+        "value": "16",
+        "type": "number"
+      }
+    ],
+    "example": "2px at 16px equals 0.125em.",
+    "limitations": "Uses provided computed font size."
+  },
+  {
+    "slug": "css-line-height-unitless-calculator",
+    "name": "CSS Unitless Line Height Calculator",
+    "category": "Design",
+    "description": "Calculate unitless CSS line-height from font size and line height pixels.",
+    "fields": [
+      {
+        "label": "Font size px",
+        "value": "16",
+        "type": "number"
+      },
+      {
+        "label": "Line height px",
+        "value": "24",
+        "type": "number"
+      }
+    ],
+    "example": "24 / 16 equals 1.5.",
+    "limitations": "Does not guarantee accessible layout."
+  },
+  {
+    "slug": "css-fluid-grid-minimum-width-calculator",
+    "name": "CSS Grid Equal Column Width Calculator",
+    "category": "Design",
+    "description": "Calculate equal column width from container width column count and gaps.",
+    "fields": [
+      {
+        "label": "Container width px",
+        "value": "1200",
+        "type": "number"
+      },
+      {
+        "label": "Columns",
+        "value": "3",
+        "type": "number"
+      },
+      {
+        "label": "Gap px",
+        "value": "24",
+        "type": "number"
+      }
+    ],
+    "example": "Three equal columns with 24px gaps fit at 384px each.",
+    "limitations": "Assumes content width excluding padding."
+  }
+]);
