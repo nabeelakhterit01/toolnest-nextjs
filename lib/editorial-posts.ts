@@ -1,9 +1,11 @@
+import {editorialPostsDec30} from './editorial-posts-2026-12-30';
 import {editorialPostsNov25} from './editorial-posts-2026-11-25';
 import {editorialPostsNov24} from './editorial-posts-2026-11-24';
 import {editorialPostsNov23} from './editorial-posts-2026-11-23';
 import {editorialPostsNov22} from './editorial-posts-2026-11-22';
 import type {Post} from './posts';
 export const editorialPosts:Post[]=[
+...editorialPostsDec30,
 {
   "id": "editorial-calculate-image-compression-percentage",
   "slug": "calculate-image-compression-percentage",
