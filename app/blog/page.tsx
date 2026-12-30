@@ -4,11 +4,12 @@ import {blogCover,estimatedReadingMinutes} from '@/lib/blog-media';
 import BlogSidebar from '@/components/BlogSidebar';
 export const dynamic='force-dynamic';
 export const metadata={title:'Online Tool Guides & Tutorials',description:'Explore practical guides to image compression, PDF editing, text utilities, JSON formatting and online calculators from ToolNest.',alternates:{canonical:'/blog'}};
-type Props={searchParams:Promise<{q?:string;category?:string}>};
+type Props={searchParams:Promise<{q?:string|string[];category?:string|string[]}>};
+const firstParam=(value:string|string[]|undefined)=>Array.isArray(value)?value[0]||'':value||'';
 export default async function Blog({searchParams}:Props){
  const params=await searchParams;
- const q=(params.q||'').trim().slice(0,120);
- const category=(params.category||'').trim().slice(0,100);
+ const q=firstParam(params.q).trim().slice(0,120);
+ const category=firstParam(params.category).trim().slice(0,100);
  const posts=await publishedPosts();
  const filtered=posts.filter(p=>(!category||p.category===category)&&(!q||[p.title,p.excerpt,p.category].some(value=>value.toLowerCase().includes(q.toLowerCase()))));
  return <main className="journal-page">
